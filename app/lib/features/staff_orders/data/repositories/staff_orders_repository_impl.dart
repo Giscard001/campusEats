@@ -23,13 +23,15 @@ class StaffOrdersRepositoryImpl implements StaffOrdersRepository {
     String? query,
     int page = 1,
   }) =>
-      guardRequest(() => _remote.orders(date: date, slotId: slotId, query: query, page: page));
+      guardRequest(() =>
+          _remote.orders(date: date, slotId: slotId, query: query, page: page));
 
   @override
   Future<Result<void>> updateStatus(String orderId, OrderStatus status) =>
       guardRequest(() => _remote.updateStatus(orderId, status));
 
   @override
-  Future<Result<void>> bulkMarkReady({required String slotId, required DateTime date}) =>
+  Future<Result<void>> bulkMarkReady(
+          {required String slotId, required DateTime date}) =>
       guardRequest(() => _remote.bulkMarkReady(slotId: slotId, date: date));
 }

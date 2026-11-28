@@ -20,7 +20,8 @@ abstract interface class SubscriptionsRemoteDataSource {
   });
 }
 
-class SubscriptionsRemoteDataSourceImpl implements SubscriptionsRemoteDataSource {
+class SubscriptionsRemoteDataSourceImpl
+    implements SubscriptionsRemoteDataSource {
   SubscriptionsRemoteDataSourceImpl(this._dio);
 
   final Dio _dio;
@@ -42,8 +43,10 @@ class SubscriptionsRemoteDataSourceImpl implements SubscriptionsRemoteDataSource
       'POST',
       '/subscriptions',
       data: {
-        if (matricule != null && matricule.isNotEmpty) 'matricule': matricule.trim().toUpperCase(),
-        if (identityQr != null && identityQr.isNotEmpty) 'identityQr': identityQr,
+        if (matricule != null && matricule.isNotEmpty)
+          'matricule': matricule.trim().toUpperCase(),
+        if (identityQr != null && identityQr.isNotEmpty)
+          'identityQr': identityQr,
         'months': months,
       },
     );
@@ -129,7 +132,8 @@ class FakeSubscriptionsDataSource implements SubscriptionsRemoteDataSource {
           eligibility: EligibilityType.none,
         );
     final now = DateTime.now();
-    final base = existing.subscriptionEnd != null && existing.subscriptionEnd!.isAfter(now)
+    final base = existing.subscriptionEnd != null &&
+            existing.subscriptionEnd!.isAfter(now)
         ? existing.subscriptionEnd!
         : now;
     final newEnd = DateTime(base.year, base.month + months, base.day);

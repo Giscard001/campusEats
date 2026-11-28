@@ -24,7 +24,8 @@ class Slot extends Equatable {
   bool get isFull => remaining <= 0;
 
   @override
-  List<Object?> get props => [id, label, startTime, endTime, capacity, reservedCount, active];
+  List<Object?> get props =>
+      [id, label, startTime, endTime, capacity, reservedCount, active];
 }
 
 class Order extends Equatable {

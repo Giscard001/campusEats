@@ -102,14 +102,17 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(Authenticated(event.user));
   }
 
-  Future<void> _onLogoutRequested(LogoutRequested event, Emitter<AuthState> emit) async {
+  Future<void> _onLogoutRequested(
+      LogoutRequested event, Emitter<AuthState> emit) async {
     await _authRepository.logout();
     emit(const Unauthenticated());
   }
 
-  Future<void> _onSessionExpired(SessionExpired event, Emitter<AuthState> emit) async {
+  Future<void> _onSessionExpired(
+      SessionExpired event, Emitter<AuthState> emit) async {
     await _authRepository.logout();
-    emit(const Unauthenticated(message: 'Votre session a expiré. Veuillez vous reconnecter.'));
+    emit(const Unauthenticated(
+        message: 'Votre session a expiré. Veuillez vous reconnecter.'));
   }
 
   @override

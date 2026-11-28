@@ -25,10 +25,12 @@ class StaffShell extends StatelessWidget {
                 child: SafeArea(
                   bottom: false,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     child: Row(
                       children: [
-                        const Icon(Icons.admin_panel_settings_rounded, size: 16, color: AppColors.primary),
+                        const Icon(Icons.admin_panel_settings_rounded,
+                            size: 16, color: AppColors.primary),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -41,13 +43,15 @@ class StaffShell extends StatelessWidget {
                         ),
                         TextButton.icon(
                           style: TextButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 4),
                             minimumSize: Size.zero,
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
                           onPressed: () => context.go('/admin/dashboard'),
                           icon: const Icon(Icons.arrow_back_rounded, size: 16),
-                          label: const Text('Retour Admin', style: TextStyle(fontSize: 12)),
+                          label: const Text('Retour Admin',
+                              style: TextStyle(fontSize: 12)),
                         ),
                       ],
                     ),
@@ -67,17 +71,20 @@ class StaffShell extends StatelessWidget {
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.qr_code_scanner_outlined),
-            selectedIcon: Icon(Icons.qr_code_scanner_rounded, color: AppColors.primary),
+            selectedIcon:
+                Icon(Icons.qr_code_scanner_rounded, color: AppColors.primary),
             label: 'Scanner',
           ),
           NavigationDestination(
             icon: Icon(Icons.view_list_outlined),
-            selectedIcon: Icon(Icons.view_list_rounded, color: AppColors.primary),
+            selectedIcon:
+                Icon(Icons.view_list_rounded, color: AppColors.primary),
             label: 'Commandes',
           ),
           NavigationDestination(
             icon: Icon(Icons.card_membership_outlined),
-            selectedIcon: Icon(Icons.card_membership_rounded, color: AppColors.primary),
+            selectedIcon:
+                Icon(Icons.card_membership_rounded, color: AppColors.primary),
             label: 'Abonnements',
           ),
           NavigationDestination(

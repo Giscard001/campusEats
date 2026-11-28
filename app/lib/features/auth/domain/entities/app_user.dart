@@ -23,7 +23,8 @@ enum AccountStatus {
   pending,
   suspended;
 
-  static AccountStatus fromString(String? status) => switch (status?.toLowerCase()) {
+  static AccountStatus fromString(String? status) =>
+      switch (status?.toLowerCase()) {
         'pending' => AccountStatus.pending,
         'suspended' => AccountStatus.suspended,
         _ => AccountStatus.active,
@@ -41,7 +42,8 @@ enum EligibilityType {
   subscribed,
   none;
 
-  static EligibilityType fromString(String? type) => switch (type?.toLowerCase()) {
+  static EligibilityType fromString(String? type) =>
+      switch (type?.toLowerCase()) {
         'scholarship' || 'boursier' => EligibilityType.scholarship,
         'subscribed' || 'abonne' => EligibilityType.subscribed,
         _ => EligibilityType.none,

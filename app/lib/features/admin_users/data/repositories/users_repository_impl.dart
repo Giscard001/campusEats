@@ -11,11 +11,14 @@ class UsersRepositoryImpl implements UsersRepository {
   final UsersRemoteDataSource _remote;
 
   @override
-  Future<Result<PagedResult<AppUser>>> list({UserFilter filter = UserFilter.all, String? query, int page = 1}) =>
-      guardRequest(() => _remote.list(filter: filter, query: query, page: page));
+  Future<Result<PagedResult<AppUser>>> list(
+          {UserFilter filter = UserFilter.all, String? query, int page = 1}) =>
+      guardRequest(
+          () => _remote.list(filter: filter, query: query, page: page));
 
   @override
-  Future<Result<AppUser>> detail(String id) => guardRequest(() => _remote.detail(id));
+  Future<Result<AppUser>> detail(String id) =>
+      guardRequest(() => _remote.detail(id));
 
   @override
   Future<Result<AppUser>> createStaff({
@@ -25,6 +28,10 @@ class UsersRepositoryImpl implements UsersRepository {
     required String password,
   }) =>
       guardRequest(
-        () => _remote.createStaff(firstName: firstName, lastName: lastName, matricule: matricule, password: password),
+        () => _remote.createStaff(
+            firstName: firstName,
+            lastName: lastName,
+            matricule: matricule,
+            password: password),
       );
 }

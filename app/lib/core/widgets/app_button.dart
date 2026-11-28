@@ -34,7 +34,9 @@ class AppButton extends StatelessWidget {
           valueColor: AlwaysStoppedAnimation<Color>(
             variant == ButtonVariant.primary
                 ? AppColors.onPrimary
-                : (variant == ButtonVariant.secondary ? AppColors.onSecondary : AppColors.primary),
+                : (variant == ButtonVariant.secondary
+                    ? AppColors.onSecondary
+                    : AppColors.primary),
           ),
         ),
       );
@@ -70,7 +72,8 @@ class AppButton extends StatelessWidget {
           foregroundColor: AppColors.onPrimary,
           disabledBackgroundColor: AppColors.border,
           disabledForegroundColor: AppColors.textMuted,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
           textStyle: AppTextStyles.button,
         ),
@@ -79,20 +82,23 @@ class AppButton extends StatelessWidget {
           foregroundColor: AppColors.onSecondary,
           disabledBackgroundColor: AppColors.border,
           disabledForegroundColor: AppColors.textMuted,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
           textStyle: AppTextStyles.button,
         ),
       ButtonVariant.outline => OutlinedButton.styleFrom(
           foregroundColor: AppColors.primary,
           side: const BorderSide(color: AppColors.primary, width: 1.5),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
           textStyle: AppTextStyles.button,
         ),
       ButtonVariant.text => TextButton.styleFrom(
           foregroundColor: AppColors.primary,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           textStyle: AppTextStyles.button,
         ),

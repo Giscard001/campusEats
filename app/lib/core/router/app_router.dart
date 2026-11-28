@@ -85,8 +85,10 @@ GoRouter createRouter(AuthBloc authBloc) {
         }
 
         final home = homeRouteForRole(user.role);
-        final isAuthScreen =
-            loc == '/' || loc == '/login' || loc == '/register' || loc == '/pending';
+        final isAuthScreen = loc == '/' ||
+            loc == '/login' ||
+            loc == '/register' ||
+            loc == '/pending';
         if (isAuthScreen) {
           return home;
         }

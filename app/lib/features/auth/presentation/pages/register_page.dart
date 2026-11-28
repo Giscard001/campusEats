@@ -66,7 +66,8 @@ class _RegisterView extends StatelessWidget {
           } else {
             context.go('/student/home');
           }
-        } else if (state.status == RegisterStatus.error && state.failure != null) {
+        } else if (state.status == RegisterStatus.error &&
+            state.failure != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.failure!.message),
@@ -99,14 +100,27 @@ class _RegisterView extends StatelessWidget {
               children: [
                 // Step Progress Indicator (Stitch S02, S03, S04)
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                   child: Row(
                     children: [
-                      _StepCircle(step: 1, title: 'Identité', active: state.currentStep >= 0, current: state.currentStep == 0),
+                      _StepCircle(
+                          step: 1,
+                          title: 'Identité',
+                          active: state.currentStep >= 0,
+                          current: state.currentStep == 0),
                       _StepLine(active: state.currentStep >= 1),
-                      _StepCircle(step: 2, title: 'Bourse', active: state.currentStep >= 1, current: state.currentStep == 1),
+                      _StepCircle(
+                          step: 2,
+                          title: 'Bourse',
+                          active: state.currentStep >= 1,
+                          current: state.currentStep == 1),
                       _StepLine(active: state.currentStep >= 2),
-                      _StepCircle(step: 3, title: 'Sécurité', active: state.currentStep >= 2, current: state.currentStep == 2),
+                      _StepCircle(
+                          step: 3,
+                          title: 'Sécurité',
+                          active: state.currentStep >= 2,
+                          current: state.currentStep == 2),
                     ],
                   ),
                 ),
@@ -133,7 +147,11 @@ class _RegisterView extends StatelessWidget {
 }
 
 class _StepCircle extends StatelessWidget {
-  const _StepCircle({required this.step, required this.title, required this.active, required this.current});
+  const _StepCircle(
+      {required this.step,
+      required this.title,
+      required this.active,
+      required this.current});
   final int step;
   final String title;
   final bool active;
@@ -149,7 +167,9 @@ class _StepCircle extends StatelessWidget {
           decoration: BoxDecoration(
             color: active ? AppColors.primary : AppColors.surfaceVariant,
             shape: BoxShape.circle,
-            border: current ? Border.all(color: AppColors.secondary, width: 2.5) : null,
+            border: current
+                ? Border.all(color: AppColors.secondary, width: 2.5)
+                : null,
           ),
           child: Center(
             child: Text(
@@ -210,7 +230,8 @@ class _Step0Identity extends StatelessWidget {
           style: AppTextStyles.bodyMedium,
         ),
         const SizedBox(height: 24),
-        Text('Matricule étudiant *', style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
+        Text('Matricule étudiant *',
+            style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
         const SizedBox(height: 8),
         TextFormField(
           initialValue: state.matricule,
@@ -219,7 +240,8 @@ class _Step0Identity extends StatelessWidget {
           decoration: const InputDecoration(hintText: 'Ex: STU001'),
         ),
         const SizedBox(height: 16),
-        Text('Nom *', style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
+        Text('Nom *',
+            style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
         const SizedBox(height: 8),
         TextFormField(
           initialValue: state.lastName,
@@ -228,7 +250,8 @@ class _Step0Identity extends StatelessWidget {
           decoration: const InputDecoration(hintText: 'Votre nom de famille'),
         ),
         const SizedBox(height: 16),
-        Text('Prénom *', style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
+        Text('Prénom *',
+            style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
         const SizedBox(height: 8),
         TextFormField(
           initialValue: state.firstName,
@@ -237,16 +260,20 @@ class _Step0Identity extends StatelessWidget {
           decoration: const InputDecoration(hintText: 'Votre prénom'),
         ),
         const SizedBox(height: 16),
-        Text('Filière ou Promotion (facultatif)', style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
+        Text('Filière ou Promotion (facultatif)',
+            style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
         const SizedBox(height: 8),
         TextFormField(
           initialValue: state.className,
           onChanged: cubit.classNameChanged,
-          decoration: const InputDecoration(hintText: 'Ex: Licence 2 Informatique'),
+          decoration:
+              const InputDecoration(hintText: 'Ex: Licence 2 Informatique'),
         ),
         if (state.failure != null) ...[
           const SizedBox(height: 16),
-          Text(state.failure!.message, style: const TextStyle(color: AppColors.statusCancelled, fontSize: 13)),
+          Text(state.failure!.message,
+              style: const TextStyle(
+                  color: AppColors.statusCancelled, fontSize: 13)),
         ],
         const SizedBox(height: 32),
         AppButton(
@@ -288,18 +315,21 @@ class _Step1Scholarship extends StatelessWidget {
                     color: AppColors.primaryContainer,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.school_rounded, color: AppColors.primary),
+                  child: const Icon(Icons.school_rounded,
+                      color: AppColors.primary),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Je suis étudiant boursier', style: AppTextStyles.titleMedium),
+                      const Text('Je suis étudiant boursier',
+                          style: AppTextStyles.titleMedium),
                       const SizedBox(height: 4),
                       Text(
                         'Vos repas seront subventionnés après vérification de votre matricule.',
-                        style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
+                        style: AppTextStyles.caption
+                            .copyWith(color: AppColors.textSecondary),
                       ),
                     ],
                   ),
@@ -323,12 +353,14 @@ class _Step1Scholarship extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.info_outline_rounded, color: AppColors.secondaryDark),
+                const Icon(Icons.info_outline_rounded,
+                    color: AppColors.secondaryDark),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     'Votre statut sera immédiatement vérifié dans la liste officielle des boursiers.',
-                    style: AppTextStyles.bodySmall.copyWith(color: AppColors.textPrimary),
+                    style: AppTextStyles.bodySmall
+                        .copyWith(color: AppColors.textPrimary),
                   ),
                 ),
               ],
@@ -343,12 +375,14 @@ class _Step1Scholarship extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.card_membership_rounded, color: AppColors.textMuted),
+                const Icon(Icons.card_membership_rounded,
+                    color: AppColors.textMuted),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     'En tant qu\'étudiant non-boursier, vous pourrez souscrire un abonnement mensuel au guichet de la cantine.',
-                    style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
+                    style: AppTextStyles.bodySmall
+                        .copyWith(color: AppColors.textSecondary),
                   ),
                 ),
               ],
@@ -385,7 +419,8 @@ class _Step2Security extends StatelessWidget {
           style: AppTextStyles.bodyMedium,
         ),
         const SizedBox(height: 24),
-        Text('Mot de passe (minimum 6 caractères) *', style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
+        Text('Mot de passe (minimum 6 caractères) *',
+            style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
         const SizedBox(height: 8),
         TextFormField(
           initialValue: state.password,
@@ -393,10 +428,13 @@ class _Step2Security extends StatelessWidget {
           obscureText: !state.isPasswordVisible,
           decoration: InputDecoration(
             hintText: 'Votre mot de passe',
-            prefixIcon: const Icon(Icons.lock_outline_rounded, color: AppColors.textMuted),
+            prefixIcon: const Icon(Icons.lock_outline_rounded,
+                color: AppColors.textMuted),
             suffixIcon: IconButton(
               icon: Icon(
-                state.isPasswordVisible ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                state.isPasswordVisible
+                    ? Icons.visibility_off_outlined
+                    : Icons.visibility_outlined,
                 color: AppColors.textMuted,
               ),
               onPressed: cubit.togglePasswordVisibility,
@@ -404,7 +442,8 @@ class _Step2Security extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        Text('Confirmer le mot de passe *', style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
+        Text('Confirmer le mot de passe *',
+            style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
         const SizedBox(height: 8),
         TextFormField(
           initialValue: state.confirmPassword,
@@ -412,12 +451,15 @@ class _Step2Security extends StatelessWidget {
           obscureText: !state.isPasswordVisible,
           decoration: const InputDecoration(
             hintText: 'Répétez le mot de passe',
-            prefixIcon: Icon(Icons.lock_clock_outlined, color: AppColors.textMuted),
+            prefixIcon:
+                Icon(Icons.lock_clock_outlined, color: AppColors.textMuted),
           ),
         ),
         if (state.failure != null) ...[
           const SizedBox(height: 16),
-          Text(state.failure!.message, style: const TextStyle(color: AppColors.statusCancelled, fontSize: 13)),
+          Text(state.failure!.message,
+              style: const TextStyle(
+                  color: AppColors.statusCancelled, fontSize: 13)),
         ],
         const SizedBox(height: 32),
         AppButton(

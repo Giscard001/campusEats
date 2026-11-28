@@ -9,7 +9,8 @@ import 'package:campuseats/features/staff_orders/domain/entities/orders_summary.
 
 abstract interface class StaffOrdersRemoteDataSource {
   Future<OrdersSummary> summary(DateTime date);
-  Future<PagedResult<Order>> orders({required DateTime date, String? slotId, String? query, int page = 1});
+  Future<PagedResult<Order>> orders(
+      {required DateTime date, String? slotId, String? query, int page = 1});
   Future<void> updateStatus(String orderId, OrderStatus status);
   Future<void> bulkMarkReady({required String slotId, required DateTime date});
 }
@@ -21,7 +22,8 @@ class StaffOrdersRemoteDataSourceImpl implements StaffOrdersRemoteDataSource {
 
   @override
   Future<OrdersSummary> summary(DateTime date) async {
-    final j = await _dio.requestMap('GET', '/orders/summary', query: {'date': Fmt.apiDate(date)});
+    final j = await _dio.requestMap('GET', '/orders/summary',
+        query: {'date': Fmt.apiDate(date)});
     final portions = j['portions'];
     return OrdersSummary(
       portions: portions is List
@@ -39,7 +41,11 @@ class StaffOrdersRemoteDataSourceImpl implements StaffOrdersRemoteDataSource {
   }
 
   @override
-  Future<PagedResult<Order>> orders({required DateTime date, String? slotId, String? query, int page = 1}) async =>
+  Future<PagedResult<Order>> orders(
+          {required DateTime date,
+          String? slotId,
+          String? query,
+          int page = 1}) async =>
       OrderModel.pageFromJson(
         await _dio.requestMap(
           'GET',
@@ -56,11 +62,13 @@ class StaffOrdersRemoteDataSourceImpl implements StaffOrdersRemoteDataSource {
 
   @override
   Future<void> updateStatus(String orderId, OrderStatus status) async {
-    await _dio.requestMap('PATCH', '/orders/$orderId/status', data: {'status': status.apiValue});
+    await _dio.requestMap('PATCH', '/orders/$orderId/status',
+        data: {'status': status.apiValue});
   }
 
   @override
-  Future<void> bulkMarkReady({required String slotId, required DateTime date}) async {
+  Future<void> bulkMarkReady(
+      {required String slotId, required DateTime date}) async {
     await _dio.requestMap(
       'POST',
       '/orders/status-bulk',

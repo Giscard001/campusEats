@@ -12,12 +12,14 @@ Future<Result<T>> guardRequest<T>(Future<T> Function() run) async {
   } on DioException catch (e) {
     return Err<T>(mapDioException(e));
   } on FormatException catch (e, st) {
-    appLogger.e('FormatException lors du parsing API', error: e, stackTrace: st);
+    appLogger.e('FormatException lors du parsing API',
+        error: e, stackTrace: st);
     return const Err(ServerFailure('Réponse serveur invalide.'));
   } on Failure catch (f) {
     return Err<T>(f);
   } catch (e, st) {
-    appLogger.e('Erreur inattendue dans guardRequest', error: e, stackTrace: st);
+    appLogger.e('Erreur inattendue dans guardRequest',
+        error: e, stackTrace: st);
     return const Err(UnknownFailure());
   }
 }
@@ -47,16 +49,21 @@ Failure mapDioException(DioException e) {
 
   final status = response.statusCode ?? 0;
   final body = response.data;
-  final errorObj = body is Map<String, dynamic> && body['error'] is Map<String, dynamic>
-      ? body['error'] as Map<String, dynamic>
-      : (body is Map ? Map<String, dynamic>.from(body) : const <String, dynamic>{});
+  final errorObj =
+      body is Map<String, dynamic> && body['error'] is Map<String, dynamic>
+          ? body['error'] as Map<String, dynamic>
+          : (body is Map
+              ? Map<String, dynamic>.from(body)
+              : const <String, dynamic>{});
 
   final code = (errorObj['code'] ?? '').toString();
   final message = (errorObj['message'] ?? '').toString();
 
   if (status == 401) {
     return UnauthorizedFailure(
-      message.isNotEmpty ? message : 'Session expirée. Veuillez vous reconnecter.',
+      message.isNotEmpty
+          ? message
+          : 'Session expirée. Veuillez vous reconnecter.',
     );
   }
   if (status == 403) {

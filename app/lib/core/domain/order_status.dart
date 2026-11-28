@@ -14,7 +14,8 @@ enum OrderStatus {
   static const OrderStatus pending = OrderStatus.received;
   static const OrderStatus served = OrderStatus.collected;
 
-  bool get isPending => this == OrderStatus.received || this == OrderStatus.preparing;
+  bool get isPending =>
+      this == OrderStatus.received || this == OrderStatus.preparing;
   bool get isReady => this == OrderStatus.ready;
   bool get isCollected => this == OrderStatus.collected;
   bool get isServed => this == OrderStatus.collected;

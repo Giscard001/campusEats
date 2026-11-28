@@ -14,12 +14,18 @@ class DishesRepositoryImpl implements DishesRepository, MenuPlannerRepository {
   Future<Result<List<Dish>>> list() => guardRequest(_remote.list);
 
   @override
-  Future<Result<Dish>> save({String? id, required DishInput input}) => guardRequest(() => _remote.save(id: id, input: input));
+  Future<Result<Dish>> save({String? id, required DishInput input}) =>
+      guardRequest(() => _remote.save(id: id, input: input));
 
   @override
-  Future<Result<void>> delete(String id) => guardRequest(() => _remote.delete(id));
+  Future<Result<void>> delete(String id) =>
+      guardRequest(() => _remote.delete(id));
 
   @override
-  Future<Result<void>> saveMenu({required DateTime date, required List<MenuItemInput> items, required bool published}) =>
-      guardRequest(() => _remote.saveMenu(date: date, items: items, published: published));
+  Future<Result<void>> saveMenu(
+          {required DateTime date,
+          required List<MenuItemInput> items,
+          required bool published}) =>
+      guardRequest(() =>
+          _remote.saveMenu(date: date, items: items, published: published));
 }

@@ -61,9 +61,11 @@ class OrderConfirmedPage extends StatelessWidget {
                       const Divider(height: 20, color: AppColors.divider),
                       _DetailRow(label: 'Créneau', value: order.slotLabel),
                       const Divider(height: 20, color: AppColors.divider),
-                      _DetailRow(label: 'Date', value: Fmt.fullDate(order.date)),
+                      _DetailRow(
+                          label: 'Date', value: Fmt.fullDate(order.date)),
                       const Divider(height: 20, color: AppColors.divider),
-                      _DetailRow(label: 'Matricule', value: order.studentMatricule),
+                      _DetailRow(
+                          label: 'Matricule', value: order.studentMatricule),
                     ],
                   ),
                 ),
@@ -99,12 +101,15 @@ class _DetailRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textMuted)),
+        Text(label,
+            style:
+                AppTextStyles.bodyMedium.copyWith(color: AppColors.textMuted)),
         Flexible(
           child: Text(
             value,
             textAlign: TextAlign.end,
-            style: AppTextStyles.titleSmall.copyWith(color: AppColors.textPrimary),
+            style:
+                AppTextStyles.titleSmall.copyWith(color: AppColors.textPrimary),
           ),
         ),
       ],

@@ -10,6 +10,7 @@ class StatsRepositoryImpl implements StatsRepository {
   final StatsRemoteDataSource _remote;
 
   @override
-  Future<Result<StatsReport>> stats({required DateTime from, required DateTime to}) =>
+  Future<Result<StatsReport>> stats(
+          {required DateTime from, required DateTime to}) =>
       guardRequest(() => _remote.stats(from: from, to: to));
 }

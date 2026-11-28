@@ -5,7 +5,14 @@ import 'package:campuseats/features/menu/domain/entities/menu.dart';
 import 'package:campuseats/features/orders/domain/entities/order.dart';
 import 'package:campuseats/features/orders/domain/repositories/order_repository.dart';
 
-enum PlaceOrderStatus { initial, loadingSlots, slotsLoaded, submitting, success, error }
+enum PlaceOrderStatus {
+  initial,
+  loadingSlots,
+  slotsLoaded,
+  submitting,
+  success,
+  error
+}
 
 class PlaceOrderState extends Equatable {
   const PlaceOrderState({
@@ -47,7 +54,8 @@ class PlaceOrderState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [dish, date, status, slots, selectedSlot, failure, createdOrder];
+  List<Object?> get props =>
+      [dish, date, status, slots, selectedSlot, failure, createdOrder];
 }
 
 class PlaceOrderCubit extends Cubit<PlaceOrderState> {
@@ -74,7 +82,8 @@ class PlaceOrderCubit extends Cubit<PlaceOrderState> {
           selectedSlot: firstAvailable,
         ));
       },
-      failure: (failure) => emit(state.copyWith(status: PlaceOrderStatus.error, failure: failure)),
+      failure: (failure) => emit(
+          state.copyWith(status: PlaceOrderStatus.error, failure: failure)),
     );
   }
 
@@ -88,7 +97,8 @@ class PlaceOrderCubit extends Cubit<PlaceOrderState> {
     final slot = state.selectedSlot;
     if (slot == null || slot.isFull) {
       emit(state.copyWith(
-        failure: const ValidationFailure('Veuillez sélectionner un créneau disponible.'),
+        failure: const ValidationFailure(
+            'Veuillez sélectionner un créneau disponible.'),
       ));
       return;
     }
@@ -102,8 +112,10 @@ class PlaceOrderCubit extends Cubit<PlaceOrderState> {
     );
 
     result.when(
-      success: (order) => emit(state.copyWith(status: PlaceOrderStatus.success, createdOrder: order)),
-      failure: (failure) => emit(state.copyWith(status: PlaceOrderStatus.error, failure: failure)),
+      success: (order) => emit(state.copyWith(
+          status: PlaceOrderStatus.success, createdOrder: order)),
+      failure: (failure) => emit(
+          state.copyWith(status: PlaceOrderStatus.error, failure: failure)),
     );
   }
 }

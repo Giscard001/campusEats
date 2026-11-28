@@ -6,10 +6,34 @@ import 'package:campuseats/features/orders/domain/entities/order.dart';
 
 class FakeOrdersDataSource implements OrdersRemoteDataSource {
   final List<Slot> _mockSlots = [
-    const Slot(id: 'slot_1', label: '11h30 - 12h00', startTime: '11:30', endTime: '12:00', capacity: 60, reservedCount: 24),
-    const Slot(id: 'slot_2', label: '12h00 - 12h30', startTime: '12:00', endTime: '12:30', capacity: 70, reservedCount: 70), // plein
-    const Slot(id: 'slot_3', label: '12h30 - 13h00', startTime: '12:30', endTime: '13:00', capacity: 60, reservedCount: 45),
-    const Slot(id: 'slot_4', label: '13h00 - 13h30', startTime: '13:00', endTime: '13:30', capacity: 50, reservedCount: 12),
+    const Slot(
+        id: 'slot_1',
+        label: '11h30 - 12h00',
+        startTime: '11:30',
+        endTime: '12:00',
+        capacity: 60,
+        reservedCount: 24),
+    const Slot(
+        id: 'slot_2',
+        label: '12h00 - 12h30',
+        startTime: '12:00',
+        endTime: '12:30',
+        capacity: 70,
+        reservedCount: 70), // plein
+    const Slot(
+        id: 'slot_3',
+        label: '12h30 - 13h00',
+        startTime: '12:30',
+        endTime: '13:00',
+        capacity: 60,
+        reservedCount: 45),
+    const Slot(
+        id: 'slot_4',
+        label: '13h00 - 13h30',
+        startTime: '13:00',
+        endTime: '13:30',
+        capacity: 50,
+        reservedCount: 12),
   ];
 
   final List<Order> _myOrders = [];
@@ -58,9 +82,13 @@ class FakeOrdersDataSource implements OrdersRemoteDataSource {
   }
 
   @override
-  Future<Order> placeOrder({required String dishId, required String slotId, required DateTime date}) async {
+  Future<Order> placeOrder(
+      {required String dishId,
+      required String slotId,
+      required DateTime date}) async {
     await Future.delayed(const Duration(milliseconds: 300));
-    final slot = _mockSlots.firstWhere((s) => s.id == slotId, orElse: () => _mockSlots.first);
+    final slot = _mockSlots.firstWhere((s) => s.id == slotId,
+        orElse: () => _mockSlots.first);
     if (slot.isFull) {
       throw const ConflictFailure(
         'SLOT_FULL',

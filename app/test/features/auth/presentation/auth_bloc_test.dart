@@ -20,12 +20,14 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<Result<AppUser>> login({required String matricule, required String password}) async {
+  Future<Result<AppUser>> login(
+      {required String matricule, required String password}) async {
     return Success(mockUser!);
   }
 
   @override
-  Future<Result<bool>> checkScholarship({required String matricule, required String lastName}) async {
+  Future<Result<bool>> checkScholarship(
+      {required String matricule, required String lastName}) async {
     return const Success(true);
   }
 
@@ -42,7 +44,8 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<Result<String>> getIdentityQr() async => const Success('CAMPUS-USER-MOCK');
+  Future<Result<String>> getIdentityQr() async =>
+      const Success('CAMPUS-USER-MOCK');
 
   @override
   Future<Result<void>> logout() async {
@@ -79,7 +82,8 @@ class MockTokenStorage implements TokenStorage {
   Future<void> saveFcmToken(String token) async {}
 
   @override
-  Future<void> saveTokens({required String accessToken, required String refreshToken}) async {}
+  Future<void> saveTokens(
+      {required String accessToken, required String refreshToken}) async {}
 
   @override
   Future<void> clear() async {}

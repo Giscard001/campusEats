@@ -15,7 +15,8 @@ class MockTokenStorage implements TokenStorage {
   Future<String?> getRefreshToken() async => refreshToken;
 
   @override
-  Future<void> saveTokens({required String accessToken, required String refreshToken}) async {
+  Future<void> saveTokens(
+      {required String accessToken, required String refreshToken}) async {
     this.accessToken = accessToken;
     this.refreshToken = refreshToken;
   }

@@ -45,7 +45,8 @@ class _DailyMenuView extends StatelessWidget {
                 color: AppColors.primaryContainer,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(Icons.lunch_dining_rounded, color: AppColors.primary, size: 20),
+              child: const Icon(Icons.lunch_dining_rounded,
+                  color: AppColors.primary, size: 20),
             ),
             const SizedBox(width: 12),
             const Column(
@@ -104,7 +105,8 @@ class _DailyMenuView extends StatelessWidget {
                 if (user != null)
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
                       child: _EligibilityHeaderCard(user: user),
                     ),
                   ),
@@ -127,27 +129,32 @@ class _DailyMenuView extends StatelessWidget {
                   SliverFillRemaining(
                     child: ErrorView(
                       message: menuState.failure!.message,
-                      onRetry: () => context.read<MenuBloc>().add(const RefreshMenu()),
+                      onRetry: () =>
+                          context.read<MenuBloc>().add(const RefreshMenu()),
                     ),
                   )
-                else if (menuState.menu == null || menuState.menu!.dishes.isEmpty)
+                else if (menuState.menu == null ||
+                    menuState.menu!.dishes.isEmpty)
                   const SliverFillRemaining(
                     child: EmptyView(
                       title: 'Aucun plat programmé',
-                      message: 'Le menu de cette date n\'a pas encore été publié par la cantine.',
+                      message:
+                          'Le menu de cette date n\'a pas encore été publié par la cantine.',
                       icon: Icons.restaurant_outlined,
                     ),
                   )
                 else
                   SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     sliver: SliverList(
                       delegate: SliverChildBuilderDelegate(
                         (context, index) {
                           final dish = menuState.menu!.dishes[index];
                           return _DishCard(
                             dish: dish,
-                            canOrder: user?.canOrder == true && !menuState.isPastCutoff,
+                            canOrder: user?.canOrder == true &&
+                                !menuState.isPastCutoff,
                             onOrder: () {
                               context.push(
                                 '/student/choose-slot',
@@ -174,7 +181,8 @@ class _DailyMenuView extends StatelessWidget {
 }
 
 class _DateSelectorStrip extends StatelessWidget {
-  const _DateSelectorStrip({required this.selectedDate, required this.onDateSelected});
+  const _DateSelectorStrip(
+      {required this.selectedDate, required this.onDateSelected});
   final DateTime selectedDate;
   final ValueChanged<DateTime> onDateSelected;
 
@@ -259,9 +267,13 @@ class _CutoffBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bg = isPastCutoff ? AppColors.statusCancelledBg : AppColors.secondaryContainer;
-    final fg = isPastCutoff ? AppColors.statusCancelled : AppColors.secondaryDark;
-    final icon = isPastCutoff ? Icons.access_time_filled_rounded : Icons.timer_outlined;
+    final bg = isPastCutoff
+        ? AppColors.statusCancelledBg
+        : AppColors.secondaryContainer;
+    final fg =
+        isPastCutoff ? AppColors.statusCancelled : AppColors.secondaryDark;
+    final icon =
+        isPastCutoff ? Icons.access_time_filled_rounded : Icons.timer_outlined;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -286,7 +298,8 @@ class _CutoffBanner extends StatelessWidget {
           ),
           Text(
             'Clôture à 10h00',
-            style: AppTextStyles.caption.copyWith(color: fg.withValues(alpha: 0.8)),
+            style: AppTextStyles.caption
+                .copyWith(color: fg.withValues(alpha: 0.8)),
           ),
         ],
       ),
@@ -302,9 +315,17 @@ class _EligibilityHeaderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isExpired = user.isSubscribed && !user.canOrder;
     final (badgeText, badgeBg, badgeFg) = switch (user.eligibility) {
-      EligibilityType.scholarship => ('Boursier de l\'État', AppColors.primaryContainer, AppColors.primary),
+      EligibilityType.scholarship => (
+          'Boursier de l\'État',
+          AppColors.primaryContainer,
+          AppColors.primary
+        ),
       EligibilityType.subscribed => isExpired
-          ? ('Abonnement expiré', AppColors.statusCancelledBg, AppColors.statusCancelled)
+          ? (
+              'Abonnement expiré',
+              AppColors.statusCancelledBg,
+              AppColors.statusCancelled
+            )
           : (
               user.subscriptionEnd != null
                   ? 'Abonné jusqu\'au ${Fmt.shortDate(user.subscriptionEnd!)}'
@@ -312,7 +333,11 @@ class _EligibilityHeaderCard extends StatelessWidget {
               AppColors.secondaryContainer,
               AppColors.secondaryDark,
             ),
-      EligibilityType.none => ('Non abonné', AppColors.statusCancelledBg, AppColors.statusCancelled),
+      EligibilityType.none => (
+          'Non abonné',
+          AppColors.statusCancelledBg,
+          AppColors.statusCancelled
+        ),
     };
 
     final String? ineligibleReason = user.canOrder
@@ -332,8 +357,11 @@ class _EligibilityHeaderCard extends StatelessWidget {
                   radius: 20,
                   backgroundColor: AppColors.primaryContainer,
                   child: Text(
-                    user.firstName.isNotEmpty ? user.firstName[0].toUpperCase() : 'U',
-                    style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
+                    user.firstName.isNotEmpty
+                        ? user.firstName[0].toUpperCase()
+                        : 'U',
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, color: AppColors.primary),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -343,19 +371,22 @@ class _EligibilityHeaderCard extends StatelessWidget {
                     children: [
                       Text(user.fullName, style: AppTextStyles.titleMedium),
                       const SizedBox(height: 2),
-                      Text('Matricule : ${user.matricule}', style: AppTextStyles.caption),
+                      Text('Matricule : ${user.matricule}',
+                          style: AppTextStyles.caption),
                     ],
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
                     color: badgeBg,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
                     badgeText,
-                    style: AppTextStyles.caption.copyWith(color: badgeFg, fontWeight: FontWeight.bold),
+                    style: AppTextStyles.caption
+                        .copyWith(color: badgeFg, fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
@@ -370,11 +401,13 @@ class _EligibilityHeaderCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.statusCancelledBg,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.statusCancelled.withValues(alpha: 0.4)),
+              border: Border.all(
+                  color: AppColors.statusCancelled.withValues(alpha: 0.4)),
             ),
             child: Row(
               children: [
-                const Icon(Icons.error_outline_rounded, color: AppColors.statusCancelled, size: 18),
+                const Icon(Icons.error_outline_rounded,
+                    color: AppColors.statusCancelled, size: 18),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -438,21 +471,29 @@ class _DishCard extends StatelessWidget {
                         children: [
                           Text(dish.name, style: AppTextStyles.h3),
                           const SizedBox(height: 6),
-                          Text(dish.description, style: AppTextStyles.bodyMedium),
+                          Text(dish.description,
+                              style: AppTextStyles.bodyMedium),
                         ],
                       ),
                     ),
                     const SizedBox(width: 12),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: isAvailable ? AppColors.statusServedBg : AppColors.statusCancelledBg,
+                        color: isAvailable
+                            ? AppColors.statusServedBg
+                            : AppColors.statusCancelledBg,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        isAvailable ? '${dish.availablePortions} restants' : 'Épuisé',
+                        isAvailable
+                            ? '${dish.availablePortions} restants'
+                            : 'Épuisé',
                         style: AppTextStyles.caption.copyWith(
-                          color: isAvailable ? AppColors.statusServed : AppColors.statusCancelled,
+                          color: isAvailable
+                              ? AppColors.statusServed
+                              : AppColors.statusCancelled,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -466,7 +507,9 @@ class _DishCard extends StatelessWidget {
                     AppButton(
                       text: isAvailable ? 'Commander ce plat' : 'Indisponible',
                       fullWidth: false,
-                      variant: isAvailable && canOrder ? ButtonVariant.primary : ButtonVariant.outline,
+                      variant: isAvailable && canOrder
+                          ? ButtonVariant.primary
+                          : ButtonVariant.outline,
                       onPressed: isAvailable && canOrder ? onOrder : null,
                       icon: const Icon(Icons.arrow_forward_rounded, size: 16),
                     ),

@@ -7,7 +7,8 @@ import 'package:campuseats/features/auth/data/models/user_model.dart';
 import 'package:campuseats/features/auth/domain/entities/app_user.dart';
 
 abstract interface class UsersRemoteDataSource {
-  Future<PagedResult<AppUser>> list({UserFilter filter = UserFilter.all, String? query, int page = 1});
+  Future<PagedResult<AppUser>> list(
+      {UserFilter filter = UserFilter.all, String? query, int page = 1});
   Future<AppUser> detail(String id);
   Future<AppUser> createStaff({
     required String firstName,
@@ -23,7 +24,10 @@ class UsersRemoteDataSourceImpl implements UsersRemoteDataSource {
   final Dio _dio;
 
   @override
-  Future<PagedResult<AppUser>> list({UserFilter filter = UserFilter.all, String? query, int page = 1}) async =>
+  Future<PagedResult<AppUser>> list(
+          {UserFilter filter = UserFilter.all,
+          String? query,
+          int page = 1}) async =>
       pagedFromJson(
         await _dio.requestMap(
           'GET',
@@ -39,7 +43,8 @@ class UsersRemoteDataSourceImpl implements UsersRemoteDataSource {
       );
 
   @override
-  Future<AppUser> detail(String id) async => UserModel.fromJson(await _dio.requestMap('GET', '/users/$id'));
+  Future<AppUser> detail(String id) async =>
+      UserModel.fromJson(await _dio.requestMap('GET', '/users/$id'));
 
   @override
   Future<AppUser> createStaff({
@@ -52,7 +57,12 @@ class UsersRemoteDataSourceImpl implements UsersRemoteDataSource {
         await _dio.requestMap(
           'POST',
           '/users/staff',
-          data: {'firstName': firstName, 'lastName': lastName, 'matricule': matricule, 'password': password},
+          data: {
+            'firstName': firstName,
+            'lastName': lastName,
+            'matricule': matricule,
+            'password': password
+          },
         ),
       );
 }

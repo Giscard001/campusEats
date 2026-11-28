@@ -45,9 +45,12 @@ class _DishesCataloguePageState extends State<DishesCataloguePage> {
         title: const Text('Supprimer ce plat ?'),
         content: Text('Voulez-vous vraiment supprimer "$name" du catalogue ?'),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Annuler')),
+          TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: const Text('Annuler')),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.statusCancelled),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.statusCancelled),
             onPressed: () => Navigator.of(ctx).pop(true),
             child: const Text('Supprimer'),
           ),
@@ -83,7 +86,8 @@ class _DishesCataloguePageState extends State<DishesCataloguePage> {
           : (_dishes.isEmpty
               ? const EmptyView(
                   title: 'Aucun plat dans le catalogue',
-                  message: 'Cliquez sur "Ajouter un plat" pour créer la première recette.',
+                  message:
+                      'Cliquez sur "Ajouter un plat" pour créer la première recette.',
                   icon: Icons.restaurant_outlined,
                 )
               : ListView.separated(
@@ -92,7 +96,8 @@ class _DishesCataloguePageState extends State<DishesCataloguePage> {
                   separatorBuilder: (_, __) => const SizedBox(height: 12),
                   itemBuilder: (context, index) {
                     final dish = _dishes[index];
-                    final photoUrl = sl<AppConfig>().resolveMediaUrl(dish.photoUrl);
+                    final photoUrl =
+                        sl<AppConfig>().resolveMediaUrl(dish.photoUrl);
                     return Card(
                       child: ListTile(
                         contentPadding: const EdgeInsets.all(16),
@@ -108,15 +113,20 @@ class _DishesCataloguePageState extends State<DishesCataloguePage> {
                               ? Image.network(
                                   photoUrl,
                                   fit: BoxFit.cover,
-                                  errorBuilder: (_, __, ___) =>
-                                      const Icon(Icons.restaurant_rounded, color: AppColors.primary),
+                                  errorBuilder: (_, __, ___) => const Icon(
+                                      Icons.restaurant_rounded,
+                                      color: AppColors.primary),
                                 )
-                              : const Icon(Icons.restaurant_rounded, color: AppColors.primary),
+                              : const Icon(Icons.restaurant_rounded,
+                                  color: AppColors.primary),
                         ),
-                        title: Text(dish.name, style: AppTextStyles.titleMedium),
-                        subtitle: Text(dish.description, maxLines: 2, overflow: TextOverflow.ellipsis),
+                        title:
+                            Text(dish.name, style: AppTextStyles.titleMedium),
+                        subtitle: Text(dish.description,
+                            maxLines: 2, overflow: TextOverflow.ellipsis),
                         trailing: IconButton(
-                          icon: const Icon(Icons.delete_outline_rounded, color: AppColors.statusCancelled),
+                          icon: const Icon(Icons.delete_outline_rounded,
+                              color: AppColors.statusCancelled),
                           onPressed: () => _deleteDish(dish.id, dish.name),
                         ),
                       ),

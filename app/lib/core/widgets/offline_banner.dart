@@ -50,7 +50,8 @@ class ConnectivityBannerWrapper extends StatefulWidget {
   final Widget child;
 
   @override
-  State<ConnectivityBannerWrapper> createState() => _ConnectivityBannerWrapperState();
+  State<ConnectivityBannerWrapper> createState() =>
+      _ConnectivityBannerWrapperState();
 }
 
 class _ConnectivityBannerWrapperState extends State<ConnectivityBannerWrapper> {

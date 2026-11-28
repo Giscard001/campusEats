@@ -22,11 +22,31 @@ class ScanResultSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (bgIcon, iconColor, icon) = switch (result.statusType) {
-      ScanStatusType.valid => (AppColors.statusServedBg, AppColors.statusServed, Icons.check_circle_rounded),
-      ScanStatusType.alreadyUsed => (AppColors.statusPendingBg, AppColors.statusPending, Icons.history_rounded),
-      ScanStatusType.expired => (AppColors.statusCancelledBg, AppColors.statusCancelled, Icons.timer_off_rounded),
-      ScanStatusType.subscriptionExpired => (AppColors.statusCancelledBg, AppColors.statusCancelled, Icons.card_membership_rounded),
-      ScanStatusType.noOrder || ScanStatusType.error => (AppColors.statusCancelledBg, AppColors.statusCancelled, Icons.error_outline_rounded),
+      ScanStatusType.valid => (
+          AppColors.statusServedBg,
+          AppColors.statusServed,
+          Icons.check_circle_rounded
+        ),
+      ScanStatusType.alreadyUsed => (
+          AppColors.statusPendingBg,
+          AppColors.statusPending,
+          Icons.history_rounded
+        ),
+      ScanStatusType.expired => (
+          AppColors.statusCancelledBg,
+          AppColors.statusCancelled,
+          Icons.timer_off_rounded
+        ),
+      ScanStatusType.subscriptionExpired => (
+          AppColors.statusCancelledBg,
+          AppColors.statusCancelled,
+          Icons.card_membership_rounded
+        ),
+      ScanStatusType.noOrder || ScanStatusType.error => (
+          AppColors.statusCancelledBg,
+          AppColors.statusCancelled,
+          Icons.error_outline_rounded
+        ),
     };
 
     return Container(
@@ -55,11 +75,11 @@ class ScanResultSheet extends StatelessWidget {
           const SizedBox(height: 16),
           Text(result.statusType.label, style: AppTextStyles.h2),
           const SizedBox(height: 6),
-
           if (result.isValid && result.order != null) ...[
             Text(
               '${result.studentName} (${result.studentMatricule})',
-              style: AppTextStyles.titleMedium.copyWith(color: AppColors.primary),
+              style:
+                  AppTextStyles.titleMedium.copyWith(color: AppColors.primary),
             ),
             const SizedBox(height: 20),
             Card(

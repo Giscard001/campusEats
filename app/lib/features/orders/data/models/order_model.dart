@@ -12,7 +12,8 @@ abstract final class OrderModel {
       startTime: jsonStringOrNull(j, 'startTime') ?? '11:30',
       endTime: jsonStringOrNull(j, 'endTime') ?? '12:15',
       capacity: jsonInt(j, 'capacity'),
-      reservedCount: j.containsKey('reservedCount') ? jsonInt(j, 'reservedCount') : 0,
+      reservedCount:
+          j.containsKey('reservedCount') ? jsonInt(j, 'reservedCount') : 0,
       active: j['active'] != false,
     );
   }
@@ -29,12 +30,15 @@ abstract final class OrderModel {
 
   static Order fromJson(Map<String, dynamic> j) {
     final rawDate = j['date'];
-    final parsedDate = rawDate is String ? Fmt.parseApiDate(rawDate) : DateTime.now();
+    final parsedDate =
+        rawDate is String ? Fmt.parseApiDate(rawDate) : DateTime.now();
 
     return Order(
       id: jsonString(j, 'id'),
       userId: jsonStringOrNull(j, 'userId') ?? '',
-      studentMatricule: jsonStringOrNull(j, 'studentMatricule') ?? jsonStringOrNull(j, 'matricule') ?? '',
+      studentMatricule: jsonStringOrNull(j, 'studentMatricule') ??
+          jsonStringOrNull(j, 'matricule') ??
+          '',
       studentName: jsonStringOrNull(j, 'studentName') ?? '',
       dishId: jsonString(j, 'dishId'),
       dishName: jsonStringOrNull(j, 'dishName') ?? 'Repas du jour',

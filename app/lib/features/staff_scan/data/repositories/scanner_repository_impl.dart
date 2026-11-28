@@ -15,8 +15,10 @@ class ScannerRepositoryImpl implements ScannerRepository {
   final Dio _dio;
 
   @override
-  Future<Result<ScanResult>> verifyQrCode(String qrData) => guardRequest(() async {
-        final j = await _dio.requestMap('POST', '/orders/scan', data: {'code': qrData});
+  Future<Result<ScanResult>> verifyQrCode(String qrData) =>
+      guardRequest(() async {
+        final j = await _dio
+            .requestMap('POST', '/orders/scan', data: {'code': qrData});
         final statusStr = jsonString(j, 'status').toLowerCase();
 
         final statusType = switch (statusStr) {
@@ -28,13 +30,15 @@ class ScannerRepositoryImpl implements ScannerRepository {
         };
 
         final orderData = j['order'];
-        final order = orderData is Map ? OrderModel.fromJson(asJsonMap(orderData)) : null;
+        final order =
+            orderData is Map ? OrderModel.fromJson(asJsonMap(orderData)) : null;
 
         return ScanResult(
           statusType: statusType,
           order: order,
           studentName: jsonStringOrNull(j, 'studentName') ?? order?.studentName,
-          studentMatricule: jsonStringOrNull(j, 'matricule') ?? order?.studentMatricule,
+          studentMatricule:
+              jsonStringOrNull(j, 'matricule') ?? order?.studentMatricule,
           servedAt: jsonDateOrNull(j, 'servedAt'),
           message: jsonStringOrNull(j, 'message'),
         );

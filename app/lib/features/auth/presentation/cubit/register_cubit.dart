@@ -97,15 +97,24 @@ class RegisterCubit extends Cubit<RegisterState> {
 
   final AuthRepository _authRepository;
 
-  void firstNameChanged(String v) => emit(state.copyWith(firstName: v, failure: null));
-  void lastNameChanged(String v) => emit(state.copyWith(lastName: v, failure: null));
-  void matriculeChanged(String v) => emit(state.copyWith(matricule: v, failure: null));
-  void classNameChanged(String v) => emit(state.copyWith(className: v, failure: null));
-  void claimsScholarshipToggled(bool v) => emit(state.copyWith(claimsScholarship: v, failure: null));
-  void passwordChanged(String v) => emit(state.copyWith(password: v, failure: null));
-  void confirmPasswordChanged(String v) => emit(state.copyWith(confirmPassword: v, failure: null));
-  void togglePasswordVisibility() => emit(state.copyWith(isPasswordVisible: !state.isPasswordVisible));
-  void dismissScholarshipDialog() => emit(state.copyWith(scholarshipNotFound: false));
+  void firstNameChanged(String v) =>
+      emit(state.copyWith(firstName: v, failure: null));
+  void lastNameChanged(String v) =>
+      emit(state.copyWith(lastName: v, failure: null));
+  void matriculeChanged(String v) =>
+      emit(state.copyWith(matricule: v, failure: null));
+  void classNameChanged(String v) =>
+      emit(state.copyWith(className: v, failure: null));
+  void claimsScholarshipToggled(bool v) =>
+      emit(state.copyWith(claimsScholarship: v, failure: null));
+  void passwordChanged(String v) =>
+      emit(state.copyWith(password: v, failure: null));
+  void confirmPasswordChanged(String v) =>
+      emit(state.copyWith(confirmPassword: v, failure: null));
+  void togglePasswordVisibility() =>
+      emit(state.copyWith(isPasswordVisible: !state.isPasswordVisible));
+  void dismissScholarshipDialog() =>
+      emit(state.copyWith(scholarshipNotFound: false));
 
   void previousStep() {
     if (state.currentStep > 0) {
@@ -114,8 +123,12 @@ class RegisterCubit extends Cubit<RegisterState> {
   }
 
   bool validateStep0() {
-    if (state.firstName.trim().isEmpty || state.lastName.trim().isEmpty || state.matricule.trim().isEmpty) {
-      emit(state.copyWith(failure: const ValidationFailure('Veuillez remplir le prénom, le nom et le matricule.')));
+    if (state.firstName.trim().isEmpty ||
+        state.lastName.trim().isEmpty ||
+        state.matricule.trim().isEmpty) {
+      emit(state.copyWith(
+          failure: const ValidationFailure(
+              'Veuillez remplir le prénom, le nom et le matricule.')));
       return false;
     }
     emit(state.copyWith(currentStep: 1, failure: null));
@@ -125,7 +138,8 @@ class RegisterCubit extends Cubit<RegisterState> {
   Future<void> validateStep1() async {
     if (!state.claimsScholarship) {
       // Non-boursier -> proceed directly to step 2
-      emit(state.copyWith(currentStep: 2, scholarshipVerified: false, failure: null));
+      emit(state.copyWith(
+          currentStep: 2, scholarshipVerified: false, failure: null));
       return;
     }
 
@@ -184,13 +198,15 @@ class RegisterCubit extends Cubit<RegisterState> {
 
     if (pwd.length < 6) {
       emit(state.copyWith(
-        failure: const ValidationFailure('Le mot de passe doit contenir au moins 6 caractères.'),
+        failure: const ValidationFailure(
+            'Le mot de passe doit contenir au moins 6 caractères.'),
       ));
       return;
     }
     if (pwd != confirm) {
       emit(state.copyWith(
-        failure: const ValidationFailure('Les deux mots de passe ne correspondent pas.'),
+        failure: const ValidationFailure(
+            'Les deux mots de passe ne correspondent pas.'),
       ));
       return;
     }
@@ -202,13 +218,16 @@ class RegisterCubit extends Cubit<RegisterState> {
       firstName: state.firstName.trim(),
       lastName: state.lastName.trim(),
       password: pwd,
-      className: state.className.trim().isNotEmpty ? state.className.trim() : null,
+      className:
+          state.className.trim().isNotEmpty ? state.className.trim() : null,
       isScholarship: state.claimsScholarship,
     );
 
     result.when(
-      success: (user) => emit(state.copyWith(status: RegisterStatus.success, user: user)),
-      failure: (failure) => emit(state.copyWith(status: RegisterStatus.error, failure: failure)),
+      success: (user) =>
+          emit(state.copyWith(status: RegisterStatus.success, user: user)),
+      failure: (failure) =>
+          emit(state.copyWith(status: RegisterStatus.error, failure: failure)),
     );
   }
 }

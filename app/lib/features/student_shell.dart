@@ -20,12 +20,14 @@ class StudentShell extends StatelessWidget {
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.restaurant_outlined),
-            selectedIcon: Icon(Icons.restaurant_rounded, color: AppColors.primary),
+            selectedIcon:
+                Icon(Icons.restaurant_rounded, color: AppColors.primary),
             label: 'Menu',
           ),
           NavigationDestination(
             icon: Icon(Icons.qr_code_2_outlined),
-            selectedIcon: Icon(Icons.qr_code_2_rounded, color: AppColors.primary),
+            selectedIcon:
+                Icon(Icons.qr_code_2_rounded, color: AppColors.primary),
             label: 'Mon QR',
           ),
           NavigationDestination(

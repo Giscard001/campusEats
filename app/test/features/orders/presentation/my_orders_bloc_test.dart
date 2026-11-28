@@ -35,7 +35,10 @@ class MockOrderRepository implements OrderRepository {
   Future<Result<List<Slot>>> getSlots(DateTime date) async => const Success([]);
 
   @override
-  Future<Result<Order>> placeOrder({required String dishId, required String slotId, required DateTime date}) async {
+  Future<Result<Order>> placeOrder(
+      {required String dishId,
+      required String slotId,
+      required DateTime date}) async {
     throw UnimplementedError();
   }
 }
@@ -69,8 +72,10 @@ void main() {
       bloc.close();
     });
 
-    test('optimistic cancel immediately sets status to cancelled and succeeds', () async {
-      await Future.delayed(const Duration(milliseconds: 50)); // let initial load complete
+    test('optimistic cancel immediately sets status to cancelled and succeeds',
+        () async {
+      await Future.delayed(
+          const Duration(milliseconds: 50)); // let initial load complete
 
       bloc.add(const CancelOrderRequested('ord_1'));
 
@@ -79,7 +84,8 @@ void main() {
         emitsThrough(
           predicate<MyOrdersState>((state) {
             final o = state.orders.firstWhere((e) => e.id == 'ord_1');
-            return o.status == OrderStatus.cancelled && state.snackBarMessage == 'Commande annulée avec succès.';
+            return o.status == OrderStatus.cancelled &&
+                state.snackBarMessage == 'Commande annulée avec succès.';
           }),
         ),
       );
@@ -97,7 +103,8 @@ void main() {
           predicate<MyOrdersState>((state) {
             final o = state.orders.firstWhere((e) => e.id == 'ord_1');
             // Rolled back to pending!
-            return o.status == OrderStatus.pending && (state.snackBarMessage?.contains('Échec') ?? false);
+            return o.status == OrderStatus.pending &&
+                (state.snackBarMessage?.contains('Échec') ?? false);
           }),
         ),
       );

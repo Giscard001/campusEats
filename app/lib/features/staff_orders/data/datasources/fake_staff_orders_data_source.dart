@@ -80,7 +80,11 @@ class FakeStaffOrdersDataSource implements StaffOrdersRemoteDataSource {
   }
 
   @override
-  Future<PagedResult<Order>> orders({required DateTime date, String? slotId, String? query, int page = 1}) async {
+  Future<PagedResult<Order>> orders(
+      {required DateTime date,
+      String? slotId,
+      String? query,
+      int page = 1}) async {
     await Future.delayed(const Duration(milliseconds: 200));
     var filtered = _orders;
     if (slotId != null && slotId.isNotEmpty && slotId != 'all') {
@@ -88,7 +92,11 @@ class FakeStaffOrdersDataSource implements StaffOrdersRemoteDataSource {
     }
     if (query != null && query.isNotEmpty) {
       final q = query.toLowerCase();
-      filtered = filtered.where((o) => o.studentName.toLowerCase().contains(q) || o.studentMatricule.toLowerCase().contains(q)).toList();
+      filtered = filtered
+          .where((o) =>
+              o.studentName.toLowerCase().contains(q) ||
+              o.studentMatricule.toLowerCase().contains(q))
+          .toList();
     }
 
     return PagedResult(
@@ -109,10 +117,12 @@ class FakeStaffOrdersDataSource implements StaffOrdersRemoteDataSource {
   }
 
   @override
-  Future<void> bulkMarkReady({required String slotId, required DateTime date}) async {
+  Future<void> bulkMarkReady(
+      {required String slotId, required DateTime date}) async {
     await Future.delayed(const Duration(milliseconds: 200));
     for (var i = 0; i < _orders.length; i++) {
-      if (_orders[i].slotId == slotId && _orders[i].status == OrderStatus.pending) {
+      if (_orders[i].slotId == slotId &&
+          _orders[i].status == OrderStatus.pending) {
         _orders[i] = _orders[i].copyWith(status: OrderStatus.ready);
       }
     }

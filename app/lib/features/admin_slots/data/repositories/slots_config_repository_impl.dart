@@ -13,5 +13,6 @@ class SlotsConfigRepositoryImpl implements SlotsConfigRepository {
   Future<Result<SlotsConfig>> load() => guardRequest(_remote.load);
 
   @override
-  Future<Result<void>> save(SlotsConfig config) => guardRequest(() => _remote.save(config));
+  Future<Result<void>> save(SlotsConfig config) =>
+      guardRequest(() => _remote.save(config));
 }

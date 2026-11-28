@@ -7,9 +7,13 @@ import 'package:campuseats/features/admin_scholarships/domain/entities/scholarsh
 
 abstract interface class ScholarshipsRemoteDataSource {
   Future<PagedResult<Scholar>> list({String? query, int page = 1});
-  Future<Scholar> add({required String lastName, required String firstName, required String matricule});
+  Future<Scholar> add(
+      {required String lastName,
+      required String firstName,
+      required String matricule});
   Future<void> delete(String id);
-  Future<ImportResult> importCsv({required String fileName, required List<int> bytes});
+  Future<ImportResult> importCsv(
+      {required String fileName, required List<int> bytes});
   Future<List<PendingAccount>> pending();
   Future<void> approve(String id, {required bool asScholarship});
 }
@@ -20,22 +24,34 @@ class ScholarshipsRemoteDataSourceImpl implements ScholarshipsRemoteDataSource {
   final Dio _dio;
 
   @override
-  Future<PagedResult<Scholar>> list({String? query, int page = 1}) async => pagedFromJson(
+  Future<PagedResult<Scholar>> list({String? query, int page = 1}) async =>
+      pagedFromJson(
         await _dio.requestMap(
           'GET',
           '/scholarships',
-          query: {if (query != null && query.isNotEmpty) 'q': query, 'page': page, 'limit': 20},
+          query: {
+            if (query != null && query.isNotEmpty) 'q': query,
+            'page': page,
+            'limit': 20
+          },
         ),
         ScholarshipModel.scholarFromJson,
       );
 
   @override
-  Future<Scholar> add({required String lastName, required String firstName, required String matricule}) async =>
+  Future<Scholar> add(
+          {required String lastName,
+          required String firstName,
+          required String matricule}) async =>
       ScholarshipModel.scholarFromJson(
         await _dio.requestMap(
           'POST',
           '/scholarships',
-          data: {'lastName': lastName, 'firstName': firstName, 'matricule': matricule},
+          data: {
+            'lastName': lastName,
+            'firstName': firstName,
+            'matricule': matricule
+          },
         ),
       );
 
@@ -45,18 +61,23 @@ class ScholarshipsRemoteDataSourceImpl implements ScholarshipsRemoteDataSource {
   }
 
   @override
-  Future<ImportResult> importCsv({required String fileName, required List<int> bytes}) async {
-    final form = FormData.fromMap({'file': MultipartFile.fromBytes(bytes, filename: fileName)});
-    return ScholarshipModel.importResultFromJson(await _dio.requestMap('POST', '/scholarships/import', data: form));
+  Future<ImportResult> importCsv(
+      {required String fileName, required List<int> bytes}) async {
+    final form = FormData.fromMap(
+        {'file': MultipartFile.fromBytes(bytes, filename: fileName)});
+    return ScholarshipModel.importResultFromJson(
+        await _dio.requestMap('POST', '/scholarships/import', data: form));
   }
 
   @override
   Future<List<PendingAccount>> pending() async => [
-        for (final j in await _dio.requestList('GET', '/accounts/pending')) ScholarshipModel.pendingFromJson(j),
+        for (final j in await _dio.requestList('GET', '/accounts/pending'))
+          ScholarshipModel.pendingFromJson(j),
       ];
 
   @override
   Future<void> approve(String id, {required bool asScholarship}) async {
-    await _dio.requestMap('POST', '/accounts/$id/approve', data: {'asScholarship': asScholarship});
+    await _dio.requestMap('POST', '/accounts/$id/approve',
+        data: {'asScholarship': asScholarship});
   }
 }

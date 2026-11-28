@@ -20,7 +20,8 @@ class Dish extends Equatable {
   bool get isAvailable => availablePortions > 0;
 
   @override
-  List<Object?> get props => [id, name, description, photoUrl, portions, availablePortions];
+  List<Object?> get props =>
+      [id, name, description, photoUrl, portions, availablePortions];
 }
 
 class DailyMenu extends Equatable {

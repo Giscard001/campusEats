@@ -71,7 +71,8 @@ class _IdentityQrPageState extends State<IdentityQrPage> {
             ? const Center(child: CircularProgressIndicator())
             : (_error != null || _qrData == null)
                 ? ErrorView(
-                    message: _error ?? 'Impossible de charger votre QR d\'identité.',
+                    message:
+                        _error ?? 'Impossible de charger votre QR d\'identité.',
                     onRetry: _loadIdentityQr,
                   )
                 : Padding(
@@ -94,7 +95,8 @@ class _IdentityQrPageState extends State<IdentityQrPage> {
                           ),
                           child: const Row(
                             children: [
-                              Icon(Icons.info_outline_rounded, color: AppColors.primary, size: 20),
+                              Icon(Icons.info_outline_rounded,
+                                  color: AppColors.primary, size: 20),
                               SizedBox(width: 12),
                               Expanded(
                                 child: Text(

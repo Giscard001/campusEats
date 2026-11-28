@@ -35,7 +35,8 @@ class _StartupErrorApp extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.error_outline_rounded, color: Colors.red, size: 56),
+                  const Icon(Icons.error_outline_rounded,
+                      color: Colors.red, size: 56),
                   const SizedBox(height: 16),
                   const Text(
                     'Erreur de démarrage CampusEats',
@@ -51,7 +52,10 @@ class _StartupErrorApp extends StatelessWidget {
                   const SizedBox(height: 20),
                   const SelectableText(
                     'Exemple :\nflutter run --dart-define=USE_MOCKS=false --dart-define=API_BASE_URL=http://10.0.2.2:3000',
-                    style: TextStyle(fontSize: 12, fontFamily: 'monospace', color: Colors.black54),
+                    style: TextStyle(
+                        fontSize: 12,
+                        fontFamily: 'monospace',
+                        color: Colors.black54),
                     textAlign: TextAlign.center,
                   ),
                 ],

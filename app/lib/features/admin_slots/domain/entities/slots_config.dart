@@ -13,7 +13,9 @@ class SlotConfig extends Equatable {
   final int capacity;
   final bool active;
 
-  SlotConfig copyWith({String? id, String? label, int? capacity, bool? active}) => SlotConfig(
+  SlotConfig copyWith(
+          {String? id, String? label, int? capacity, bool? active}) =>
+      SlotConfig(
         id: id ?? this.id,
         label: label ?? this.label,
         capacity: capacity ?? this.capacity,
@@ -33,7 +35,8 @@ class SlotsConfig extends Equatable {
   final String cutoffTime;
   final List<SlotConfig> slots;
 
-  SlotsConfig copyWith({String? cutoffTime, List<SlotConfig>? slots}) => SlotsConfig(
+  SlotsConfig copyWith({String? cutoffTime, List<SlotConfig>? slots}) =>
+      SlotsConfig(
         cutoffTime: cutoffTime ?? this.cutoffTime,
         slots: slots ?? this.slots,
       );

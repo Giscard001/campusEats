@@ -58,7 +58,9 @@ class _SlotsConfigPageState extends State<SlotsConfigPage> {
     setState(() => _isSaving = false);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Configuration des créneaux enregistrée avec succès !')),
+        const SnackBar(
+            content:
+                Text('Configuration des créneaux enregistrée avec succès !')),
       );
     }
   }
@@ -91,20 +93,25 @@ class _SlotsConfigPageState extends State<SlotsConfigPage> {
                     const Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Heure limite de commande', style: AppTextStyles.titleMedium),
+                        Text('Heure limite de commande',
+                            style: AppTextStyles.titleMedium),
                         SizedBox(height: 4),
-                        Text('UTC+0 (Heure de Ouagadougou)', style: AppTextStyles.caption),
+                        Text('UTC+0 (Heure de Ouagadougou)',
+                            style: AppTextStyles.caption),
                       ],
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
                         color: AppColors.primaryContainer,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
                         cfg.cutoffTime,
-                        style: AppTextStyles.titleMedium.copyWith(color: AppColors.primaryDark, fontWeight: FontWeight.bold),
+                        style: AppTextStyles.titleMedium.copyWith(
+                            color: AppColors.primaryDark,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],
@@ -113,7 +120,8 @@ class _SlotsConfigPageState extends State<SlotsConfigPage> {
             ),
             const SizedBox(height: 24),
 
-            const Text('Créneaux de passage & Capacités', style: AppTextStyles.h2),
+            const Text('Créneaux de passage & Capacités',
+                style: AppTextStyles.h2),
             const SizedBox(height: 12),
 
             ...cfg.slots.asMap().entries.map((entry) {
@@ -132,7 +140,8 @@ class _SlotsConfigPageState extends State<SlotsConfigPage> {
                         onChanged: (active) {
                           final updatedSlots = List<SlotConfig>.from(cfg.slots);
                           updatedSlots[idx] = slot.copyWith(active: active);
-                          setState(() => _config = cfg.copyWith(slots: updatedSlots));
+                          setState(() =>
+                              _config = cfg.copyWith(slots: updatedSlots));
                         },
                       ),
                       const SizedBox(width: 8),
@@ -141,7 +150,8 @@ class _SlotsConfigPageState extends State<SlotsConfigPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(slot.label, style: AppTextStyles.titleMedium),
-                            Text('Capacité maximale : ${slot.capacity}', style: AppTextStyles.caption),
+                            Text('Capacité maximale : ${slot.capacity}',
+                                style: AppTextStyles.caption),
                           ],
                         ),
                       ),
@@ -149,19 +159,25 @@ class _SlotsConfigPageState extends State<SlotsConfigPage> {
                         icon: const Icon(Icons.remove_circle_outline_rounded),
                         onPressed: slot.capacity > 10
                             ? () {
-                                final updatedSlots = List<SlotConfig>.from(cfg.slots);
-                                updatedSlots[idx] = slot.copyWith(capacity: slot.capacity - 5);
-                                setState(() => _config = cfg.copyWith(slots: updatedSlots));
+                                final updatedSlots =
+                                    List<SlotConfig>.from(cfg.slots);
+                                updatedSlots[idx] =
+                                    slot.copyWith(capacity: slot.capacity - 5);
+                                setState(() => _config =
+                                    cfg.copyWith(slots: updatedSlots));
                               }
                             : null,
                       ),
-                      Text('${slot.capacity}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                      Text('${slot.capacity}',
+                          style: const TextStyle(fontWeight: FontWeight.bold)),
                       IconButton(
                         icon: const Icon(Icons.add_circle_outline_rounded),
                         onPressed: () {
                           final updatedSlots = List<SlotConfig>.from(cfg.slots);
-                          updatedSlots[idx] = slot.copyWith(capacity: slot.capacity + 5);
-                          setState(() => _config = cfg.copyWith(slots: updatedSlots));
+                          updatedSlots[idx] =
+                              slot.copyWith(capacity: slot.capacity + 5);
+                          setState(() =>
+                              _config = cfg.copyWith(slots: updatedSlots));
                         },
                       ),
                     ],

@@ -40,7 +40,8 @@ class PendingAccount extends Equatable {
   bool get hasCandidateMatch => candidate != null;
 
   @override
-  List<Object?> get props => [id, lastName, firstName, matricule, className, candidate];
+  List<Object?> get props =>
+      [id, lastName, firstName, matricule, className, candidate];
 }
 
 class ImportLineError extends Equatable {

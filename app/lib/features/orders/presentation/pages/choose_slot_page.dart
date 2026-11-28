@@ -44,9 +44,11 @@ class _ChooseSlotView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<PlaceOrderCubit, PlaceOrderState>(
       listener: (context, state) {
-        if (state.status == PlaceOrderStatus.success && state.createdOrder != null) {
+        if (state.status == PlaceOrderStatus.success &&
+            state.createdOrder != null) {
           context.go('/student/order-confirmed', extra: state.createdOrder);
-        } else if (state.status == PlaceOrderStatus.error && state.failure != null) {
+        } else if (state.status == PlaceOrderStatus.error &&
+            state.failure != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.failure!.message),
@@ -85,16 +87,21 @@ class _ChooseSlotView extends StatelessWidget {
                                     color: AppColors.primaryContainer,
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  child: const Icon(Icons.restaurant_rounded, color: AppColors.primary),
+                                  child: const Icon(Icons.restaurant_rounded,
+                                      color: AppColors.primary),
                                 ),
                                 const SizedBox(width: 14),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Text(state.dish.name, style: AppTextStyles.titleMedium),
+                                      Text(state.dish.name,
+                                          style: AppTextStyles.titleMedium),
                                       const SizedBox(height: 4),
-                                      Text('Repas du ${Fmt.fullDate(state.date)}', style: AppTextStyles.caption),
+                                      Text(
+                                          'Repas du ${Fmt.fullDate(state.date)}',
+                                          style: AppTextStyles.caption),
                                     ],
                                   ),
                                 ),
@@ -104,7 +111,8 @@ class _ChooseSlotView extends StatelessWidget {
                         ),
                         const SizedBox(height: 24),
 
-                        const Text('Sélectionnez votre heure de passage', style: AppTextStyles.h3),
+                        const Text('Sélectionnez votre heure de passage',
+                            style: AppTextStyles.h3),
                         const SizedBox(height: 6),
                         const Text(
                           'Les créneaux permettent d\'éviter les files d\'attente à la cantine.',
@@ -120,9 +128,11 @@ class _ChooseSlotView extends StatelessWidget {
                               SkeletonBox(width: double.infinity, height: 72),
                             ],
                           )
-                        else if (state.status == PlaceOrderStatus.error && state.slots.isEmpty)
+                        else if (state.status == PlaceOrderStatus.error &&
+                            state.slots.isEmpty)
                           ErrorView(
-                            message: state.failure?.message ?? 'Impossible de charger les créneaux',
+                            message: state.failure?.message ??
+                                'Impossible de charger les créneaux',
                             onRetry: cubit.loadSlots,
                           )
                         else
@@ -130,10 +140,12 @@ class _ChooseSlotView extends StatelessWidget {
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: state.slots.length,
-                            separatorBuilder: (_, __) => const SizedBox(height: 12),
+                            separatorBuilder: (_, __) =>
+                                const SizedBox(height: 12),
                             itemBuilder: (context, index) {
                               final slot = state.slots[index];
-                              final isSelected = state.selectedSlot?.id == slot.id;
+                              final isSelected =
+                                  state.selectedSlot?.id == slot.id;
 
                               return _SlotSelectionCard(
                                 slot: slot,
@@ -157,8 +169,10 @@ class _ChooseSlotView extends StatelessWidget {
                   child: AppButton(
                     text: 'Confirmer ma commande',
                     isLoading: state.status == PlaceOrderStatus.submitting,
-                    onPressed: state.selectedSlot != null ? cubit.submitOrder : null,
-                    icon: const Icon(Icons.check_circle_outline_rounded, size: 18),
+                    onPressed:
+                        state.selectedSlot != null ? cubit.submitOrder : null,
+                    icon: const Icon(Icons.check_circle_outline_rounded,
+                        size: 18),
                   ),
                 ),
               ],
@@ -193,7 +207,9 @@ class _SlotSelectionCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: isFull
               ? AppColors.surfaceVariant.withValues(alpha: 0.6)
-              : (isSelected ? AppColors.primaryContainer.withValues(alpha: 0.4) : AppColors.surface),
+              : (isSelected
+                  ? AppColors.primaryContainer.withValues(alpha: 0.4)
+                  : AppColors.surface),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isSelected
@@ -207,7 +223,9 @@ class _SlotSelectionCard extends StatelessWidget {
             Icon(
               isSelected
                   ? Icons.radio_button_checked_rounded
-                  : (isFull ? Icons.block_rounded : Icons.radio_button_unchecked_rounded),
+                  : (isFull
+                      ? Icons.block_rounded
+                      : Icons.radio_button_unchecked_rounded),
               color: isSelected
                   ? AppColors.primary
                   : (isFull ? AppColors.textMuted : AppColors.border),
@@ -220,14 +238,17 @@ class _SlotSelectionCard extends StatelessWidget {
                   Text(
                     slot.label,
                     style: AppTextStyles.titleMedium.copyWith(
-                      color: isFull ? AppColors.textMuted : AppColors.textPrimary,
+                      color:
+                          isFull ? AppColors.textMuted : AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     '${slot.startTime} à ${slot.endTime}',
                     style: AppTextStyles.caption.copyWith(
-                      color: isFull ? AppColors.textMuted : AppColors.textSecondary,
+                      color: isFull
+                          ? AppColors.textMuted
+                          : AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -236,14 +257,18 @@ class _SlotSelectionCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: isFull ? AppColors.statusCancelledBg : AppColors.surfaceVariant,
+                color: isFull
+                    ? AppColors.statusCancelledBg
+                    : AppColors.surfaceVariant,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
                 isFull ? 'Complet' : '${slot.remaining} places',
                 style: AppTextStyles.caption.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: isFull ? AppColors.statusCancelled : AppColors.textSecondary,
+                  color: isFull
+                      ? AppColors.statusCancelled
+                      : AppColors.textSecondary,
                 ),
               ),
             ),

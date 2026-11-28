@@ -42,7 +42,8 @@ class LoginState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [status, matricule, password, isPasswordVisible, failure, user];
+  List<Object?> get props =>
+      [status, matricule, password, isPasswordVisible, failure, user];
 }
 
 class LoginCubit extends Cubit<LoginState> {
@@ -69,7 +70,8 @@ class LoginCubit extends Cubit<LoginState> {
     if (mat.isEmpty || pwd.isEmpty) {
       emit(state.copyWith(
         status: LoginStatus.error,
-        failure: const ValidationFailure('Veuillez remplir tous les champs obligatoires.'),
+        failure: const ValidationFailure(
+            'Veuillez remplir tous les champs obligatoires.'),
       ));
       return;
     }
@@ -78,8 +80,10 @@ class LoginCubit extends Cubit<LoginState> {
 
     final result = await _authRepository.login(matricule: mat, password: pwd);
     result.when(
-      success: (user) => emit(state.copyWith(status: LoginStatus.success, user: user)),
-      failure: (failure) => emit(state.copyWith(status: LoginStatus.error, failure: failure)),
+      success: (user) =>
+          emit(state.copyWith(status: LoginStatus.success, user: user)),
+      failure: (failure) =>
+          emit(state.copyWith(status: LoginStatus.error, failure: failure)),
     );
   }
 }

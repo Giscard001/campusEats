@@ -10,7 +10,8 @@ abstract final class UserModel {
       matricule: jsonString(json, 'matricule'),
       role: UserRole.fromString(jsonStringOrNull(json, 'role')),
       status: AccountStatus.fromString(jsonStringOrNull(json, 'status')),
-      eligibility: EligibilityType.fromString(jsonStringOrNull(json, 'eligibility')),
+      eligibility:
+          EligibilityType.fromString(jsonStringOrNull(json, 'eligibility')),
       className: jsonStringOrNull(json, 'className'),
       subscriptionEnd: jsonDateOrNull(json, 'subscriptionEnd'),
       photoUrl: jsonStringOrNull(json, 'photoUrl'),
@@ -28,7 +29,8 @@ abstract final class UserModel {
         'status': user.status.name,
         'eligibility': user.eligibility.name,
         if (user.className != null) 'className': user.className,
-        if (user.subscriptionEnd != null) 'subscriptionEnd': user.subscriptionEnd!.toIso8601String(),
+        if (user.subscriptionEnd != null)
+          'subscriptionEnd': user.subscriptionEnd!.toIso8601String(),
         if (user.photoUrl != null) 'photoUrl': user.photoUrl,
         if (user.email != null) 'email': user.email,
         if (user.phone != null) 'phone': user.phone,

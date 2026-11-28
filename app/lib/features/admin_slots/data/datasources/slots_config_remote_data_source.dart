@@ -38,7 +38,8 @@ class SlotsConfigRemoteDataSourceImpl implements SlotsConfigRemoteDataSource {
       data: {
         'cutoffTime': config.cutoffTime,
         'slots': [
-          for (final s in config.slots) {'id': s.id, 'capacity': s.capacity, 'active': s.active},
+          for (final s in config.slots)
+            {'id': s.id, 'capacity': s.capacity, 'active': s.active},
         ],
       },
     );

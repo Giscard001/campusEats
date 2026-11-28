@@ -33,7 +33,8 @@ final class SearchQueryChanged extends StaffOrdersEvent {
 }
 
 final class UpdateOrderStatusRequested extends StaffOrdersEvent {
-  const UpdateOrderStatusRequested({required this.orderId, required this.newStatus});
+  const UpdateOrderStatusRequested(
+      {required this.orderId, required this.newStatus});
   final String orderId;
   final OrderStatus newStatus;
   @override
@@ -94,7 +95,15 @@ class StaffOrdersState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [status, summary, orders, selectedSlotId, searchQuery, failure, snackBarMessage];
+  List<Object?> get props => [
+        status,
+        summary,
+        orders,
+        selectedSlotId,
+        searchQuery,
+        failure,
+        snackBarMessage
+      ];
 }
 
 class StaffOrdersBloc extends Bloc<StaffOrdersEvent, StaffOrdersState> {
@@ -107,32 +116,39 @@ class StaffOrdersBloc extends Bloc<StaffOrdersEvent, StaffOrdersState> {
     on<AutoRefreshTriggered>(_onAutoRefresh);
 
     add(const LoadStaffOrders());
-    _refreshTimer = Timer.periodic(const Duration(seconds: 30), (_) => add(const AutoRefreshTriggered()));
+    _refreshTimer = Timer.periodic(
+        const Duration(seconds: 30), (_) => add(const AutoRefreshTriggered()));
   }
 
   final StaffOrdersRepository _repository;
   Timer? _refreshTimer;
 
-  Future<void> _onLoad(LoadStaffOrders event, Emitter<StaffOrdersState> emit) async {
+  Future<void> _onLoad(
+      LoadStaffOrders event, Emitter<StaffOrdersState> emit) async {
     emit(state.copyWith(status: StaffOrdersStatus.loading, failure: null));
     await _fetchData(emit);
   }
 
-  Future<void> _onSlotChanged(SlotFilterChanged event, Emitter<StaffOrdersState> emit) async {
-    emit(state.copyWith(selectedSlotId: event.slotId, status: StaffOrdersStatus.loading));
+  Future<void> _onSlotChanged(
+      SlotFilterChanged event, Emitter<StaffOrdersState> emit) async {
+    emit(state.copyWith(
+        selectedSlotId: event.slotId, status: StaffOrdersStatus.loading));
     await _fetchData(emit);
   }
 
-  Future<void> _onSearchChanged(SearchQueryChanged event, Emitter<StaffOrdersState> emit) async {
+  Future<void> _onSearchChanged(
+      SearchQueryChanged event, Emitter<StaffOrdersState> emit) async {
     emit(state.copyWith(searchQuery: event.query));
     await _fetchData(emit);
   }
 
-  Future<void> _onAutoRefresh(AutoRefreshTriggered event, Emitter<StaffOrdersState> emit) async {
+  Future<void> _onAutoRefresh(
+      AutoRefreshTriggered event, Emitter<StaffOrdersState> emit) async {
     await _fetchData(emit, silent: true);
   }
 
-  Future<void> _fetchData(Emitter<StaffOrdersState> emit, {bool silent = false}) async {
+  Future<void> _fetchData(Emitter<StaffOrdersState> emit,
+      {bool silent = false}) async {
     final now = DateTime.now();
     final summaryRes = await _repository.getSummary(now);
     final ordersRes = await _repository.getOrders(
@@ -146,17 +162,21 @@ class StaffOrdersBloc extends Bloc<StaffOrdersEvent, StaffOrdersState> {
     Failure? failure;
 
     summaryRes.when(success: (s) => summary = s, failure: (f) => failure = f);
-    ordersRes.when(success: (p) => orders = p.items, failure: (f) => failure ??= f);
+    ordersRes.when(
+        success: (p) => orders = p.items, failure: (f) => failure ??= f);
 
     emit(state.copyWith(
-      status: failure != null && !silent ? StaffOrdersStatus.error : StaffOrdersStatus.success,
+      status: failure != null && !silent
+          ? StaffOrdersStatus.error
+          : StaffOrdersStatus.success,
       summary: summary ?? state.summary,
       orders: orders,
       failure: failure,
     ));
   }
 
-  Future<void> _onUpdateStatus(UpdateOrderStatusRequested event, Emitter<StaffOrdersState> emit) async {
+  Future<void> _onUpdateStatus(
+      UpdateOrderStatusRequested event, Emitter<StaffOrdersState> emit) async {
     final previousOrders = List<Order>.from(state.orders);
 
     // Optimistic update
@@ -166,7 +186,8 @@ class StaffOrdersBloc extends Bloc<StaffOrdersEvent, StaffOrdersState> {
     ];
     emit(state.copyWith(orders: updated));
 
-    final result = await _repository.updateStatus(event.orderId, event.newStatus);
+    final result =
+        await _repository.updateStatus(event.orderId, event.newStatus);
     result.when(
       success: (_) {
         // Refresh summary
@@ -182,15 +203,20 @@ class StaffOrdersBloc extends Bloc<StaffOrdersEvent, StaffOrdersState> {
     );
   }
 
-  Future<void> _onBulkReady(BulkMarkReadyRequested event, Emitter<StaffOrdersState> emit) async {
-    emit(state.copyWith(snackBarMessage: 'Passage en "Prêt" pour le créneau...'));
-    final result = await _repository.bulkMarkReady(slotId: event.slotId, date: DateTime.now());
+  Future<void> _onBulkReady(
+      BulkMarkReadyRequested event, Emitter<StaffOrdersState> emit) async {
+    emit(state.copyWith(
+        snackBarMessage: 'Passage en "Prêt" pour le créneau...'));
+    final result = await _repository.bulkMarkReady(
+        slotId: event.slotId, date: DateTime.now());
     result.when(
       success: (_) {
-        emit(state.copyWith(snackBarMessage: 'Toutes les commandes du créneau sont prêtes !'));
+        emit(state.copyWith(
+            snackBarMessage: 'Toutes les commandes du créneau sont prêtes !'));
         add(const LoadStaffOrders());
       },
-      failure: (failure) => emit(state.copyWith(snackBarMessage: failure.message)),
+      failure: (failure) =>
+          emit(state.copyWith(snackBarMessage: failure.message)),
     );
   }
 

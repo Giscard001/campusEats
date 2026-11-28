@@ -143,7 +143,8 @@ class _MenuPlannerPageState extends State<MenuPlannerPage> {
               : (_catalogue.isEmpty
                   ? const EmptyView(
                       title: 'Aucun plat au catalogue',
-                      message: 'Ajoutez d\'abord des plats dans le catalogue avant de planifier un menu.',
+                      message:
+                          'Ajoutez d\'abord des plats dans le catalogue avant de planifier un menu.',
                       icon: Icons.restaurant_menu_rounded,
                     )
                   : SingleChildScrollView(
@@ -156,16 +157,21 @@ class _MenuPlannerPageState extends State<MenuPlannerPage> {
                             child: Padding(
                               padding: const EdgeInsets.all(16),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      const Text('Date de programmation', style: AppTextStyles.titleMedium),
+                                      const Text('Date de programmation',
+                                          style: AppTextStyles.titleMedium),
                                       const SizedBox(height: 4),
                                       Text(
-                                        DateFormat('EEEE d MMMM yyyy', 'fr_FR').format(_selectedDate),
-                                        style: AppTextStyles.bodyMedium.copyWith(
+                                        DateFormat('EEEE d MMMM yyyy', 'fr_FR')
+                                            .format(_selectedDate),
+                                        style:
+                                            AppTextStyles.bodyMedium.copyWith(
                                           color: AppColors.primary,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -173,13 +179,17 @@ class _MenuPlannerPageState extends State<MenuPlannerPage> {
                                     ],
                                   ),
                                   IconButton(
-                                    icon: const Icon(Icons.calendar_today_rounded, color: AppColors.primary),
+                                    icon: const Icon(
+                                        Icons.calendar_today_rounded,
+                                        color: AppColors.primary),
                                     onPressed: () async {
                                       final picked = await showDatePicker(
                                         context: context,
                                         initialDate: _selectedDate,
-                                        firstDate: DateTime.now().subtract(const Duration(days: 7)),
-                                        lastDate: DateTime.now().add(const Duration(days: 30)),
+                                        firstDate: DateTime.now()
+                                            .subtract(const Duration(days: 7)),
+                                        lastDate: DateTime.now()
+                                            .add(const Duration(days: 30)),
                                       );
                                       if (picked != null) {
                                         setState(() => _selectedDate = picked);
@@ -196,20 +206,25 @@ class _MenuPlannerPageState extends State<MenuPlannerPage> {
                           // Published switch
                           Card(
                             child: SwitchListTile(
-                              title: const Text('Publier ce menu aux étudiants', style: AppTextStyles.titleMedium),
-                              subtitle: const Text('Si désactivé, le menu reste en brouillon invisible.'),
+                              title: const Text('Publier ce menu aux étudiants',
+                                  style: AppTextStyles.titleMedium),
+                              subtitle: const Text(
+                                  'Si désactivé, le menu reste en brouillon invisible.'),
                               value: _isPublished,
                               activeThumbColor: AppColors.primary,
-                              onChanged: (v) => setState(() => _isPublished = v),
+                              onChanged: (v) =>
+                                  setState(() => _isPublished = v),
                             ),
                           ),
                           const SizedBox(height: 24),
 
-                          const Text('Plats proposés ce jour', style: AppTextStyles.h2),
+                          const Text('Plats proposés ce jour',
+                              style: AppTextStyles.h2),
                           const SizedBox(height: 12),
 
                           ..._catalogue.map((dish) {
-                            final isSelected = _selectedPortions.containsKey(dish.id);
+                            final isSelected =
+                                _selectedPortions.containsKey(dish.id);
                             final portions = _selectedPortions[dish.id] ?? 80;
 
                             return Card(
@@ -222,7 +237,8 @@ class _MenuPlannerPageState extends State<MenuPlannerPage> {
                                       contentPadding: EdgeInsets.zero,
                                       value: isSelected,
                                       activeColor: AppColors.primary,
-                                      title: Text(dish.name, style: AppTextStyles.titleSmall),
+                                      title: Text(dish.name,
+                                          style: AppTextStyles.titleSmall),
                                       subtitle: dish.description.isNotEmpty
                                           ? Text(
                                               dish.description,
@@ -243,24 +259,37 @@ class _MenuPlannerPageState extends State<MenuPlannerPage> {
                                     ),
                                     if (isSelected)
                                       Padding(
-                                        padding: const EdgeInsets.only(left: 12, right: 4, bottom: 4),
+                                        padding: const EdgeInsets.only(
+                                            left: 12, right: 4, bottom: 4),
                                         child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Text('Portions prévues : $portions', style: AppTextStyles.caption),
+                                            Text('Portions prévues : $portions',
+                                                style: AppTextStyles.caption),
                                             Row(
                                               children: [
                                                 IconButton(
-                                                  icon: const Icon(Icons.remove_circle_outline_rounded),
+                                                  icon: const Icon(Icons
+                                                      .remove_circle_outline_rounded),
                                                   onPressed: portions > 10
-                                                      ? () => setState(() => _selectedPortions[dish.id] = portions - 10)
+                                                      ? () => setState(() =>
+                                                          _selectedPortions[
+                                                                  dish.id] =
+                                                              portions - 10)
                                                       : null,
                                                 ),
-                                                Text('$portions', style: const TextStyle(fontWeight: FontWeight.bold)),
+                                                Text('$portions',
+                                                    style: const TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.bold)),
                                                 IconButton(
-                                                  icon: const Icon(Icons.add_circle_outline_rounded),
-                                                  onPressed: () =>
-                                                      setState(() => _selectedPortions[dish.id] = portions + 10),
+                                                  icon: const Icon(Icons
+                                                      .add_circle_outline_rounded),
+                                                  onPressed: () => setState(
+                                                      () => _selectedPortions[
+                                                              dish.id] =
+                                                          portions + 10),
                                                 ),
                                               ],
                                             ),
@@ -275,7 +304,9 @@ class _MenuPlannerPageState extends State<MenuPlannerPage> {
                           const SizedBox(height: 24),
 
                           AppButton(
-                            text: _isPublished ? 'Enregistrer et publier le menu' : 'Enregistrer en brouillon',
+                            text: _isPublished
+                                ? 'Enregistrer et publier le menu'
+                                : 'Enregistrer en brouillon',
                             isLoading: _isSaving,
                             icon: const Icon(Icons.save_rounded, size: 18),
                             onPressed: _savePlan,

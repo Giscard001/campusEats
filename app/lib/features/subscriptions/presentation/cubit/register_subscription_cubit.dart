@@ -43,7 +43,8 @@ class RegisterSubscriptionState extends Equatable {
       step: step ?? this.step,
       isLoading: isLoading ?? this.isLoading,
       student: student ?? this.student,
-      scannedIdentityQr: clearScannedQr ? null : (scannedIdentityQr ?? this.scannedIdentityQr),
+      scannedIdentityQr:
+          clearScannedQr ? null : (scannedIdentityQr ?? this.scannedIdentityQr),
       months: months ?? this.months,
       paymentMethod: paymentMethod ?? this.paymentMethod,
       newEnd: newEnd ?? this.newEnd,
@@ -65,7 +66,8 @@ class RegisterSubscriptionState extends Equatable {
 }
 
 class RegisterSubscriptionCubit extends Cubit<RegisterSubscriptionState> {
-  RegisterSubscriptionCubit(this._repository) : super(const RegisterSubscriptionState());
+  RegisterSubscriptionCubit(this._repository)
+      : super(const RegisterSubscriptionState());
 
   final SubscriptionRepository _repository;
 

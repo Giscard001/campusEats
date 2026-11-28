@@ -20,12 +20,14 @@ class AdminShell extends StatelessWidget {
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.dashboard_outlined),
-            selectedIcon: Icon(Icons.dashboard_rounded, color: AppColors.primary),
+            selectedIcon:
+                Icon(Icons.dashboard_rounded, color: AppColors.primary),
             label: 'Accueil',
           ),
           NavigationDestination(
             icon: Icon(Icons.restaurant_menu_outlined),
-            selectedIcon: Icon(Icons.restaurant_menu_rounded, color: AppColors.primary),
+            selectedIcon:
+                Icon(Icons.restaurant_menu_rounded, color: AppColors.primary),
             label: 'Plats',
           ),
           NavigationDestination(
@@ -35,7 +37,8 @@ class AdminShell extends StatelessWidget {
           ),
           NavigationDestination(
             icon: Icon(Icons.bar_chart_outlined),
-            selectedIcon: Icon(Icons.bar_chart_rounded, color: AppColors.primary),
+            selectedIcon:
+                Icon(Icons.bar_chart_rounded, color: AppColors.primary),
             label: 'Stats',
           ),
           NavigationDestination(

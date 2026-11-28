@@ -20,7 +20,8 @@ class ProfilePage extends StatelessWidget {
       builder: (context, state) {
         final user = state is Authenticated ? state.user : null;
         if (user == null) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
+          return const Scaffold(
+              body: Center(child: CircularProgressIndicator()));
         }
 
         return Scaffold(
@@ -68,7 +69,9 @@ class _IdentityCard extends StatelessWidget {
               radius: 36,
               backgroundColor: AppColors.primaryContainer,
               child: Text(
-                user.firstName.isNotEmpty ? user.firstName[0].toUpperCase() : 'U',
+                user.firstName.isNotEmpty
+                    ? user.firstName[0].toUpperCase()
+                    : 'U',
                 style: const TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
@@ -79,7 +82,8 @@ class _IdentityCard extends StatelessWidget {
             const SizedBox(height: 14),
             Text(user.fullName, style: AppTextStyles.h2),
             const SizedBox(height: 4),
-            Text('Matricule : ${user.matricule}', style: AppTextStyles.bodyMedium),
+            Text('Matricule : ${user.matricule}',
+                style: AppTextStyles.bodyMedium),
             if (user.className != null) ...[
               const SizedBox(height: 2),
               Text(user.className!, style: AppTextStyles.caption),
@@ -113,9 +117,21 @@ class _IdentityCard extends StatelessWidget {
     }
     // Étudiant → badge éligibilité
     return switch (u.eligibility) {
-      EligibilityType.scholarship => ('Boursier de l\'État', AppColors.primaryContainer, AppColors.primary),
-      EligibilityType.subscribed => ('Abonné', AppColors.secondaryContainer, AppColors.secondaryDark),
-      EligibilityType.none => ('Non éligible (Sans abonnement)', AppColors.statusCancelledBg, AppColors.statusCancelled),
+      EligibilityType.scholarship => (
+          'Boursier de l\'État',
+          AppColors.primaryContainer,
+          AppColors.primary
+        ),
+      EligibilityType.subscribed => (
+          'Abonné',
+          AppColors.secondaryContainer,
+          AppColors.secondaryDark
+        ),
+      EligibilityType.none => (
+          'Non éligible (Sans abonnement)',
+          AppColors.statusCancelledBg,
+          AppColors.statusCancelled
+        ),
     };
   }
 }
@@ -138,7 +154,8 @@ class _StudentSubscriptionCard extends StatelessWidget {
             if (user.isScholarship) ...[
               const Row(
                 children: [
-                  Icon(Icons.check_circle_rounded, color: AppColors.primary, size: 20),
+                  Icon(Icons.check_circle_rounded,
+                      color: AppColors.primary, size: 20),
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -151,7 +168,8 @@ class _StudentSubscriptionCard extends StatelessWidget {
             ] else if (user.isSubscribed && user.subscriptionEnd != null) ...[
               Row(
                 children: [
-                  const Icon(Icons.event_available_rounded, color: AppColors.secondaryDark, size: 20),
+                  const Icon(Icons.event_available_rounded,
+                      color: AppColors.secondaryDark, size: 20),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -164,7 +182,8 @@ class _StudentSubscriptionCard extends StatelessWidget {
             ] else ...[
               const Row(
                 children: [
-                  Icon(Icons.warning_amber_rounded, color: AppColors.statusCancelled, size: 20),
+                  Icon(Icons.warning_amber_rounded,
+                      color: AppColors.statusCancelled, size: 20),
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -205,8 +224,10 @@ class _InfoCard extends StatelessWidget {
             const Text('Informations du compte', style: AppTextStyles.h3),
             const SizedBox(height: 12),
             _infoRow(Icons.badge_outlined, 'Rôle', user.role.label),
-            if (user.email != null) _infoRow(Icons.email_outlined, 'Email', user.email!),
-            if (user.phone != null) _infoRow(Icons.phone_outlined, 'Téléphone', user.phone!),
+            if (user.email != null)
+              _infoRow(Icons.email_outlined, 'Email', user.email!),
+            if (user.phone != null)
+              _infoRow(Icons.phone_outlined, 'Téléphone', user.phone!),
             _infoRow(
               Icons.verified_user_outlined,
               'Statut',
@@ -225,7 +246,9 @@ class _InfoCard extends StatelessWidget {
         children: [
           Icon(icon, size: 20, color: AppColors.primary),
           const SizedBox(width: 10),
-          Text('$label : ', style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.w600)),
+          Text('$label : ',
+              style: AppTextStyles.bodyMedium
+                  .copyWith(fontWeight: FontWeight.w600)),
           Expanded(child: Text(value, style: AppTextStyles.bodyMedium)),
         ],
       ),
@@ -240,7 +263,8 @@ class _LogoutButton extends StatelessWidget {
     return AppButton(
       text: 'Se déconnecter',
       variant: ButtonVariant.text,
-      icon: const Icon(Icons.logout_rounded, color: AppColors.statusCancelled, size: 18),
+      icon: const Icon(Icons.logout_rounded,
+          color: AppColors.statusCancelled, size: 18),
       onPressed: () {
         context.read<AuthBloc>().add(const LogoutRequested());
         context.go('/login');

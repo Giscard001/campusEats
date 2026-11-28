@@ -55,7 +55,8 @@ class _TodayQrView extends StatelessWidget {
 
             if (state.status == TodayQrStatus.error && state.order == null) {
               return ErrorView(
-                message: state.failure?.message ?? 'Impossible de charger votre QR code',
+                message: state.failure?.message ??
+                    'Impossible de charger votre QR code',
                 onRetry: () => context.read<TodayQrCubit>().loadTodayQr(),
               );
             }
@@ -63,7 +64,8 @@ class _TodayQrView extends StatelessWidget {
             if (state.status == TodayQrStatus.empty || state.order == null) {
               return EmptyView(
                 title: 'Pas de commande aujourd\'hui',
-                message: 'Vous n\'avez pas encore réservé de repas pour aujourd\'hui.',
+                message:
+                    'Vous n\'avez pas encore réservé de repas pour aujourd\'hui.',
                 icon: Icons.qr_code_rounded,
                 actionLabel: 'Commander mon repas',
                 onAction: () => context.go('/student/home'),
@@ -98,12 +100,14 @@ class _TodayQrView extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.info_outline_rounded, color: AppColors.primary, size: 20),
+                        const Icon(Icons.info_outline_rounded,
+                            color: AppColors.primary, size: 20),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
                             'Présentez ce QR Code au guichet lors de votre créneau (${order.slotLabel}) pour retirer votre repas.',
-                            style: AppTextStyles.bodySmall.copyWith(color: AppColors.textPrimary),
+                            style: AppTextStyles.bodySmall
+                                .copyWith(color: AppColors.textPrimary),
                           ),
                         ),
                       ],

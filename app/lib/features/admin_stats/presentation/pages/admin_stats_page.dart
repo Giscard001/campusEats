@@ -43,10 +43,18 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
         setState(() {
           _report = StatsReport(
             mealsPerDay: [
-              DayCount(date: DateTime.now().subtract(const Duration(days: 4)), count: 130),
-              DayCount(date: DateTime.now().subtract(const Duration(days: 3)), count: 145),
-              DayCount(date: DateTime.now().subtract(const Duration(days: 2)), count: 160),
-              DayCount(date: DateTime.now().subtract(const Duration(days: 1)), count: 175),
+              DayCount(
+                  date: DateTime.now().subtract(const Duration(days: 4)),
+                  count: 130),
+              DayCount(
+                  date: DateTime.now().subtract(const Duration(days: 3)),
+                  count: 145),
+              DayCount(
+                  date: DateTime.now().subtract(const Duration(days: 2)),
+                  count: 160),
+              DayCount(
+                  date: DateTime.now().subtract(const Duration(days: 1)),
+                  count: 175),
               DayCount(date: DateTime.now(), count: 142),
             ],
             popularDishes: const [
@@ -63,8 +71,12 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
               SlotFill(label: '13h00 - 13h30', rate: 0.40),
             ],
             expiring: [
-              ExpiringSubscription(name: 'Moussa Kabore', endsAt: DateTime.now().add(const Duration(days: 2))),
-              ExpiringSubscription(name: 'Sita Traore', endsAt: DateTime.now().add(const Duration(days: 4))),
+              ExpiringSubscription(
+                  name: 'Moussa Kabore',
+                  endsAt: DateTime.now().add(const Duration(days: 2))),
+              ExpiringSubscription(
+                  name: 'Sita Traore',
+                  endsAt: DateTime.now().add(const Duration(days: 4))),
             ],
           );
           _isLoading = false;
@@ -100,7 +112,10 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
     final fileName = 'campuseats_rapport_$stamp.csv';
 
     String? savedPath;
-    for (final dirPath in ['/storage/emulated/0/Download', Directory.systemTemp.path]) {
+    for (final dirPath in [
+      '/storage/emulated/0/Download',
+      Directory.systemTemp.path
+    ]) {
       try {
         final dir = Directory(dirPath);
         if (await dir.exists()) {
@@ -125,7 +140,8 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (savedPath != null) ...[
-                Text('Fichier enregistré :\n$savedPath', style: AppTextStyles.bodySmall),
+                Text('Fichier enregistré :\n$savedPath',
+                    style: AppTextStyles.bodySmall),
                 const SizedBox(height: 12),
               ],
               Container(
@@ -150,7 +166,9 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
               if (ctx.mounted) Navigator.of(ctx).pop();
               if (mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Rapport CSV copié dans le presse-papiers.')),
+                  const SnackBar(
+                      content:
+                          Text('Rapport CSV copié dans le presse-papiers.')),
                 );
               }
             },
@@ -209,7 +227,8 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
                   const SizedBox(height: 24),
 
                   // Chart: Repas par jour
-                  const Text('Évolution des repas servis', style: AppTextStyles.h2),
+                  const Text('Évolution des repas servis',
+                      style: AppTextStyles.h2),
                   const SizedBox(height: 12),
                   Card(
                     child: Padding(
@@ -223,33 +242,42 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
                             barTouchData: BarTouchData(enabled: true),
                             titlesData: FlTitlesData(
                               leftTitles: const AxisTitles(
-                                sideTitles: SideTitles(showTitles: true, reservedSize: 32),
+                                sideTitles: SideTitles(
+                                    showTitles: true, reservedSize: 32),
                               ),
                               bottomTitles: AxisTitles(
                                 sideTitles: SideTitles(
                                   showTitles: true,
                                   getTitlesWidget: (val, meta) {
                                     final idx = val.toInt();
-                                    if (idx >= 0 && idx < _report!.mealsPerDay.length) {
+                                    if (idx >= 0 &&
+                                        idx < _report!.mealsPerDay.length) {
                                       final d = _report!.mealsPerDay[idx].date;
-                                      return Text('${d.day}/${d.month}', style: const TextStyle(fontSize: 10));
+                                      return Text('${d.day}/${d.month}',
+                                          style: const TextStyle(fontSize: 10));
                                     }
                                     return const Text('');
                                   },
                                 ),
                               ),
-                              rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                              topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                              rightTitles: const AxisTitles(
+                                  sideTitles: SideTitles(showTitles: false)),
+                              topTitles: const AxisTitles(
+                                  sideTitles: SideTitles(showTitles: false)),
                             ),
-                            gridData: const FlGridData(show: true, drawVerticalLine: false),
+                            gridData: const FlGridData(
+                                show: true, drawVerticalLine: false),
                             borderData: FlBorderData(show: false),
                             barGroups: [
-                              for (var i = 0; i < _report!.mealsPerDay.length; i++)
+                              for (var i = 0;
+                                  i < _report!.mealsPerDay.length;
+                                  i++)
                                 BarChartGroupData(
                                   x: i,
                                   barRods: [
                                     BarChartRodData(
-                                      toY: _report!.mealsPerDay[i].count.toDouble(),
+                                      toY: _report!.mealsPerDay[i].count
+                                          .toDouble(),
                                       color: AppColors.primary,
                                       width: 16,
                                       borderRadius: BorderRadius.circular(4),
@@ -265,22 +293,28 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
                   const SizedBox(height: 24),
 
                   // Plats les plus populaires
-                  const Text('Plats les plus demandés', style: AppTextStyles.h2),
+                  const Text('Plats les plus demandés',
+                      style: AppTextStyles.h2),
                   const SizedBox(height: 12),
                   ..._report!.popularDishes.map((dish) {
                     return Card(
                       margin: const EdgeInsets.only(bottom: 8),
                       child: ListTile(
-                        leading: const Icon(Icons.star_rounded, color: AppColors.secondary),
-                        title: Text(dish.name, style: AppTextStyles.titleMedium),
-                        trailing: Text('${dish.count} servis', style: const TextStyle(fontWeight: FontWeight.bold)),
+                        leading: const Icon(Icons.star_rounded,
+                            color: AppColors.secondary),
+                        title:
+                            Text(dish.name, style: AppTextStyles.titleMedium),
+                        trailing: Text('${dish.count} servis',
+                            style:
+                                const TextStyle(fontWeight: FontWeight.bold)),
                       ),
                     );
                   }),
                   const SizedBox(height: 24),
 
                   // Taux de remplissage des créneaux
-                  const Text('Taux de remplissage des créneaux', style: AppTextStyles.h2),
+                  const Text('Taux de remplissage des créneaux',
+                      style: AppTextStyles.h2),
                   const SizedBox(height: 12),
                   Card(
                     child: Padding(
@@ -293,10 +327,14 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(sf.label, style: AppTextStyles.titleSmall),
-                                    Text('${(sf.rate * 100).toInt()}%', style: const TextStyle(fontWeight: FontWeight.bold)),
+                                    Text(sf.label,
+                                        style: AppTextStyles.titleSmall),
+                                    Text('${(sf.rate * 100).toInt()}%',
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.bold)),
                                   ],
                                 ),
                                 const SizedBox(height: 6),
@@ -304,7 +342,9 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
                                   value: sf.rate,
                                   backgroundColor: AppColors.surfaceVariant,
                                   valueColor: AlwaysStoppedAnimation(
-                                    sf.rate >= 0.95 ? AppColors.statusCancelled : AppColors.primary,
+                                    sf.rate >= 0.95
+                                        ? AppColors.statusCancelled
+                                        : AppColors.primary,
                                   ),
                                   minHeight: 8,
                                   borderRadius: BorderRadius.circular(4),
@@ -332,7 +372,8 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
 }
 
 class _StatMiniCard extends StatelessWidget {
-  const _StatMiniCard({required this.title, required this.value, required this.color});
+  const _StatMiniCard(
+      {required this.title, required this.value, required this.color});
   final String title;
   final String value;
   final Color color;
@@ -345,7 +386,9 @@ class _StatMiniCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title, style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.bold)),
+            Text(title,
+                style: AppTextStyles.caption
+                    .copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 6),
             Text(value, style: AppTextStyles.h1.copyWith(color: color)),
           ],

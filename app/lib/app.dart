@@ -49,7 +49,9 @@ class _AppRootState extends State<AppRoot> {
             unawaited(sl<PushService>().unregisterDeviceToken());
             final msg = state.message;
             if (msg != null && msg.isNotEmpty) {
-              sl<GlobalKey<ScaffoldMessengerState>>().currentState?.showSnackBar(
+              sl<GlobalKey<ScaffoldMessengerState>>()
+                  .currentState
+                  ?.showSnackBar(
                     SnackBar(
                       content: Text(msg),
                       backgroundColor: AppColors.statusCancelled,

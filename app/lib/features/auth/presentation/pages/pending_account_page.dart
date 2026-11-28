@@ -57,7 +57,8 @@ class PendingAccountPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
                       color: AppColors.surface,
                       borderRadius: BorderRadius.circular(12),
@@ -66,11 +67,13 @@ class PendingAccountPage extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.info_outline, size: 18, color: AppColors.textMuted),
+                        const Icon(Icons.info_outline,
+                            size: 18, color: AppColors.textMuted),
                         const SizedBox(width: 8),
                         Text(
                           'Délai moyen constaté : 24h à 48h ouvrées',
-                          style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w600),
+                          style: AppTextStyles.caption
+                              .copyWith(fontWeight: FontWeight.w600),
                         ),
                       ],
                     ),

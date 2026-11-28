@@ -31,7 +31,14 @@ final class ResetScanner extends ScannerEvent {
 }
 
 // State
-enum ScannerStateStatus { idle, verifying, resultReady, serving, servedSuccess, error }
+enum ScannerStateStatus {
+  idle,
+  verifying,
+  resultReady,
+  serving,
+  servedSuccess,
+  error
+}
 
 class ScannerState extends Equatable {
   const ScannerState({
@@ -76,7 +83,8 @@ class ScannerBloc extends Bloc<ScannerEvent, ScannerState> {
   DateTime? _lastScanTime;
   String? _lastScanned;
 
-  Future<void> _onQrDetected(QrDetected event, Emitter<ScannerState> emit) async {
+  Future<void> _onQrDetected(
+      QrDetected event, Emitter<ScannerState> emit) async {
     final now = DateTime.now();
     // 2-second cooldown on identical code
     if (_lastScanned == event.code &&
@@ -107,12 +115,15 @@ class ScannerBloc extends Bloc<ScannerEvent, ScannerState> {
     );
   }
 
-  Future<void> _onMarkServedRequested(MarkServedRequested event, Emitter<ScannerState> emit) async {
+  Future<void> _onMarkServedRequested(
+      MarkServedRequested event, Emitter<ScannerState> emit) async {
     emit(state.copyWith(status: ScannerStateStatus.serving));
     final result = await _scannerRepository.markServed(event.orderId);
     result.when(
-      success: (_) => emit(state.copyWith(status: ScannerStateStatus.servedSuccess)),
-      failure: (f) => emit(state.copyWith(status: ScannerStateStatus.error, failure: f)),
+      success: (_) =>
+          emit(state.copyWith(status: ScannerStateStatus.servedSuccess)),
+      failure: (f) =>
+          emit(state.copyWith(status: ScannerStateStatus.error, failure: f)),
     );
   }
 

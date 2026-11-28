@@ -77,13 +77,17 @@ class _UsersListPageState extends State<UsersListPage> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: Row(
               children: [
-                _TabChip('Tous', _filter == UserFilter.all, () => _setFilter(UserFilter.all)),
+                _TabChip('Tous', _filter == UserFilter.all,
+                    () => _setFilter(UserFilter.all)),
                 const SizedBox(width: 8),
-                _TabChip('Étudiants', _filter == UserFilter.student, () => _setFilter(UserFilter.student)),
+                _TabChip('Étudiants', _filter == UserFilter.student,
+                    () => _setFilter(UserFilter.student)),
                 const SizedBox(width: 8),
-                _TabChip('Personnel cantine', _filter == UserFilter.staff, () => _setFilter(UserFilter.staff)),
+                _TabChip('Personnel cantine', _filter == UserFilter.staff,
+                    () => _setFilter(UserFilter.staff)),
                 const SizedBox(width: 8),
-                _TabChip('Administrateurs', _filter == UserFilter.admin, () => _setFilter(UserFilter.admin)),
+                _TabChip('Administrateurs', _filter == UserFilter.admin,
+                    () => _setFilter(UserFilter.admin)),
               ],
             ),
           ),
@@ -106,11 +110,15 @@ class _UsersListPageState extends State<UsersListPage> {
                               leading: CircleAvatar(
                                 backgroundColor: switch (u.role) {
                                   UserRole.admin => Colors.purple.shade100,
-                                  UserRole.staff => AppColors.secondaryContainer,
-                                  UserRole.student => AppColors.primaryContainer,
+                                  UserRole.staff =>
+                                    AppColors.secondaryContainer,
+                                  UserRole.student =>
+                                    AppColors.primaryContainer,
                                 },
                                 child: Text(
-                                  u.firstName.isNotEmpty ? u.firstName[0].toUpperCase() : 'U',
+                                  u.firstName.isNotEmpty
+                                      ? u.firstName[0].toUpperCase()
+                                      : 'U',
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     color: switch (u.role) {
@@ -121,18 +129,25 @@ class _UsersListPageState extends State<UsersListPage> {
                                   ),
                                 ),
                               ),
-                              title: Text(u.fullName, style: AppTextStyles.titleMedium),
-                              subtitle: Text('${u.role.label} • ${u.matricule}'),
+                              title: Text(u.fullName,
+                                  style: AppTextStyles.titleMedium),
+                              subtitle:
+                                  Text('${u.role.label} • ${u.matricule}'),
                               trailing: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 4),
                                 decoration: BoxDecoration(
-                                  color: u.isActive ? AppColors.statusServedBg : AppColors.statusCancelledBg,
+                                  color: u.isActive
+                                      ? AppColors.statusServedBg
+                                      : AppColors.statusCancelledBg,
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
                                   u.status.label,
                                   style: TextStyle(
-                                    color: u.isActive ? AppColors.statusServed : AppColors.statusCancelled,
+                                    color: u.isActive
+                                        ? AppColors.statusServed
+                                        : AppColors.statusCancelled,
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
                                   ),

@@ -4,9 +4,13 @@ import 'package:campuseats/features/admin_scholarships/domain/entities/scholarsh
 
 abstract interface class ScholarshipsRepository {
   Future<Result<PagedResult<Scholar>>> list({String? query, int page = 1});
-  Future<Result<Scholar>> add({required String lastName, required String firstName, required String matricule});
+  Future<Result<Scholar>> add(
+      {required String lastName,
+      required String firstName,
+      required String matricule});
   Future<Result<void>> delete(String id);
-  Future<Result<ImportResult>> importCsv({required String fileName, required List<int> bytes});
+  Future<Result<ImportResult>> importCsv(
+      {required String fileName, required List<int> bytes});
 }
 
 abstract interface class PendingAccountsRepository {

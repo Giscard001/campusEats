@@ -48,7 +48,8 @@ class _CreateStaffAccountPageState extends State<CreateStaffAccountPage> {
       success: (_) {
         context.pop();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Compte du personnel cantine créé avec succès !')),
+          const SnackBar(
+              content: Text('Compte du personnel cantine créé avec succès !')),
         );
       },
       failure: (f) => setState(() {
@@ -77,17 +78,32 @@ class _CreateStaffAccountPageState extends State<CreateStaffAccountPage> {
               style: AppTextStyles.bodyMedium,
             ),
             const SizedBox(height: 24),
-
-            TextField(controller: _matriculeCtrl, textCapitalization: TextCapitalization.characters, decoration: const InputDecoration(labelText: 'Matricule / Identifiant agent *')),
+            TextField(
+                controller: _matriculeCtrl,
+                textCapitalization: TextCapitalization.characters,
+                decoration: const InputDecoration(
+                    labelText: 'Matricule / Identifiant agent *')),
             const SizedBox(height: 16),
-            TextField(controller: _firstNameCtrl, textCapitalization: TextCapitalization.words, decoration: const InputDecoration(labelText: 'Prénom *')),
+            TextField(
+                controller: _firstNameCtrl,
+                textCapitalization: TextCapitalization.words,
+                decoration: const InputDecoration(labelText: 'Prénom *')),
             const SizedBox(height: 16),
-            TextField(controller: _lastNameCtrl, textCapitalization: TextCapitalization.words, decoration: const InputDecoration(labelText: 'Nom *')),
+            TextField(
+                controller: _lastNameCtrl,
+                textCapitalization: TextCapitalization.words,
+                decoration: const InputDecoration(labelText: 'Nom *')),
             const SizedBox(height: 16),
-            TextField(controller: _passwordCtrl, obscureText: true, decoration: const InputDecoration(labelText: 'Mot de passe temporaire *')),
+            TextField(
+                controller: _passwordCtrl,
+                obscureText: true,
+                decoration: const InputDecoration(
+                    labelText: 'Mot de passe temporaire *')),
             if (_error != null) ...[
               const SizedBox(height: 16),
-              Text(_error!, style: const TextStyle(color: AppColors.statusCancelled, fontSize: 13)),
+              Text(_error!,
+                  style: const TextStyle(
+                      color: AppColors.statusCancelled, fontSize: 13)),
             ],
             const SizedBox(height: 32),
             AppButton(

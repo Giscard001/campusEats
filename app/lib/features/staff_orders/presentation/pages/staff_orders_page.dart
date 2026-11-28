@@ -37,12 +37,15 @@ class _StaffOrdersView extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
             tooltip: 'Actualiser',
-            onPressed: () => context.read<StaffOrdersBloc>().add(const LoadStaffOrders()),
+            onPressed: () =>
+                context.read<StaffOrdersBloc>().add(const LoadStaffOrders()),
           ),
         ],
       ),
       body: BlocConsumer<StaffOrdersBloc, StaffOrdersState>(
-        listenWhen: (prev, curr) => curr.snackBarMessage != null && curr.snackBarMessage != prev.snackBarMessage,
+        listenWhen: (prev, curr) =>
+            curr.snackBarMessage != null &&
+            curr.snackBarMessage != prev.snackBarMessage,
         listener: (context, state) {
           if (state.snackBarMessage != null) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -63,7 +66,8 @@ class _StaffOrdersView extends StatelessWidget {
               if (summary != null)
                 Container(
                   color: AppColors.surface,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   child: Row(
                     children: [
                       Expanded(
@@ -78,7 +82,8 @@ class _StaffOrdersView extends StatelessWidget {
                             LinearProgressIndicator(
                               value: summary.progressRate,
                               backgroundColor: AppColors.surfaceVariant,
-                              valueColor: const AlwaysStoppedAnimation(AppColors.primary),
+                              valueColor: const AlwaysStoppedAnimation(
+                                  AppColors.primary),
                               minHeight: 6,
                               borderRadius: BorderRadius.circular(4),
                             ),
@@ -87,7 +92,8 @@ class _StaffOrdersView extends StatelessWidget {
                       ),
                       const SizedBox(width: 16),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 6),
                         decoration: BoxDecoration(
                           color: AppColors.primaryContainer,
                           borderRadius: BorderRadius.circular(8),
@@ -108,16 +114,21 @@ class _StaffOrdersView extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                 child: TextField(
-                  onChanged: (q) => context.read<StaffOrdersBloc>().add(SearchQueryChanged(q)),
+                  onChanged: (q) => context
+                      .read<StaffOrdersBloc>()
+                      .add(SearchQueryChanged(q)),
                   decoration: InputDecoration(
                     hintText: 'Rechercher par nom ou matricule...',
                     prefixIcon: const Icon(Icons.search_rounded, size: 20),
                     isDense: true,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 10),
                     suffixIcon: state.searchQuery.isNotEmpty
                         ? IconButton(
                             icon: const Icon(Icons.clear, size: 18),
-                            onPressed: () => context.read<StaffOrdersBloc>().add(const SearchQueryChanged('')),
+                            onPressed: () => context
+                                .read<StaffOrdersBloc>()
+                                .add(const SearchQueryChanged('')),
                           )
                         : null,
                   ),
@@ -127,37 +138,49 @@ class _StaffOrdersView extends StatelessWidget {
               // Slot Filter Chips
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                 child: Row(
                   children: [
                     _FilterChip(
                       label: 'Tous les créneaux',
-                      isSelected: state.selectedSlotId == null || state.selectedSlotId == 'all',
-                      onSelected: () => context.read<StaffOrdersBloc>().add(const SlotFilterChanged(null)),
+                      isSelected: state.selectedSlotId == null ||
+                          state.selectedSlotId == 'all',
+                      onSelected: () => context
+                          .read<StaffOrdersBloc>()
+                          .add(const SlotFilterChanged(null)),
                     ),
                     const SizedBox(width: 8),
                     _FilterChip(
                       label: '13h00 - 13h15',
                       isSelected: state.selectedSlotId == 'slot_1',
-                      onSelected: () => context.read<StaffOrdersBloc>().add(const SlotFilterChanged('slot_1')),
+                      onSelected: () => context
+                          .read<StaffOrdersBloc>()
+                          .add(const SlotFilterChanged('slot_1')),
                     ),
                     const SizedBox(width: 8),
                     _FilterChip(
                       label: '13h15 - 13h30',
                       isSelected: state.selectedSlotId == 'slot_2',
-                      onSelected: () => context.read<StaffOrdersBloc>().add(const SlotFilterChanged('slot_2')),
+                      onSelected: () => context
+                          .read<StaffOrdersBloc>()
+                          .add(const SlotFilterChanged('slot_2')),
                     ),
                     const SizedBox(width: 8),
                     _FilterChip(
                       label: '13h30 - 13h45',
                       isSelected: state.selectedSlotId == 'slot_3',
-                      onSelected: () => context.read<StaffOrdersBloc>().add(const SlotFilterChanged('slot_3')),
+                      onSelected: () => context
+                          .read<StaffOrdersBloc>()
+                          .add(const SlotFilterChanged('slot_3')),
                     ),
                     const SizedBox(width: 8),
                     _FilterChip(
                       label: '13h45 - 14h00',
                       isSelected: state.selectedSlotId == 'slot_4',
-                      onSelected: () => context.read<StaffOrdersBloc>().add(const SlotFilterChanged('slot_4')),
+                      onSelected: () => context
+                          .read<StaffOrdersBloc>()
+                          .add(const SlotFilterChanged('slot_4')),
                     ),
                   ],
                 ),
@@ -165,7 +188,8 @@ class _StaffOrdersView extends StatelessWidget {
 
               // Orders List
               Expanded(
-                child: state.status == StaffOrdersStatus.loading && state.orders.isEmpty
+                child: state.status == StaffOrdersStatus.loading &&
+                        state.orders.isEmpty
                     ? const Padding(
                         padding: EdgeInsets.all(16),
                         child: Column(
@@ -176,37 +200,46 @@ class _StaffOrdersView extends StatelessWidget {
                           ],
                         ),
                       )
-                    : (state.status == StaffOrdersStatus.error && state.orders.isEmpty
+                    : (state.status == StaffOrdersStatus.error &&
+                            state.orders.isEmpty
                         ? ErrorView(
-                            message: state.failure?.message ?? 'Erreur de chargement',
-                            onRetry: () => context.read<StaffOrdersBloc>().add(const LoadStaffOrders()),
+                            message: state.failure?.message ??
+                                'Erreur de chargement',
+                            onRetry: () => context
+                                .read<StaffOrdersBloc>()
+                                .add(const LoadStaffOrders()),
                           )
                         : (state.orders.isEmpty
                             ? const EmptyView(
                                 title: 'Aucune commande trouvée',
-                                message: 'Aucune commande ne correspond aux filtres actuels.',
+                                message:
+                                    'Aucune commande ne correspond aux filtres actuels.',
                                 icon: Icons.dinner_dining_outlined,
                               )
                             : ListView.separated(
-                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 10),
                                 itemCount: state.orders.length,
-                                separatorBuilder: (_, __) => const SizedBox(height: 10),
+                                separatorBuilder: (_, __) =>
+                                    const SizedBox(height: 10),
                                 itemBuilder: (context, index) {
                                   final order = state.orders[index];
                                   return _StaffOrderRowCard(
                                     order: order,
-                                    onMarkReady: () => context.read<StaffOrdersBloc>().add(
-                                          UpdateOrderStatusRequested(
-                                            orderId: order.id,
-                                            newStatus: OrderStatus.ready,
-                                          ),
-                                        ),
-                                    onMarkServed: () => context.read<StaffOrdersBloc>().add(
-                                          UpdateOrderStatusRequested(
-                                            orderId: order.id,
-                                            newStatus: OrderStatus.served,
-                                          ),
-                                        ),
+                                    onMarkReady: () =>
+                                        context.read<StaffOrdersBloc>().add(
+                                              UpdateOrderStatusRequested(
+                                                orderId: order.id,
+                                                newStatus: OrderStatus.ready,
+                                              ),
+                                            ),
+                                    onMarkServed: () =>
+                                        context.read<StaffOrdersBloc>().add(
+                                              UpdateOrderStatusRequested(
+                                                orderId: order.id,
+                                                newStatus: OrderStatus.served,
+                                              ),
+                                            ),
                                   );
                                 },
                               ))),
@@ -220,7 +253,10 @@ class _StaffOrdersView extends StatelessWidget {
 }
 
 class _FilterChip extends StatelessWidget {
-  const _FilterChip({required this.label, required this.isSelected, required this.onSelected});
+  const _FilterChip(
+      {required this.label,
+      required this.isSelected,
+      required this.onSelected});
   final String label;
   final bool isSelected;
   final VoidCallback onSelected;
@@ -284,22 +320,26 @@ class _StaffOrderRowCard extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.statusReady,
                       side: const BorderSide(color: AppColors.statusReady),
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 6),
                       minimumSize: Size.zero,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                     onPressed: onMarkReady,
                     icon: const Icon(Icons.check_rounded, size: 14),
-                    label: const Text('Marquer Prêt', style: TextStyle(fontSize: 12)),
+                    label: const Text('Marquer Prêt',
+                        style: TextStyle(fontSize: 12)),
                   ),
                   const SizedBox(width: 8),
                 ],
-                if (order.status != OrderStatus.served && order.status != OrderStatus.cancelled) ...[
+                if (order.status != OrderStatus.served &&
+                    order.status != OrderStatus.cancelled) ...[
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.statusServed,
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
                       minimumSize: Size.zero,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),

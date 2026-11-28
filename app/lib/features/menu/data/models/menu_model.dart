@@ -27,7 +27,8 @@ abstract final class MenuModel {
 
   static DailyMenu menuFromJson(Map<String, dynamic> j) {
     final rawDate = j['date'];
-    final parsedDate = rawDate is String ? Fmt.parseApiDate(rawDate) : DateTime.now();
+    final parsedDate =
+        rawDate is String ? Fmt.parseApiDate(rawDate) : DateTime.now();
     final rawDishes = j['dishes'] as List? ?? const [];
 
     return DailyMenu(

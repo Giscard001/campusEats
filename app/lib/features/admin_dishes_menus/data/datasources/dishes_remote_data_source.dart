@@ -10,7 +10,10 @@ abstract interface class DishesRemoteDataSource {
   Future<List<Dish>> list();
   Future<Dish> save({String? id, required DishInput input});
   Future<void> delete(String id);
-  Future<void> saveMenu({required DateTime date, required List<MenuItemInput> items, required bool published});
+  Future<void> saveMenu(
+      {required DateTime date,
+      required List<MenuItemInput> items,
+      required bool published});
 }
 
 class DishesRemoteDataSourceImpl implements DishesRemoteDataSource {
@@ -20,7 +23,9 @@ class DishesRemoteDataSourceImpl implements DishesRemoteDataSource {
 
   @override
   Future<List<Dish>> list() async => [
-        for (final j in await _dio.requestList('GET', '/dishes', query: {'limit': 50})) MenuModel.dishFromJson(j),
+        for (final j
+            in await _dio.requestList('GET', '/dishes', query: {'limit': 50}))
+          MenuModel.dishFromJson(j),
       ];
 
   @override
@@ -31,8 +36,11 @@ class DishesRemoteDataSourceImpl implements DishesRemoteDataSource {
         : await _dio.requestMap('PUT', '/dishes/$id', data: body);
     final photoPath = input.photoPath;
     if (photoPath != null) {
-      final form = FormData.fromMap({'photo': await MultipartFile.fromFile(photoPath)});
-      json = await _dio.requestMap('POST', '/dishes/${jsonString(json, 'id')}/photo', data: form);
+      final form =
+          FormData.fromMap({'photo': await MultipartFile.fromFile(photoPath)});
+      json = await _dio.requestMap(
+          'POST', '/dishes/${jsonString(json, 'id')}/photo',
+          data: form);
     }
     return MenuModel.dishFromJson(json);
   }
@@ -43,7 +51,10 @@ class DishesRemoteDataSourceImpl implements DishesRemoteDataSource {
   }
 
   @override
-  Future<void> saveMenu({required DateTime date, required List<MenuItemInput> items, required bool published}) async {
+  Future<void> saveMenu(
+      {required DateTime date,
+      required List<MenuItemInput> items,
+      required bool published}) async {
     await _dio.requestMap(
       'PUT',
       '/menus/${Fmt.apiDate(date)}',

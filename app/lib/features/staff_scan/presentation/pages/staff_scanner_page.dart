@@ -57,7 +57,9 @@ class _StaffScannerViewState extends State<_StaffScannerView> {
         isServing: state.status == ScannerStateStatus.serving,
         onValidateServed: () {
           if (state.result?.order != null) {
-            context.read<ScannerBloc>().add(MarkServedRequested(state.result!.order!.id));
+            context
+                .read<ScannerBloc>()
+                .add(MarkServedRequested(state.result!.order!.id));
           }
         },
         onDismiss: () {
@@ -87,7 +89,9 @@ class _StaffScannerViewState extends State<_StaffScannerView> {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Annuler')),
+          TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Annuler')),
           ElevatedButton(
             onPressed: () {
               final val = textController.text.trim();
@@ -107,10 +111,13 @@ class _StaffScannerViewState extends State<_StaffScannerView> {
   Widget build(BuildContext context) {
     return BlocConsumer<ScannerBloc, ScannerState>(
       listenWhen: (prev, curr) =>
-          (curr.status == ScannerStateStatus.resultReady && prev.status != ScannerStateStatus.resultReady) ||
-          (curr.status == ScannerStateStatus.servedSuccess && prev.status != ScannerStateStatus.servedSuccess),
+          (curr.status == ScannerStateStatus.resultReady &&
+              prev.status != ScannerStateStatus.resultReady) ||
+          (curr.status == ScannerStateStatus.servedSuccess &&
+              prev.status != ScannerStateStatus.servedSuccess),
       listener: (context, state) {
-        if (state.status == ScannerStateStatus.resultReady && state.result != null) {
+        if (state.status == ScannerStateStatus.resultReady &&
+            state.result != null) {
           _showResultSheet(context, state);
         } else if (state.status == ScannerStateStatus.servedSuccess) {
           Navigator.of(context, rootNavigator: true).pop(); // dismiss sheet
@@ -130,17 +137,23 @@ class _StaffScannerViewState extends State<_StaffScannerView> {
           appBar: AppBar(
             backgroundColor: Colors.black,
             foregroundColor: Colors.white,
-            title: const Text('Scanner cantine', style: TextStyle(color: Colors.white)),
+            title: const Text('Scanner cantine',
+                style: TextStyle(color: Colors.white)),
             actions: [
               IconButton(
-                icon: Icon(_isTorchOn ? Icons.flash_on_rounded : Icons.flash_off_rounded, color: Colors.white),
+                icon: Icon(
+                    _isTorchOn
+                        ? Icons.flash_on_rounded
+                        : Icons.flash_off_rounded,
+                    color: Colors.white),
                 onPressed: () async {
                   await _scannerController.toggleTorch();
                   setState(() => _isTorchOn = !_isTorchOn);
                 },
               ),
               IconButton(
-                icon: const Icon(Icons.flip_camera_android_rounded, color: Colors.white),
+                icon: const Icon(Icons.flip_camera_android_rounded,
+                    color: Colors.white),
                 onPressed: () => _scannerController.switchCamera(),
               ),
             ],
@@ -170,7 +183,9 @@ class _StaffScannerViewState extends State<_StaffScannerView> {
                   height: 260,
                   decoration: BoxDecoration(
                     border: Border.all(
-                      color: state.status == ScannerStateStatus.verifying ? AppColors.secondary : AppColors.primary,
+                      color: state.status == ScannerStateStatus.verifying
+                          ? AppColors.secondary
+                          : AppColors.primary,
                       width: 3,
                     ),
                     borderRadius: BorderRadius.circular(20),
@@ -184,7 +199,8 @@ class _StaffScannerViewState extends State<_StaffScannerView> {
                 left: 24,
                 right: 24,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   decoration: BoxDecoration(
                     color: Colors.black.withValues(alpha: 0.7),
                     borderRadius: BorderRadius.circular(12),
@@ -196,14 +212,21 @@ class _StaffScannerViewState extends State<_StaffScannerView> {
                         const SizedBox(
                           width: 16,
                           height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation(Colors.white)),
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation(Colors.white)),
                         ),
                         const SizedBox(width: 10),
-                        const Text('Vérification en cours...', style: TextStyle(color: Colors.white, fontSize: 13)),
+                        const Text('Vérification en cours...',
+                            style:
+                                TextStyle(color: Colors.white, fontSize: 13)),
                       ] else ...[
-                        const Icon(Icons.qr_code_scanner_rounded, color: Colors.white, size: 18),
+                        const Icon(Icons.qr_code_scanner_rounded,
+                            color: Colors.white, size: 18),
                         const SizedBox(width: 8),
-                        const Text('Pointez vers le QR code de l\'étudiant', style: TextStyle(color: Colors.white, fontSize: 13)),
+                        const Text('Pointez vers le QR code de l\'étudiant',
+                            style:
+                                TextStyle(color: Colors.white, fontSize: 13)),
                       ],
                     ],
                   ),

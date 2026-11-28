@@ -25,37 +25,37 @@ class StatusChip extends StatelessWidget {
             Icons.event_busy_rounded,
           )
         : switch (status) {
-      OrderStatus.received => (
-          'Reçue',
-          AppColors.statusPending,
-          AppColors.statusPendingBg,
-          Icons.hourglass_top_rounded,
-        ),
-      OrderStatus.preparing => (
-          'En préparation',
-          AppColors.secondaryDark,
-          AppColors.secondaryContainer,
-          Icons.soup_kitchen_rounded,
-        ),
-      OrderStatus.ready => (
-          'Prête',
-          AppColors.statusReady,
-          AppColors.statusReadyBg,
-          Icons.check_circle_outline_rounded,
-        ),
-      OrderStatus.collected => (
-          'Récupérée',
-          AppColors.statusServed,
-          AppColors.statusServedBg,
-          Icons.done_all_rounded,
-        ),
-      OrderStatus.cancelled => (
-          'Annulée',
-          AppColors.statusCancelled,
-          AppColors.statusCancelledBg,
-          Icons.cancel_outlined,
-        ),
-    };
+            OrderStatus.received => (
+                'Reçue',
+                AppColors.statusPending,
+                AppColors.statusPendingBg,
+                Icons.hourglass_top_rounded,
+              ),
+            OrderStatus.preparing => (
+                'En préparation',
+                AppColors.secondaryDark,
+                AppColors.secondaryContainer,
+                Icons.soup_kitchen_rounded,
+              ),
+            OrderStatus.ready => (
+                'Prête',
+                AppColors.statusReady,
+                AppColors.statusReadyBg,
+                Icons.check_circle_outline_rounded,
+              ),
+            OrderStatus.collected => (
+                'Récupérée',
+                AppColors.statusServed,
+                AppColors.statusServedBg,
+                Icons.done_all_rounded,
+              ),
+            OrderStatus.cancelled => (
+                'Annulée',
+                AppColors.statusCancelled,
+                AppColors.statusCancelledBg,
+                Icons.cancel_outlined,
+              ),
+          };
 
     return Container(
       padding: EdgeInsets.symmetric(

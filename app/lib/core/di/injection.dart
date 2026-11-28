@@ -177,7 +177,8 @@ Future<void> initDependencies({required AppConfig config}) async {
       cacheStore: cacheStore,
     ));
 
-    sl.registerSingleton<ScannerRepository>(ScannerRepositoryImpl(dioClient.dio));
+    sl.registerSingleton<ScannerRepository>(
+        ScannerRepositoryImpl(dioClient.dio));
 
     final staffOrdersDs = StaffOrdersRemoteDataSourceImpl(dioClient.dio);
     sl.registerSingleton<StaffOrdersRemoteDataSource>(staffOrdersDs);
@@ -207,7 +208,8 @@ Future<void> initDependencies({required AppConfig config}) async {
     sl.registerSingleton<StatsRepository>(StatsRepositoryImpl(statsDs));
 
     final subDs = SubscriptionsRemoteDataSourceImpl(dioClient.dio);
-    sl.registerSingleton<SubscriptionRepository>(SubscriptionRepositoryImpl(subDs));
+    sl.registerSingleton<SubscriptionRepository>(
+        SubscriptionRepositoryImpl(subDs));
   }
 
   // 4. Blocs

@@ -17,20 +17,36 @@ class StatsRemoteDataSourceImpl implements StatsRemoteDataSource {
   final Dio _dio;
 
   @override
-  Future<StatsReport> stats({required DateTime from, required DateTime to}) async {
-    final j = await _dio.requestMap('GET', '/stats', query: {'from': Fmt.apiDate(from), 'to': Fmt.apiDate(to)});
-    List<Map<String, dynamic>> list(String key) => [for (final e in (j[key] as List? ?? const [])) asJsonMap(e)];
+  Future<StatsReport> stats(
+      {required DateTime from, required DateTime to}) async {
+    final j = await _dio.requestMap('GET', '/stats',
+        query: {'from': Fmt.apiDate(from), 'to': Fmt.apiDate(to)});
+    List<Map<String, dynamic>> list(String key) =>
+        [for (final e in (j[key] as List? ?? const [])) asJsonMap(e)];
     return StatsReport(
       mealsPerDay: [
-        for (final e in list('mealsPerDay')) DayCount(date: Fmt.parseApiDate(jsonString(e, 'date')), count: jsonInt(e, 'count')),
+        for (final e in list('mealsPerDay'))
+          DayCount(
+              date: Fmt.parseApiDate(jsonString(e, 'date')),
+              count: jsonInt(e, 'count')),
       ],
-      popularDishes: [for (final e in list('popularDishes')) NamedCount(name: jsonString(e, 'name'), count: jsonInt(e, 'count'))],
+      popularDishes: [
+        for (final e in list('popularDishes'))
+          NamedCount(name: jsonString(e, 'name'), count: jsonInt(e, 'count'))
+      ],
       scholarshipCount: jsonInt(j, 'scholarshipCount'),
       subscribedCount: jsonInt(j, 'subscribedCount'),
-      slotFill: [for (final e in list('slotFill')) SlotFill(label: jsonString(e, 'label'), rate: (e['rate'] as num?)?.toDouble() ?? 0)],
+      slotFill: [
+        for (final e in list('slotFill'))
+          SlotFill(
+              label: jsonString(e, 'label'),
+              rate: (e['rate'] as num?)?.toDouble() ?? 0)
+      ],
       expiring: [
         for (final e in list('expiring'))
-          ExpiringSubscription(name: jsonString(e, 'name'), endsAt: jsonDateOrNull(e, 'endsAt') ?? DateTime.now().toUtc()),
+          ExpiringSubscription(
+              name: jsonString(e, 'name'),
+              endsAt: jsonDateOrNull(e, 'endsAt') ?? DateTime.now().toUtc()),
       ],
     );
   }

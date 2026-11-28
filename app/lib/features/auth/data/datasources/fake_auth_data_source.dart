@@ -9,7 +9,12 @@ class FakeAuthDataSource implements AuthRemoteDataSource {
   }
 
   final Map<String, ({AppUser user, String password})> _users = {};
-  final Set<String> _scholarshipMatricules = {'STU001', 'STU002', 'BOURSE2026', '2024-BF-001'};
+  final Set<String> _scholarshipMatricules = {
+    'STU001',
+    'STU002',
+    'BOURSE2026',
+    '2024-BF-001'
+  };
 
   void _initMockUsers() {
     // 1. Student - Boursier
@@ -156,9 +161,13 @@ class FakeAuthDataSource implements AuthRemoteDataSource {
       );
     }
 
-    final isActuallyScholar = isScholarship && _scholarshipMatricules.contains(upperMat);
-    final status = (isScholarship && !isActuallyScholar) ? AccountStatus.pending : AccountStatus.active;
-    final eligibility = isActuallyScholar ? EligibilityType.scholarship : EligibilityType.none;
+    final isActuallyScholar =
+        isScholarship && _scholarshipMatricules.contains(upperMat);
+    final status = (isScholarship && !isActuallyScholar)
+        ? AccountStatus.pending
+        : AccountStatus.active;
+    final eligibility =
+        isActuallyScholar ? EligibilityType.scholarship : EligibilityType.none;
 
     final newUser = AppUser(
       id: 'usr_${DateTime.now().millisecondsSinceEpoch}',
@@ -176,8 +185,10 @@ class FakeAuthDataSource implements AuthRemoteDataSource {
 
     return (
       user: newUser,
-      accessToken: status == AccountStatus.active ? 'fake_access_${newUser.id}' : null,
-      refreshToken: status == AccountStatus.active ? 'fake_refresh_${newUser.id}' : null,
+      accessToken:
+          status == AccountStatus.active ? 'fake_access_${newUser.id}' : null,
+      refreshToken:
+          status == AccountStatus.active ? 'fake_refresh_${newUser.id}' : null,
     );
   }
 

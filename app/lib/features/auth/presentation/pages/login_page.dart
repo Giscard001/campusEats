@@ -51,7 +51,8 @@ class _LoginForm extends StatelessWidget {
                     break;
                 }
               }
-            } else if (state.status == LoginStatus.error && state.failure != null) {
+            } else if (state.status == LoginStatus.error &&
+                state.failure != null) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(state.failure!.message),
@@ -105,7 +106,8 @@ class _LoginForm extends StatelessWidget {
                   // Matricule Field
                   Text(
                     'Matricule étudiant ou identifiant',
-                    style: AppTextStyles.label.copyWith(color: AppColors.textPrimary),
+                    style: AppTextStyles.label
+                        .copyWith(color: AppColors.textPrimary),
                   ),
                   const SizedBox(height: 8),
                   TextFormField(
@@ -115,7 +117,8 @@ class _LoginForm extends StatelessWidget {
                     autocorrect: false,
                     decoration: const InputDecoration(
                       hintText: 'Ex: STU001 ou 2024-BF-001',
-                      prefixIcon: Icon(Icons.badge_outlined, color: AppColors.textMuted),
+                      prefixIcon: Icon(Icons.badge_outlined,
+                          color: AppColors.textMuted),
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -123,7 +126,8 @@ class _LoginForm extends StatelessWidget {
                   // Password Field
                   Text(
                     'Mot de passe',
-                    style: AppTextStyles.label.copyWith(color: AppColors.textPrimary),
+                    style: AppTextStyles.label
+                        .copyWith(color: AppColors.textPrimary),
                   ),
                   const SizedBox(height: 8),
                   TextFormField(
@@ -134,10 +138,13 @@ class _LoginForm extends StatelessWidget {
                     onFieldSubmitted: (_) => cubit.submit(),
                     decoration: InputDecoration(
                       hintText: 'Votre mot de passe',
-                      prefixIcon: const Icon(Icons.lock_outline_rounded, color: AppColors.textMuted),
+                      prefixIcon: const Icon(Icons.lock_outline_rounded,
+                          color: AppColors.textMuted),
                       suffixIcon: IconButton(
                         icon: Icon(
-                          state.isPasswordVisible ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                          state.isPasswordVisible
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
                           color: AppColors.textMuted,
                         ),
                         onPressed: cubit.togglePasswordVisibility,
@@ -188,9 +195,11 @@ class _LoginForm extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('Comptes de test (mot de passe: password123) :',
-                            style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.bold)),
+                            style: AppTextStyles.caption
+                                .copyWith(fontWeight: FontWeight.bold)),
                         const SizedBox(height: 4),
-                        const Text('• STU001 (Étudiant boursier)\n• STU002 (Étudiant abonné)\n• STAFF01 (Personnel cantine)\n• ADMIN01 (Administrateur)',
+                        const Text(
+                            '• STU001 (Étudiant boursier)\n• STU002 (Étudiant abonné)\n• STAFF01 (Personnel cantine)\n• ADMIN01 (Administrateur)',
                             style: AppTextStyles.caption),
                       ],
                     ),

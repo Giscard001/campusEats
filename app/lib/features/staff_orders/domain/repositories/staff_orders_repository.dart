@@ -13,5 +13,6 @@ abstract interface class StaffOrdersRepository {
     int page = 1,
   });
   Future<Result<void>> updateStatus(String orderId, OrderStatus status);
-  Future<Result<void>> bulkMarkReady({required String slotId, required DateTime date});
+  Future<Result<void>> bulkMarkReady(
+      {required String slotId, required DateTime date});
 }

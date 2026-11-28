@@ -63,12 +63,16 @@ class QrCard extends StatelessWidget {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: isServed ? AppColors.statusServed : AppColors.primary,
+                      color:
+                          isServed ? AppColors.statusServed : AppColors.primary,
                       width: 2,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: (isServed ? AppColors.statusServed : AppColors.primary).withValues(alpha: 0.12),
+                        color: (isServed
+                                ? AppColors.statusServed
+                                : AppColors.primary)
+                            .withValues(alpha: 0.12),
                         blurRadius: 16,
                         offset: const Offset(0, 4),
                       ),
@@ -81,11 +85,15 @@ class QrCard extends StatelessWidget {
                     backgroundColor: Colors.white,
                     eyeStyle: QrEyeStyle(
                       eyeShape: QrEyeShape.square,
-                      color: isServed ? AppColors.statusServed : AppColors.primaryDark,
+                      color: isServed
+                          ? AppColors.statusServed
+                          : AppColors.primaryDark,
                     ),
                     dataModuleStyle: QrDataModuleStyle(
                       dataModuleShape: QrDataModuleShape.square,
-                      color: isServed ? AppColors.statusServed : AppColors.textPrimary,
+                      color: isServed
+                          ? AppColors.statusServed
+                          : AppColors.textPrimary,
                     ),
                   ),
                 ),
@@ -142,7 +150,8 @@ class QrCard extends StatelessWidget {
                 label: const Text('Actualiser le QR'),
                 style: TextButton.styleFrom(
                   foregroundColor: AppColors.primary,
-                  textStyle: AppTextStyles.caption.copyWith(fontWeight: FontWeight.w600),
+                  textStyle: AppTextStyles.caption
+                      .copyWith(fontWeight: FontWeight.w600),
                 ),
               ),
             ],

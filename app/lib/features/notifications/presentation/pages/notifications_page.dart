@@ -10,7 +10,8 @@ class NotificationsPage extends StatelessWidget {
     final notifications = [
       (
         title: 'Repas prêt à être servi !',
-        message: 'Votre commande pour le créneau 11h30 - 12h00 est prête au comptoir.',
+        message:
+            'Votre commande pour le créneau 11h30 - 12h00 est prête au comptoir.',
         time: 'Il y a 10 minutes',
         isRead: false,
         icon: Icons.check_circle_outline_rounded,
@@ -18,7 +19,8 @@ class NotificationsPage extends StatelessWidget {
       ),
       (
         title: 'Rappel clôture des commandes',
-        message: 'Plus que 30 minutes avant la fermeture des commandes de midi (10h00).',
+        message:
+            'Plus que 30 minutes avant la fermeture des commandes de midi (10h00).',
         time: 'Il y a 2 heures',
         isRead: true,
         icon: Icons.alarm_rounded,
@@ -26,7 +28,8 @@ class NotificationsPage extends StatelessWidget {
       ),
       (
         title: 'Menu de la semaine publié',
-        message: 'Découvrez les plats proposés à la cantine universitaire cette semaine.',
+        message:
+            'Découvrez les plats proposés à la cantine universitaire cette semaine.',
         time: 'Hier',
         isRead: true,
         icon: Icons.restaurant_menu_rounded,
@@ -46,9 +49,12 @@ class NotificationsPage extends StatelessWidget {
         itemBuilder: (context, index) {
           final n = notifications[index];
           return Card(
-            color: n.isRead ? AppColors.surface : AppColors.primaryContainer.withValues(alpha: 0.25),
+            color: n.isRead
+                ? AppColors.surface
+                : AppColors.primaryContainer.withValues(alpha: 0.25),
             child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               leading: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(

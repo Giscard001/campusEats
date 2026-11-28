@@ -59,7 +59,9 @@ class _MyOrdersViewState extends State<_MyOrdersView> {
         title: const Text('Mes commandes'),
       ),
       body: BlocConsumer<MyOrdersBloc, MyOrdersState>(
-        listenWhen: (prev, curr) => curr.snackBarMessage != null && curr.snackBarMessage != prev.snackBarMessage,
+        listenWhen: (prev, curr) =>
+            curr.snackBarMessage != null &&
+            curr.snackBarMessage != prev.snackBarMessage,
         listener: (context, state) {
           if (state.snackBarMessage != null) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -87,8 +89,10 @@ class _MyOrdersViewState extends State<_MyOrdersView> {
 
           if (state.status == MyOrdersStatus.error && state.orders.isEmpty) {
             return ErrorView(
-              message: state.failure?.message ?? 'Impossible de charger vos commandes',
-              onRetry: () => context.read<MyOrdersBloc>().add(const LoadMyOrders()),
+              message: state.failure?.message ??
+                  'Impossible de charger vos commandes',
+              onRetry: () =>
+                  context.read<MyOrdersBloc>().add(const LoadMyOrders()),
             );
           }
 
@@ -110,12 +114,16 @@ class _MyOrdersViewState extends State<_MyOrdersView> {
                   width: double.infinity,
                   child: SegmentedButton<_OrderFilter>(
                     segments: const [
-                      ButtonSegment(value: _OrderFilter.all, label: Text('Toutes')),
-                      ButtonSegment(value: _OrderFilter.upcoming, label: Text('À venir')),
-                      ButtonSegment(value: _OrderFilter.past, label: Text('Passées')),
+                      ButtonSegment(
+                          value: _OrderFilter.all, label: Text('Toutes')),
+                      ButtonSegment(
+                          value: _OrderFilter.upcoming, label: Text('À venir')),
+                      ButtonSegment(
+                          value: _OrderFilter.past, label: Text('Passées')),
                     ],
                     selected: {_filter},
-                    onSelectionChanged: (sel) => setState(() => _filter = sel.first),
+                    onSelectionChanged: (sel) =>
+                        setState(() => _filter = sel.first),
                   ),
                 ),
               ),
@@ -129,12 +137,16 @@ class _MyOrdersViewState extends State<_MyOrdersView> {
                     : RefreshIndicator(
                         color: AppColors.primary,
                         onRefresh: () async {
-                          context.read<MyOrdersBloc>().add(const RefreshMyOrders());
+                          context
+                              .read<MyOrdersBloc>()
+                              .add(const RefreshMyOrders());
                         },
                         child: ListView.separated(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 12),
                           itemCount: displayedOrders.length,
-                          separatorBuilder: (_, __) => const SizedBox(height: 12),
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(height: 12),
                           itemBuilder: (context, index) {
                             final order = displayedOrders[index];
                             return _OrderHistoryCard(
@@ -144,17 +156,22 @@ class _MyOrdersViewState extends State<_MyOrdersView> {
                                   context: context,
                                   builder: (dialogCtx) => AlertDialog(
                                     title: const Text('Annuler la commande ?'),
-                                    content: Text('Voulez-vous vraiment annuler votre repas du ${Fmt.shortDate(order.date)} ?'),
+                                    content: Text(
+                                        'Voulez-vous vraiment annuler votre repas du ${Fmt.shortDate(order.date)} ?'),
                                     actions: [
                                       TextButton(
-                                        onPressed: () => Navigator.of(dialogCtx).pop(),
+                                        onPressed: () =>
+                                            Navigator.of(dialogCtx).pop(),
                                         child: const Text('Non'),
                                       ),
                                       ElevatedButton(
-                                        style: ElevatedButton.styleFrom(backgroundColor: AppColors.statusCancelled),
+                                        style: ElevatedButton.styleFrom(
+                                            backgroundColor:
+                                                AppColors.statusCancelled),
                                         onPressed: () {
                                           Navigator.of(dialogCtx).pop();
-                                          context.read<MyOrdersBloc>().add(CancelOrderRequested(order.id));
+                                          context.read<MyOrdersBloc>().add(
+                                              CancelOrderRequested(order.id));
                                         },
                                         child: const Text('Oui, annuler'),
                                       ),
@@ -193,7 +210,8 @@ class _OrderHistoryCard extends StatelessWidget {
               children: [
                 Text(
                   Fmt.fullDate(order.date),
-                  style: AppTextStyles.titleSmall.copyWith(color: AppColors.textPrimary),
+                  style: AppTextStyles.titleSmall
+                      .copyWith(color: AppColors.textPrimary),
                 ),
                 StatusChip(
                   status: order.status,
@@ -207,9 +225,11 @@ class _OrderHistoryCard extends StatelessWidget {
             const SizedBox(height: 4),
             Row(
               children: [
-                const Icon(Icons.access_time_rounded, size: 14, color: AppColors.textMuted),
+                const Icon(Icons.access_time_rounded,
+                    size: 14, color: AppColors.textMuted),
                 const SizedBox(width: 4),
-                Text('Créneau : ${order.slotLabel}', style: AppTextStyles.caption),
+                Text('Créneau : ${order.slotLabel}',
+                    style: AppTextStyles.caption),
               ],
             ),
             if (order.canBeCancelled) ...[
@@ -220,14 +240,17 @@ class _OrderHistoryCard extends StatelessWidget {
                   OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.statusCancelled,
-                      side: const BorderSide(color: AppColors.statusCancelled, width: 1),
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      side: const BorderSide(
+                          color: AppColors.statusCancelled, width: 1),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 8),
                       minimumSize: Size.zero,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                     onPressed: onCancel,
                     icon: const Icon(Icons.close_rounded, size: 14),
-                    label: const Text('Annuler', style: TextStyle(fontSize: 12)),
+                    label:
+                        const Text('Annuler', style: TextStyle(fontSize: 12)),
                   ),
                 ],
               ),

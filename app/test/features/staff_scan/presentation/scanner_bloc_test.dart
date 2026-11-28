@@ -55,7 +55,9 @@ void main() {
       expect(bloc.state.status, ScannerStateStatus.idle);
     });
 
-    test('droppable event handler ignores rapid successive camera detections of identical code', () async {
+    test(
+        'droppable event handler ignores rapid successive camera detections of identical code',
+        () async {
       // Rapid camera bursts
       bloc.add(const QrDetected('QR_TEST_CODE'));
       bloc.add(const QrDetected('QR_TEST_CODE'));
@@ -64,7 +66,8 @@ void main() {
       await expectLater(
         bloc.stream,
         emitsThrough(
-          predicate<ScannerState>((state) => state.status == ScannerStateStatus.resultReady),
+          predicate<ScannerState>(
+              (state) => state.status == ScannerStateStatus.resultReady),
         ),
       );
 

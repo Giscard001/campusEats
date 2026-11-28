@@ -95,19 +95,23 @@ class MenuBloc extends Bloc<MenuEvent, MenuState> {
     add(MenuDateChanged(DateTime.now()));
 
     // Periodic cutoff countdown ticker
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) => add(const _TickTimer()));
+    _ticker = Timer.periodic(
+        const Duration(seconds: 1), (_) => add(const _TickTimer()));
   }
 
   final MenuRepository _menuRepository;
   final ServerClock _serverClock;
   Timer? _ticker;
 
-  Future<void> _onDateChanged(MenuDateChanged event, Emitter<MenuState> emit) async {
-    emit(state.copyWith(selectedDate: event.date, isLoading: true, failure: null));
+  Future<void> _onDateChanged(
+      MenuDateChanged event, Emitter<MenuState> emit) async {
+    emit(state.copyWith(
+        selectedDate: event.date, isLoading: true, failure: null));
     await _loadMenuForDate(event.date, emit);
   }
 
-  Future<void> _onRefreshMenu(RefreshMenu event, Emitter<MenuState> emit) async {
+  Future<void> _onRefreshMenu(
+      RefreshMenu event, Emitter<MenuState> emit) async {
     emit(state.copyWith(isLoading: true, failure: null));
     await _loadMenuForDate(state.selectedDate, emit);
   }
@@ -118,7 +122,8 @@ class MenuBloc extends Bloc<MenuEvent, MenuState> {
 
     result.when(
       success: (menu) => emit(state.copyWith(isLoading: false, menu: menu)),
-      failure: (failure) => emit(state.copyWith(isLoading: false, failure: failure)),
+      failure: (failure) =>
+          emit(state.copyWith(isLoading: false, failure: failure)),
     );
   }
 
@@ -129,15 +134,18 @@ class MenuBloc extends Bloc<MenuEvent, MenuState> {
   void _computeCutoff(Emitter<MenuState> emit) {
     final now = _serverClock.now();
     final today = DateTime.utc(now.year, now.month, now.day);
-    final selectedDay = DateTime.utc(state.selectedDate.year, state.selectedDate.month, state.selectedDate.day);
+    final selectedDay = DateTime.utc(state.selectedDate.year,
+        state.selectedDate.month, state.selectedDate.day);
 
     if (selectedDay.isBefore(today)) {
-      emit(state.copyWith(isPastCutoff: true, cutoffCountdown: 'Service passé'));
+      emit(
+          state.copyWith(isPastCutoff: true, cutoffCountdown: 'Service passé'));
       return;
     }
 
     if (selectedDay.isAfter(today)) {
-      emit(state.copyWith(isPastCutoff: false, cutoffCountdown: 'Réservations ouvertes'));
+      emit(state.copyWith(
+          isPastCutoff: false, cutoffCountdown: 'Réservations ouvertes'));
       return;
     }
 
@@ -145,11 +153,14 @@ class MenuBloc extends Bloc<MenuEvent, MenuState> {
     final parts = state.cutoffTime.split(':');
     final cutoffHour = int.tryParse(parts.first) ?? 10;
     final cutoffMin = parts.length > 1 ? (int.tryParse(parts[1]) ?? 0) : 0;
-    final cutoffDateTime = DateTime.utc(now.year, now.month, now.day, cutoffHour, cutoffMin);
+    final cutoffDateTime =
+        DateTime.utc(now.year, now.month, now.day, cutoffHour, cutoffMin);
 
     final diff = cutoffDateTime.difference(now);
     if (diff.isNegative) {
-      emit(state.copyWith(isPastCutoff: true, cutoffCountdown: 'Commandes closes pour aujourd\'hui'));
+      emit(state.copyWith(
+          isPastCutoff: true,
+          cutoffCountdown: 'Commandes closes pour aujourd\'hui'));
     } else {
       final hours = diff.inHours.toString().padLeft(2, '0');
       final minutes = (diff.inMinutes % 60).toString().padLeft(2, '0');

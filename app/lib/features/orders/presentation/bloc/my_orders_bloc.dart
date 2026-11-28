@@ -72,7 +72,8 @@ class MyOrdersBloc extends Bloc<MyOrdersEvent, MyOrdersState> {
 
   final OrderRepository _orderRepository;
 
-  Future<void> _onLoadMyOrders(LoadMyOrders event, Emitter<MyOrdersState> emit) async {
+  Future<void> _onLoadMyOrders(
+      LoadMyOrders event, Emitter<MyOrdersState> emit) async {
     emit(state.copyWith(status: MyOrdersStatus.loading, failure: null));
     final result = await _orderRepository.getMyOrders();
     result.when(
@@ -87,7 +88,8 @@ class MyOrdersBloc extends Bloc<MyOrdersEvent, MyOrdersState> {
     );
   }
 
-  Future<void> _onRefreshMyOrders(RefreshMyOrders event, Emitter<MyOrdersState> emit) async {
+  Future<void> _onRefreshMyOrders(
+      RefreshMyOrders event, Emitter<MyOrdersState> emit) async {
     final result = await _orderRepository.getMyOrders();
     result.when(
       success: (paged) => emit(state.copyWith(
@@ -101,15 +103,20 @@ class MyOrdersBloc extends Bloc<MyOrdersEvent, MyOrdersState> {
     );
   }
 
-  Future<void> _onCancelOrderRequested(CancelOrderRequested event, Emitter<MyOrdersState> emit) async {
+  Future<void> _onCancelOrderRequested(
+      CancelOrderRequested event, Emitter<MyOrdersState> emit) async {
     final previousOrders = List<Order>.from(state.orders);
 
     // Optimistic cancellation: update status in UI immediately
     final updated = [
       for (final o in state.orders)
-        if (o.id == event.orderId) o.copyWith(status: OrderStatus.cancelled) else o,
+        if (o.id == event.orderId)
+          o.copyWith(status: OrderStatus.cancelled)
+        else
+          o,
     ];
-    emit(state.copyWith(orders: updated, snackBarMessage: 'Annulation en cours...'));
+    emit(state.copyWith(
+        orders: updated, snackBarMessage: 'Annulation en cours...'));
 
     final result = await _orderRepository.cancelOrder(event.orderId);
     result.when(

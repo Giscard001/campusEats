@@ -5,7 +5,8 @@ import 'package:campuseats/features/admin_scholarships/data/datasources/scholars
 import 'package:campuseats/features/admin_scholarships/domain/entities/scholarship.dart';
 import 'package:campuseats/features/admin_scholarships/domain/repositories/scholarships_repository.dart';
 
-class ScholarshipsRepositoryImpl implements ScholarshipsRepository, PendingAccountsRepository {
+class ScholarshipsRepositoryImpl
+    implements ScholarshipsRepository, PendingAccountsRepository {
   ScholarshipsRepositoryImpl(this._remote);
 
   final ScholarshipsRemoteDataSource _remote;
@@ -15,18 +16,25 @@ class ScholarshipsRepositoryImpl implements ScholarshipsRepository, PendingAccou
       guardRequest(() => _remote.list(query: query, page: page));
 
   @override
-  Future<Result<Scholar>> add({required String lastName, required String firstName, required String matricule}) =>
-      guardRequest(() => _remote.add(lastName: lastName, firstName: firstName, matricule: matricule));
+  Future<Result<Scholar>> add(
+          {required String lastName,
+          required String firstName,
+          required String matricule}) =>
+      guardRequest(() => _remote.add(
+          lastName: lastName, firstName: firstName, matricule: matricule));
 
   @override
-  Future<Result<void>> delete(String id) => guardRequest(() => _remote.delete(id));
+  Future<Result<void>> delete(String id) =>
+      guardRequest(() => _remote.delete(id));
 
   @override
-  Future<Result<ImportResult>> importCsv({required String fileName, required List<int> bytes}) =>
+  Future<Result<ImportResult>> importCsv(
+          {required String fileName, required List<int> bytes}) =>
       guardRequest(() => _remote.importCsv(fileName: fileName, bytes: bytes));
 
   @override
-  Future<Result<List<PendingAccount>>> pending() => guardRequest(_remote.pending);
+  Future<Result<List<PendingAccount>>> pending() =>
+      guardRequest(_remote.pending);
 
   @override
   Future<Result<void>> approve(String id, {required bool asScholarship}) =>

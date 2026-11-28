@@ -26,7 +26,8 @@ class _RegisterSubscriptionView extends StatefulWidget {
   const _RegisterSubscriptionView();
 
   @override
-  State<_RegisterSubscriptionView> createState() => _RegisterSubscriptionViewState();
+  State<_RegisterSubscriptionView> createState() =>
+      _RegisterSubscriptionViewState();
 }
 
 class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
@@ -54,7 +55,8 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<RegisterSubscriptionCubit, RegisterSubscriptionState>(
-      listenWhen: (prev, curr) => curr.failure != null && curr.failure != prev.failure,
+      listenWhen: (prev, curr) =>
+          curr.failure != null && curr.failure != prev.failure,
       listener: (context, state) {
         if (state.failure != null) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -92,8 +94,10 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
               padding: const EdgeInsets.all(20),
               child: switch (state.step) {
                 RegisterSubStep.search => _buildStep0(context, state, cubit),
-                RegisterSubStep.configure => _buildStep1(context, state, cubit, totalPrice),
-                RegisterSubStep.receipt => _buildStep2(state, cubit, totalPrice),
+                RegisterSubStep.configure =>
+                  _buildStep1(context, state, cubit, totalPrice),
+                RegisterSubStep.receipt =>
+                  _buildStep2(state, cubit, totalPrice),
               },
             ),
           ),
@@ -131,7 +135,8 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
           text: 'Rechercher le dossier',
           isLoading: state.isLoading,
           icon: const Icon(Icons.search_rounded, size: 18),
-          onPressed: () => cubit.searchStudent(rawInput: _matriculeController.text),
+          onPressed: () =>
+              cubit.searchStudent(rawInput: _matriculeController.text),
         ),
         const SizedBox(height: 12),
         AppButton(
@@ -161,7 +166,9 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
         : (hasActiveSub ? AppColors.primary : AppColors.statusCancelled);
     final badgeBg = isScholar
         ? AppColors.statusServedBg
-        : (hasActiveSub ? AppColors.primaryContainer : AppColors.statusCancelledBg);
+        : (hasActiveSub
+            ? AppColors.primaryContainer
+            : AppColors.statusCancelledBg);
     final badgeLabel = isScholar
         ? 'Boursier'
         : (hasActiveSub
@@ -179,8 +186,11 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
                 CircleAvatar(
                   backgroundColor: AppColors.primaryContainer,
                   child: Text(
-                    student.fullName.isNotEmpty ? student.fullName[0].toUpperCase() : '?',
-                    style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
+                    student.fullName.isNotEmpty
+                        ? student.fullName[0].toUpperCase()
+                        : '?',
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, color: AppColors.primary),
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -198,14 +208,18 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: badgeBg,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
                     badgeLabel,
-                    style: TextStyle(color: badgeColor, fontSize: 11, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                        color: badgeColor,
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
@@ -213,18 +227,19 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
           ),
         ),
         const SizedBox(height: 20),
-
         if (isScholar) ...[
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: AppColors.statusCancelledBg,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.statusCancelled.withValues(alpha: 0.4)),
+              border: Border.all(
+                  color: AppColors.statusCancelled.withValues(alpha: 0.4)),
             ),
             child: const Row(
               children: [
-                Icon(Icons.info_outline_rounded, color: AppColors.statusCancelled),
+                Icon(Icons.info_outline_rounded,
+                    color: AppColors.statusCancelled),
                 SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -258,7 +273,8 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
                   const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Durée de l\'abonnement', style: AppTextStyles.titleMedium),
+                      Text('Durée de l\'abonnement',
+                          style: AppTextStyles.titleMedium),
                       SizedBox(height: 4),
                       Text('15 000 FCFA / mois', style: AppTextStyles.caption),
                     ],
@@ -267,15 +283,20 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
                     children: [
                       IconButton(
                         icon: const Icon(Icons.remove_circle_outline_rounded),
-                        onPressed: state.months > 1 ? () => cubit.setMonths(state.months - 1) : null,
+                        onPressed: state.months > 1
+                            ? () => cubit.setMonths(state.months - 1)
+                            : null,
                       ),
                       Text(
                         '${state.months} mois',
-                        style: AppTextStyles.titleMedium.copyWith(fontWeight: FontWeight.bold),
+                        style: AppTextStyles.titleMedium
+                            .copyWith(fontWeight: FontWeight.bold),
                       ),
                       IconButton(
                         icon: const Icon(Icons.add_circle_outline_rounded),
-                        onPressed: state.months < 10 ? () => cubit.setMonths(state.months + 1) : null,
+                        onPressed: state.months < 10
+                            ? () => cubit.setMonths(state.months + 1)
+                            : null,
                       ),
                     ],
                   ),
@@ -292,11 +313,13 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Mode de règlement', style: AppTextStyles.titleMedium),
+                  const Text('Mode de règlement',
+                      style: AppTextStyles.titleMedium),
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
-                    children: ['Espèces', 'Orange Money', 'Moov Money'].map((method) {
+                    children:
+                        ['Espèces', 'Orange Money', 'Moov Money'].map((method) {
                       final isSel = state.paymentMethod == method;
                       return ChoiceChip(
                         label: Text(method),
@@ -304,8 +327,11 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
                         onSelected: (_) => cubit.setPaymentMethod(method),
                         selectedColor: AppColors.primaryContainer,
                         labelStyle: TextStyle(
-                          color: isSel ? AppColors.primaryDark : AppColors.textPrimary,
-                          fontWeight: isSel ? FontWeight.bold : FontWeight.normal,
+                          color: isSel
+                              ? AppColors.primaryDark
+                              : AppColors.textPrimary,
+                          fontWeight:
+                              isSel ? FontWeight.bold : FontWeight.normal,
                         ),
                       );
                     }).toList(),
@@ -322,15 +348,18 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
             decoration: BoxDecoration(
               color: AppColors.primaryContainer.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
+              border:
+                  Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Montant total à encaisser :', style: AppTextStyles.titleSmall),
+                const Text('Montant total à encaisser :',
+                    style: AppTextStyles.titleSmall),
                 Text(
                   '${Fmt.price(totalPrice)} FCFA',
-                  style: AppTextStyles.h2.copyWith(color: AppColors.primaryDark),
+                  style:
+                      AppTextStyles.h2.copyWith(color: AppColors.primaryDark),
                 ),
               ],
             ),
@@ -364,12 +393,14 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
             color: AppColors.statusServedBg,
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.check_circle_rounded, color: AppColors.statusServed, size: 56),
+          child: const Icon(Icons.check_circle_rounded,
+              color: AppColors.statusServed, size: 56),
         ),
         const SizedBox(height: 20),
         const Text('Abonnement validé !', style: AppTextStyles.h1),
         const SizedBox(height: 6),
-        Text('Le compte de ${student.fullName} a été activé.', style: AppTextStyles.bodyMedium),
+        Text('Le compte de ${student.fullName} a été activé.',
+            style: AppTextStyles.bodyMedium),
         const SizedBox(height: 24),
         Card(
           child: Padding(
@@ -386,7 +417,8 @@ class _RegisterSubscriptionViewState extends State<_RegisterSubscriptionView> {
                 const Divider(height: 18, color: AppColors.divider),
                 _ReceiptRow('Mode de règlement', state.paymentMethod),
                 const Divider(height: 18, color: AppColors.divider),
-                _ReceiptRow('Total encaissé', '${Fmt.price(totalPrice)} FCFA', isBold: true),
+                _ReceiptRow('Total encaissé', '${Fmt.price(totalPrice)} FCFA',
+                    isBold: true),
               ],
             ),
           ),
@@ -408,7 +440,8 @@ class _IdentityQrScannerSheet extends StatefulWidget {
   const _IdentityQrScannerSheet();
 
   @override
-  State<_IdentityQrScannerSheet> createState() => _IdentityQrScannerSheetState();
+  State<_IdentityQrScannerSheet> createState() =>
+      _IdentityQrScannerSheetState();
 }
 
 class _IdentityQrScannerSheetState extends State<_IdentityQrScannerSheet> {
@@ -438,7 +471,10 @@ class _IdentityQrScannerSheetState extends State<_IdentityQrScannerSheet> {
               children: [
                 const Text(
                   'Scanner le QR d\'identité étudiant',
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15),
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15),
                 ),
                 IconButton(
                   icon: const Icon(Icons.close, color: Colors.white),
@@ -484,7 +520,8 @@ class _ReceiptRow extends StatelessWidget {
         Text(
           value,
           style: isBold
-              ? AppTextStyles.titleMedium.copyWith(color: AppColors.primaryDark, fontWeight: FontWeight.bold)
+              ? AppTextStyles.titleMedium.copyWith(
+                  color: AppColors.primaryDark, fontWeight: FontWeight.bold)
               : AppTextStyles.titleSmall,
         ),
       ],

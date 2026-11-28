@@ -21,7 +21,8 @@ class MenuRepositoryImpl implements MenuRepository {
   Future<Result<DailyMenu>> getMenu(DateTime date) async {
     final cacheKey = 'daily_menu_${Fmt.apiDate(date)}';
 
-    final remoteResult = await guardRequest(() => _remoteDataSource.getMenu(date));
+    final remoteResult =
+        await guardRequest(() => _remoteDataSource.getMenu(date));
     return remoteResult.when(
       success: (menu) async {
         await _cacheStore.putMap(cacheKey, MenuModel.menuToJson(menu));
@@ -39,5 +40,6 @@ class MenuRepositoryImpl implements MenuRepository {
   }
 
   @override
-  Future<Result<List<Dish>>> getAllDishes() => guardRequest(_remoteDataSource.getAllDishes);
+  Future<Result<List<Dish>>> getAllDishes() =>
+      guardRequest(_remoteDataSource.getAllDishes);
 }

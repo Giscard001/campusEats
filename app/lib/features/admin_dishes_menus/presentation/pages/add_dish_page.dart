@@ -56,7 +56,8 @@ class _AddDishPageState extends State<AddDishPage> {
         child: Wrap(
           children: [
             ListTile(
-              leading: const Icon(Icons.photo_library_rounded, color: AppColors.primary),
+              leading: const Icon(Icons.photo_library_rounded,
+                  color: AppColors.primary),
               title: const Text('Choisir depuis la galerie'),
               onTap: () {
                 Navigator.of(ctx).pop();
@@ -64,7 +65,8 @@ class _AddDishPageState extends State<AddDishPage> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.camera_alt_rounded, color: AppColors.primary),
+              leading: const Icon(Icons.camera_alt_rounded,
+                  color: AppColors.primary),
               title: const Text('Prendre une photo'),
               onTap: () {
                 Navigator.of(ctx).pop();
@@ -73,8 +75,10 @@ class _AddDishPageState extends State<AddDishPage> {
             ),
             if (_photoPath != null)
               ListTile(
-                leading: const Icon(Icons.delete_outline_rounded, color: AppColors.statusCancelled),
-                title: const Text('Retirer la photo', style: TextStyle(color: AppColors.statusCancelled)),
+                leading: const Icon(Icons.delete_outline_rounded,
+                    color: AppColors.statusCancelled),
+                title: const Text('Retirer la photo',
+                    style: TextStyle(color: AppColors.statusCancelled)),
                 onTap: () {
                   Navigator.of(ctx).pop();
                   setState(() => _photoPath = null);
@@ -91,7 +95,8 @@ class _AddDishPageState extends State<AddDishPage> {
     final desc = _descriptionController.text.trim();
 
     if (name.isEmpty || desc.isEmpty) {
-      setState(() => _errorMessage = 'Veuillez renseigner le nom et la description du plat.');
+      setState(() => _errorMessage =
+          'Veuillez renseigner le nom et la description du plat.');
       return;
     }
 
@@ -109,7 +114,8 @@ class _AddDishPageState extends State<AddDishPage> {
       success: (_) {
         context.pop();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Plat ajouté au catalogue avec succès !')),
+          const SnackBar(
+              content: Text('Plat ajouté au catalogue avec succès !')),
         );
       },
       failure: (f) => setState(() {
@@ -139,7 +145,9 @@ class _AddDishPageState extends State<AddDishPage> {
             ),
             const SizedBox(height: 24),
 
-            Text('Nom du plat *', style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
+            Text('Nom du plat *',
+                style:
+                    AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
             const SizedBox(height: 8),
             TextField(
               controller: _nameController,
@@ -150,13 +158,16 @@ class _AddDishPageState extends State<AddDishPage> {
             ),
             const SizedBox(height: 18),
 
-            Text('Description & Ingrédients *', style: AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
+            Text('Description & Ingrédients *',
+                style:
+                    AppTextStyles.label.copyWith(color: AppColors.textPrimary)),
             const SizedBox(height: 8),
             TextField(
               controller: _descriptionController,
               maxLines: 4,
               decoration: const InputDecoration(
-                hintText: 'Détaillez les ingrédients, accompagnements et allergènes éventuels...',
+                hintText:
+                    'Détaillez les ingrédients, accompagnements et allergènes éventuels...',
               ),
             ),
             const SizedBox(height: 24),
@@ -166,20 +177,27 @@ class _AddDishPageState extends State<AddDishPage> {
               onTap: _showPhotoOptions,
               borderRadius: BorderRadius.circular(16),
               child: Container(
-                padding: _photoPath == null ? const EdgeInsets.all(24) : const EdgeInsets.all(12),
+                padding: _photoPath == null
+                    ? const EdgeInsets.all(24)
+                    : const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.border, style: BorderStyle.solid),
+                  border: Border.all(
+                      color: AppColors.border, style: BorderStyle.solid),
                 ),
                 child: _photoPath == null
                     ? const Column(
                         children: [
-                          Icon(Icons.add_a_photo_outlined, size: 40, color: AppColors.primary),
+                          Icon(Icons.add_a_photo_outlined,
+                              size: 40, color: AppColors.primary),
                           SizedBox(height: 10),
-                          Text('Photo du plat (facultatif)', style: AppTextStyles.titleMedium),
+                          Text('Photo du plat (facultatif)',
+                              style: AppTextStyles.titleMedium),
                           SizedBox(height: 4),
-                          Text('Appuyez pour choisir ou prendre une photo (JPG/PNG)', style: AppTextStyles.caption),
+                          Text(
+                              'Appuyez pour choisir ou prendre une photo (JPG/PNG)',
+                              style: AppTextStyles.caption),
                         ],
                       )
                     : Column(
@@ -204,7 +222,9 @@ class _AddDishPageState extends State<AddDishPage> {
             ),
             if (_errorMessage != null) ...[
               const SizedBox(height: 16),
-              Text(_errorMessage!, style: const TextStyle(color: AppColors.statusCancelled, fontSize: 13)),
+              Text(_errorMessage!,
+                  style: const TextStyle(
+                      color: AppColors.statusCancelled, fontSize: 13)),
             ],
             const SizedBox(height: 32),
 

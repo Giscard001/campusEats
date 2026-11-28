@@ -51,7 +51,8 @@ class OrderRepositoryImpl implements OrderRepository {
     return result.when(
       success: (order) async {
         if (order != null) {
-          await _cacheStore.putMap(_todayOrderCacheKey, OrderModel.toJson(order));
+          await _cacheStore.putMap(
+              _todayOrderCacheKey, OrderModel.toJson(order));
         } else {
           await _cacheStore.delete(_todayOrderCacheKey);
         }

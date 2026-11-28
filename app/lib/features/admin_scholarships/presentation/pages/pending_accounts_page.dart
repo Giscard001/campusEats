@@ -36,7 +36,8 @@ class _PendingAccountsPageState extends State<PendingAccountsPage> {
     );
   }
 
-  Future<void> _handleApproval(PendingAccount account, bool asScholarship) async {
+  Future<void> _handleApproval(
+      PendingAccount account, bool asScholarship) async {
     await _repository.approve(account.id, asScholarship: asScholarship);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -60,7 +61,8 @@ class _PendingAccountsPageState extends State<PendingAccountsPage> {
           : (_pending.isEmpty
               ? const EmptyView(
                   title: 'Aucun compte en attente',
-                  message: 'Toutes les demandes d\'inscription ont été traitées.',
+                  message:
+                      'Toutes les demandes d\'inscription ont été traitées.',
                   icon: Icons.check_circle_outline_rounded,
                 )
               : ListView.separated(
@@ -80,34 +82,46 @@ class _PendingAccountsPageState extends State<PendingAccountsPage> {
                               children: [
                                 Text(acc.fullName, style: AppTextStyles.h3),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 4),
                                   decoration: BoxDecoration(
                                     color: AppColors.statusPendingBg,
                                     borderRadius: BorderRadius.circular(8),
                                   ),
-                                  child: const Text('À valider', style: TextStyle(color: AppColors.statusPending, fontSize: 11, fontWeight: FontWeight.bold)),
+                                  child: const Text('À valider',
+                                      style: TextStyle(
+                                          color: AppColors.statusPending,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.bold)),
                                 ),
                               ],
                             ),
                             const SizedBox(height: 4),
-                            Text('Matricule : ${acc.matricule}', style: AppTextStyles.bodyMedium),
-                            if (acc.className != null) Text('Promotion : ${acc.className}', style: AppTextStyles.caption),
+                            Text('Matricule : ${acc.matricule}',
+                                style: AppTextStyles.bodyMedium),
+                            if (acc.className != null)
+                              Text('Promotion : ${acc.className}',
+                                  style: AppTextStyles.caption),
                             const SizedBox(height: 12),
                             if (acc.candidate != null)
                               Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primaryContainer.withValues(alpha: 0.5),
+                                  color: AppColors.primaryContainer
+                                      .withValues(alpha: 0.5),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Row(
                                   children: [
-                                    const Icon(Icons.check_circle_rounded, color: AppColors.primary, size: 18),
+                                    const Icon(Icons.check_circle_rounded,
+                                        color: AppColors.primary, size: 18),
                                     const SizedBox(width: 8),
                                     Expanded(
                                       child: Text(
                                         'Correspondance trouvée dans la liste officielle : ${acc.candidate!.fullName}',
-                                        style: AppTextStyles.caption.copyWith(color: AppColors.primaryDark, fontWeight: FontWeight.bold),
+                                        style: AppTextStyles.caption.copyWith(
+                                            color: AppColors.primaryDark,
+                                            fontWeight: FontWeight.bold),
                                       ),
                                     ),
                                   ],
@@ -123,7 +137,8 @@ class _PendingAccountsPageState extends State<PendingAccountsPage> {
                                 ),
                                 const SizedBox(width: 10),
                                 ElevatedButton(
-                                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
+                                  style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppColors.primary),
                                   onPressed: () => _handleApproval(acc, true),
                                   child: const Text('Valider boursier'),
                                 ),

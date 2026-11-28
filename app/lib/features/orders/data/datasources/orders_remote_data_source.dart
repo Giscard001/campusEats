@@ -7,7 +7,8 @@ import 'package:campuseats/features/orders/domain/entities/order.dart';
 
 abstract interface class OrdersRemoteDataSource {
   Future<List<Slot>> getSlots(DateTime date);
-  Future<Order> placeOrder({required String dishId, required String slotId, required DateTime date});
+  Future<Order> placeOrder(
+      {required String dishId, required String slotId, required DateTime date});
   Future<Order?> getTodayOrder();
   Future<void> cancelOrder(String orderId);
   Future<PagedResult<Order>> getMyOrders({int page = 1});
@@ -20,12 +21,16 @@ class OrdersRemoteDataSourceImpl implements OrdersRemoteDataSource {
 
   @override
   Future<List<Slot>> getSlots(DateTime date) async {
-    final list = await _dio.requestList('GET', '/slots', query: {'date': Fmt.apiDate(date)});
+    final list = await _dio
+        .requestList('GET', '/slots', query: {'date': Fmt.apiDate(date)});
     return [for (final j in list) OrderModel.slotFromJson(j)];
   }
 
   @override
-  Future<Order> placeOrder({required String dishId, required String slotId, required DateTime date}) async {
+  Future<Order> placeOrder(
+      {required String dishId,
+      required String slotId,
+      required DateTime date}) async {
     final res = await _dio.requestMap(
       'POST',
       '/orders',
@@ -52,7 +57,8 @@ class OrdersRemoteDataSourceImpl implements OrdersRemoteDataSource {
 
   @override
   Future<PagedResult<Order>> getMyOrders({int page = 1}) async {
-    final res = await _dio.requestMap('GET', '/orders/my', query: {'page': page, 'limit': 20});
+    final res = await _dio
+        .requestMap('GET', '/orders/my', query: {'page': page, 'limit': 20});
     return OrderModel.pageFromJson(res);
   }
 }

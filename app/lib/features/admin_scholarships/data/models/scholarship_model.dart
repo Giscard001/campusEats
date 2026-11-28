@@ -17,16 +17,20 @@ abstract final class ScholarshipModel {
       firstName: jsonString(j, 'firstName'),
       matricule: jsonString(j, 'matricule'),
       className: jsonStringOrNull(j, 'className'),
-      candidate: candidate is Map ? scholarFromJson(asJsonMap(candidate)) : null,
+      candidate:
+          candidate is Map ? scholarFromJson(asJsonMap(candidate)) : null,
     );
   }
 
-  static ImportResult importResultFromJson(Map<String, dynamic> j) => ImportResult(
+  static ImportResult importResultFromJson(Map<String, dynamic> j) =>
+      ImportResult(
         added: jsonInt(j, 'added'),
         duplicates: jsonInt(j, 'duplicates'),
         errors: [
           for (final e in (j['errors'] as List? ?? const []))
-            ImportLineError(line: jsonInt(asJsonMap(e), 'line'), message: jsonStringOrNull(asJsonMap(e), 'message') ?? ''),
+            ImportLineError(
+                line: jsonInt(asJsonMap(e), 'line'),
+                message: jsonStringOrNull(asJsonMap(e), 'message') ?? ''),
         ],
       );
 }
