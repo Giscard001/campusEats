@@ -1,6 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:campuseats/core/di/injection.dart';
 import 'package:campuseats/features/admin_dashboard/presentation/pages/admin_dashboard_page.dart';
 import 'package:campuseats/features/admin_dishes_menus/presentation/pages/add_dish_page.dart';
 import 'package:campuseats/features/admin_dishes_menus/presentation/pages/dishes_catalogue_page.dart';
@@ -12,6 +13,7 @@ import 'package:campuseats/features/admin_slots/presentation/pages/slots_config_
 import 'package:campuseats/features/admin_stats/presentation/pages/admin_stats_page.dart';
 import 'package:campuseats/features/admin_users/presentation/pages/create_staff_account_page.dart';
 import 'package:campuseats/features/admin_users/presentation/pages/users_list_page.dart';
+import 'package:campuseats/features/auth/domain/entities/app_user.dart';
 import 'package:campuseats/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campuseats/features/auth/presentation/pages/login_page.dart';
 import 'package:campuseats/features/auth/presentation/pages/pending_account_page.dart';
@@ -35,10 +37,76 @@ import 'package:campuseats/features/subscriptions/presentation/pages/register_su
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 
-GoRouter createRouter() {
+class _AuthRouterRefreshStream extends ChangeNotifier {
+  _AuthRouterRefreshStream(Stream<AuthState> stream) {
+    _subscription = stream.asBroadcastStream().listen((_) => notifyListeners());
+  }
+
+  late final StreamSubscription<AuthState> _subscription;
+
+  @override
+  void dispose() {
+    _subscription.cancel();
+    super.dispose();
+  }
+}
+
+String homeRouteForRole(UserRole role) => switch (role) {
+      UserRole.student => '/student/home',
+      UserRole.staff => '/staff/scanner',
+      UserRole.admin => '/admin/dashboard',
+    };
+
+GoRouter createRouter(AuthBloc authBloc) {
+  final refreshListenable = _AuthRouterRefreshStream(authBloc.stream);
+
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/',
+    refreshListenable: refreshListenable,
+    redirect: (context, state) {
+      final authState = authBloc.state;
+      final loc = state.matchedLocation;
+
+      if (authState is AuthUnknown) {
+        return loc == '/' ? null : '/';
+      }
+
+      if (authState is Unauthenticated) {
+        final isPublic = loc == '/login' || loc == '/register';
+        return isPublic ? null : '/login';
+      }
+
+      if (authState is Authenticated) {
+        final user = authState.user;
+
+        if (user.isPending) {
+          return loc == '/pending' ? null : '/pending';
+        }
+
+        final home = homeRouteForRole(user.role);
+        final isAuthScreen =
+            loc == '/' || loc == '/login' || loc == '/register' || loc == '/pending';
+        if (isAuthScreen) {
+          return home;
+        }
+
+        // Garde par rôle : chaque rôle reste confiné à son espace
+        if (user.role == UserRole.student &&
+            (loc.startsWith('/staff') || loc.startsWith('/admin'))) {
+          return home;
+        }
+        if (user.role == UserRole.staff &&
+            (loc.startsWith('/student') || loc.startsWith('/admin'))) {
+          return home;
+        }
+        if (user.role == UserRole.admin && loc.startsWith('/student')) {
+          return home;
+        }
+      }
+
+      return null;
+    },
     routes: [
       // 1. Splash & Auth
       GoRoute(
@@ -60,7 +128,8 @@ GoRouter createRouter() {
 
       // 2. Student Shell
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) => StudentShell(navigationShell: navigationShell),
+        builder: (context, state, navigationShell) =>
+            StudentShell(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(
             routes: [
@@ -101,7 +170,15 @@ GoRouter createRouter() {
       GoRoute(
         path: '/student/choose-slot',
         parentNavigatorKey: _rootNavigatorKey,
+        redirect: (context, state) =>
+            (state.extra is ChooseSlotArgs || state.extra is Dish)
+                ? null
+                : '/student/home',
         builder: (context, state) {
+          if (state.extra is ChooseSlotArgs) {
+            final args = state.extra as ChooseSlotArgs;
+            return ChooseSlotPage(dish: args.dish, date: args.date);
+          }
           final dish = state.extra as Dish;
           return ChooseSlotPage(dish: dish);
         },
@@ -109,6 +186,8 @@ GoRouter createRouter() {
       GoRoute(
         path: '/student/order-confirmed',
         parentNavigatorKey: _rootNavigatorKey,
+        redirect: (context, state) =>
+            state.extra is Order ? null : '/student/orders',
         builder: (context, state) {
           final order = state.extra as Order;
           return OrderConfirmedPage(order: order);
@@ -127,7 +206,8 @@ GoRouter createRouter() {
 
       // 3. Staff Shell
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) => StaffShell(navigationShell: navigationShell),
+        builder: (context, state, navigationShell) =>
+            StaffShell(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(
             routes: [
@@ -153,12 +233,21 @@ GoRouter createRouter() {
               ),
             ],
           ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/staff/profile',
+                builder: (context, state) => const ProfilePage(),
+              ),
+            ],
+          ),
         ],
       ),
 
       // 4. Admin Shell
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) => AdminShell(navigationShell: navigationShell),
+        builder: (context, state, navigationShell) =>
+            AdminShell(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(
             routes: [
@@ -179,14 +268,6 @@ GoRouter createRouter() {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/admin/scholarships',
-                builder: (context, state) => const ScholarshipsListPage(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
                 path: '/admin/users',
                 builder: (context, state) => const UsersListPage(),
               ),
@@ -200,10 +281,23 @@ GoRouter createRouter() {
               ),
             ],
           ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/admin/profile',
+                builder: (context, state) => const ProfilePage(),
+              ),
+            ],
+          ),
         ],
       ),
 
       // Admin sub-routes
+      GoRoute(
+        path: '/admin/scholarships',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const ScholarshipsListPage(),
+      ),
       GoRoute(
         path: '/admin/dishes/add',
         parentNavigatorKey: _rootNavigatorKey,

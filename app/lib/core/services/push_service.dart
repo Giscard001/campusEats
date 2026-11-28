@@ -148,7 +148,7 @@ class PushService {
 
   String? _routeFromType(String? type) {
     return switch (type) {
-      'order_ready' => '/student/qr',
+      'order_ready' => '/student/today-qr',
       'subscription_expiring' => '/student/profile',
       _ => null,
     };

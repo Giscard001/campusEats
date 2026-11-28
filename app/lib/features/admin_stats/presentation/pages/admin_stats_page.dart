@@ -1,4 +1,6 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:campuseats/core/di/injection.dart';
 import 'package:campuseats/core/theme/app_colors.dart';
@@ -17,8 +19,8 @@ class AdminStatsPage extends StatefulWidget {
 
 class _AdminStatsPageState extends State<AdminStatsPage> {
   final _repository = sl<StatsRepository>();
-  DateTime _from = DateTime.now().subtract(const Duration(days: 7));
-  DateTime _to = DateTime.now();
+  final DateTime _from = DateTime.now().subtract(const Duration(days: 7));
+  final DateTime _to = DateTime.now();
   StatsReport? _report;
   bool _isLoading = true;
 
@@ -71,11 +73,94 @@ class _AdminStatsPageState extends State<AdminStatsPage> {
     );
   }
 
-  void _exportCsv() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Rapport exporté avec succès (format CSV) !'),
-        backgroundColor: AppColors.statusServed,
+  String _buildCsvContent(StatsReport report) {
+    final buf = StringBuffer();
+    buf.writeln('Section;Libelle;Valeur');
+    buf.writeln('Effectifs;Boursiers actifs;${report.scholarshipCount}');
+    buf.writeln('Effectifs;Abonnes actifs;${report.subscribedCount}');
+    for (final d in report.mealsPerDay) {
+      buf.writeln('Repas par jour;${Fmt.apiDate(d.date)};${d.count}');
+    }
+    for (final p in report.popularDishes) {
+      final safeName = p.name.replaceAll(';', ',');
+      buf.writeln('Plats populaires;$safeName;${p.count}');
+    }
+    for (final s in report.slotFill) {
+      buf.writeln('Remplissage creneau;${s.label};${(s.rate * 100).round()}%');
+    }
+    return buf.toString();
+  }
+
+  Future<void> _exportCsv() async {
+    final report = _report;
+    if (report == null) return;
+
+    final csv = _buildCsvContent(report);
+    final stamp = Fmt.apiDate(DateTime.now()).replaceAll('-', '');
+    final fileName = 'campuseats_rapport_$stamp.csv';
+
+    String? savedPath;
+    for (final dirPath in ['/storage/emulated/0/Download', Directory.systemTemp.path]) {
+      try {
+        final dir = Directory(dirPath);
+        if (await dir.exists()) {
+          final file = File('$dirPath/$fileName');
+          await file.writeAsString(csv);
+          savedPath = file.path;
+          break;
+        }
+      } catch (_) {
+        // Essayer le dossier suivant si permission refusée
+      }
+    }
+
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Rapport CSV généré'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (savedPath != null) ...[
+                Text('Fichier enregistré :\n$savedPath', style: AppTextStyles.bodySmall),
+                const SizedBox(height: 12),
+              ],
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceVariant,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  csv,
+                  style: const TextStyle(fontFamily: 'monospace', fontSize: 11),
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: csv));
+              if (ctx.mounted) Navigator.of(ctx).pop();
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Rapport CSV copié dans le presse-papiers.')),
+                );
+              }
+            },
+            child: const Text('Copier le CSV'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Fermer'),
+          ),
+        ],
       ),
     );
   }

@@ -62,7 +62,7 @@ class QrCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    border: BorderSide(
+                    border: Border.all(
                       color: isServed ? AppColors.statusServed : AppColors.primary,
                       width: 2,
                     ),

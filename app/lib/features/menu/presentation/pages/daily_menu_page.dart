@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:campuseats/core/config/app_config.dart';
 import 'package:campuseats/core/di/injection.dart';
 import 'package:campuseats/core/theme/app_colors.dart';
 import 'package:campuseats/core/theme/app_text_styles.dart';
@@ -14,6 +15,7 @@ import 'package:campuseats/features/auth/domain/entities/app_user.dart';
 import 'package:campuseats/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campuseats/features/menu/domain/entities/menu.dart';
 import 'package:campuseats/features/menu/presentation/bloc/menu_bloc.dart';
+import 'package:campuseats/features/orders/presentation/pages/choose_slot_page.dart';
 
 class DailyMenuPage extends StatelessWidget {
   const DailyMenuPage({super.key});
@@ -147,7 +149,13 @@ class _DailyMenuView extends StatelessWidget {
                             dish: dish,
                             canOrder: user?.canOrder == true && !menuState.isPastCutoff,
                             onOrder: () {
-                              context.push('/student/choose-slot', extra: dish);
+                              context.push(
+                                '/student/choose-slot',
+                                extra: ChooseSlotArgs(
+                                  dish: dish,
+                                  date: menuState.selectedDate,
+                                ),
+                              );
                             },
                           );
                         },
@@ -198,7 +206,7 @@ class _DateSelectorStrip extends StatelessWidget {
               decoration: BoxDecoration(
                 color: isSelected ? AppColors.primary : AppColors.surface,
                 borderRadius: BorderRadius.circular(14),
-                border: BorderSide(
+                border: Border.all(
                   color: isSelected ? AppColors.primary : AppColors.border,
                   width: isSelected ? 2 : 1,
                 ),
@@ -292,50 +300,96 @@ class _EligibilityHeaderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isExpired = user.isSubscribed && !user.canOrder;
     final (badgeText, badgeBg, badgeFg) = switch (user.eligibility) {
       EligibilityType.scholarship => ('Boursier de l\'État', AppColors.primaryContainer, AppColors.primary),
-      EligibilityType.subscribed => ('Abonnement actif', AppColors.secondaryContainer, AppColors.secondaryDark),
+      EligibilityType.subscribed => isExpired
+          ? ('Abonnement expiré', AppColors.statusCancelledBg, AppColors.statusCancelled)
+          : (
+              user.subscriptionEnd != null
+                  ? 'Abonné jusqu\'au ${Fmt.shortDate(user.subscriptionEnd!)}'
+                  : 'Abonnement actif',
+              AppColors.secondaryContainer,
+              AppColors.secondaryDark,
+            ),
       EligibilityType.none => ('Non abonné', AppColors.statusCancelledBg, AppColors.statusCancelled),
     };
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 20,
-              backgroundColor: AppColors.primaryContainer,
-              child: Text(
-                user.firstName.isNotEmpty ? user.firstName[0].toUpperCase() : 'U',
-                style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
-              ),
+    final String? ineligibleReason = user.canOrder
+        ? null
+        : isExpired && user.subscriptionEnd != null
+            ? 'Abonnement expiré le ${Fmt.shortDate(user.subscriptionEnd!)} — commande désactivée. Rendez-vous au guichet pour renouveler.'
+            : 'Aucun abonnement actif — commande désactivée. Rendez-vous au guichet cantine pour souscrire.';
+
+    return Column(
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 20,
+                  backgroundColor: AppColors.primaryContainer,
+                  child: Text(
+                    user.firstName.isNotEmpty ? user.firstName[0].toUpperCase() : 'U',
+                    style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(user.fullName, style: AppTextStyles.titleMedium),
+                      const SizedBox(height: 2),
+                      Text('Matricule : ${user.matricule}', style: AppTextStyles.caption),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: badgeBg,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    badgeText,
+                    style: AppTextStyles.caption.copyWith(color: badgeFg, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(user.fullName, style: AppTextStyles.titleMedium),
-                  const SizedBox(height: 2),
-                  Text('Matricule : ${user.matricule}', style: AppTextStyles.caption),
-                ],
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: badgeBg,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                badgeText,
-                style: AppTextStyles.caption.copyWith(color: badgeFg, fontWeight: FontWeight.bold),
-              ),
-            ),
-          ],
+          ),
         ),
-      ),
+        if (ineligibleReason != null) ...[
+          const SizedBox(height: 8),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: AppColors.statusCancelledBg,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColors.statusCancelled.withValues(alpha: 0.4)),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.error_outline_rounded, color: AppColors.statusCancelled, size: 18),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    ineligibleReason,
+                    style: AppTextStyles.caption.copyWith(
+                      color: AppColors.statusCancelled,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ],
     );
   }
 }
@@ -354,60 +408,74 @@ class _DishCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isAvailable = dish.availablePortions > 0;
+    final resolvedPhotoUrl = sl<AppConfig>().resolveMediaUrl(dish.photoUrl);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 14),
       clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (resolvedPhotoUrl != null)
+            Image.network(
+              resolvedPhotoUrl,
+              height: 160,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(dish.name, style: AppTextStyles.h3),
-                      const SizedBox(height: 6),
-                      Text(dish.description, style: AppTextStyles.bodyMedium),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: isAvailable ? AppColors.statusServedBg : AppColors.statusCancelledBg,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    isAvailable ? '${dish.availablePortions} restants' : 'Épuisé',
-                    style: AppTextStyles.caption.copyWith(
-                      color: isAvailable ? AppColors.statusServed : AppColors.statusCancelled,
-                      fontWeight: FontWeight.bold,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(dish.name, style: AppTextStyles.h3),
+                          const SizedBox(height: 6),
+                          Text(dish.description, style: AppTextStyles.bodyMedium),
+                        ],
+                      ),
                     ),
-                  ),
+                    const SizedBox(width: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: isAvailable ? AppColors.statusServedBg : AppColors.statusCancelledBg,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        isAvailable ? '${dish.availablePortions} restants' : 'Épuisé',
+                        style: AppTextStyles.caption.copyWith(
+                          color: isAvailable ? AppColors.statusServed : AppColors.statusCancelled,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    const Spacer(),
+                    AppButton(
+                      text: isAvailable ? 'Commander ce plat' : 'Indisponible',
+                      fullWidth: false,
+                      variant: isAvailable && canOrder ? ButtonVariant.primary : ButtonVariant.outline,
+                      onPressed: isAvailable && canOrder ? onOrder : null,
+                      icon: const Icon(Icons.arrow_forward_rounded, size: 16),
+                    ),
+                  ],
                 ),
               ],
             ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                const Spacer(),
-                AppButton(
-                  text: isAvailable ? 'Commander ce plat' : 'Indisponible',
-                  fullWidth: false,
-                  variant: isAvailable && canOrder ? ButtonVariant.primary : ButtonVariant.outline,
-                  onPressed: isAvailable && canOrder ? onOrder : null,
-                  icon: const Icon(Icons.arrow_forward_rounded, size: 16),
-                ),
-              ],
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

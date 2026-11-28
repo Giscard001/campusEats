@@ -4,7 +4,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:campuseats/core/di/injection.dart';
 import 'package:campuseats/core/theme/app_colors.dart';
 import 'package:campuseats/core/theme/app_text_styles.dart';
-import 'package:campuseats/core/widgets/app_button.dart';
 import 'package:campuseats/core/widgets/empty_view.dart';
 import 'package:campuseats/features/admin_scholarships/domain/entities/scholarship.dart';
 import 'package:campuseats/features/admin_scholarships/domain/repositories/scholarships_repository.dart';

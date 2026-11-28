@@ -26,4 +26,7 @@ abstract final class Fmt {
 
   static String weekdayShort(DateTime date) =>
       DateFormat('EEE d', 'fr_FR').format(date);
+
+  static String price(num amount) =>
+      NumberFormat('#,##0', 'fr_FR').format(amount);
 }

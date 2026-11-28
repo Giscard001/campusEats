@@ -23,6 +23,8 @@ abstract interface class AuthRepository {
 
   Future<Result<AppUser>> currentUser();
 
+  Future<Result<String>> getIdentityQr();
+
   Future<Result<void>> logout();
 
   Stream<AppUser?> get userStream;

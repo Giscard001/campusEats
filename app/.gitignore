@@ -10,3 +10,4 @@ android/app/*.keystore
 .idea/
 .DS_Store
 coverage/
+flutter_*.log

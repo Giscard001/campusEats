@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:campuseats/core/domain/order_status.dart';
 import 'package:campuseats/core/di/injection.dart';
 import 'package:campuseats/core/theme/app_colors.dart';
 import 'package:campuseats/core/theme/app_text_styles.dart';
@@ -24,8 +25,31 @@ class MyOrdersPage extends StatelessWidget {
   }
 }
 
-class _MyOrdersView extends StatelessWidget {
+enum _OrderFilter { all, upcoming, past }
+
+class _MyOrdersView extends StatefulWidget {
   const _MyOrdersView();
+
+  @override
+  State<_MyOrdersView> createState() => _MyOrdersViewState();
+}
+
+class _MyOrdersViewState extends State<_MyOrdersView> {
+  _OrderFilter _filter = _OrderFilter.all;
+
+  List<Order> _filtered(List<Order> orders) {
+    if (_filter == _OrderFilter.all) return orders;
+    final now = DateTime.now().toUtc();
+    final today = DateTime.utc(now.year, now.month, now.day);
+
+    return orders.where((o) {
+      final orderDay = DateTime.utc(o.date.year, o.date.month, o.date.day);
+      final isUpcoming = !orderDay.isBefore(today) &&
+          o.status != OrderStatus.collected &&
+          o.status != OrderStatus.cancelled;
+      return _filter == _OrderFilter.upcoming ? isUpcoming : !isUpcoming;
+    }).toList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -76,45 +100,74 @@ class _MyOrdersView extends StatelessWidget {
             );
           }
 
-          return RefreshIndicator(
-            color: AppColors.primary,
-            onRefresh: () async {
-              context.read<MyOrdersBloc>().add(const RefreshMyOrders());
-            },
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-              itemCount: state.orders.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
-              itemBuilder: (context, index) {
-                final order = state.orders[index];
-                return _OrderHistoryCard(
-                  order: order,
-                  onCancel: () {
-                    showDialog<void>(
-                      context: context,
-                      builder: (dialogCtx) => AlertDialog(
-                        title: const Text('Annuler la commande ?'),
-                        content: Text('Voulez-vous vraiment annuler votre repas du ${Fmt.shortDate(order.date)} ?'),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.of(dialogCtx).pop(),
-                            child: const Text('Non'),
-                          ),
-                          ElevatedButton(
-                            style: ElevatedButton.styleFrom(backgroundColor: AppColors.statusCancelled),
-                            onPressed: () {
-                              Navigator.of(dialogCtx).pop();
-                              context.read<MyOrdersBloc>().add(CancelOrderRequested(order.id));
-                            },
-                            child: const Text('Oui, annuler'),
-                          ),
-                        ],
+          final displayedOrders = _filtered(state.orders);
+
+          return Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<_OrderFilter>(
+                    segments: const [
+                      ButtonSegment(value: _OrderFilter.all, label: Text('Toutes')),
+                      ButtonSegment(value: _OrderFilter.upcoming, label: Text('À venir')),
+                      ButtonSegment(value: _OrderFilter.past, label: Text('Passées')),
+                    ],
+                    selected: {_filter},
+                    onSelectionChanged: (sel) => setState(() => _filter = sel.first),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: displayedOrders.isEmpty
+                    ? const EmptyView(
+                        title: 'Aucune commande',
+                        message: 'Aucune commande dans cette catégorie.',
+                        icon: Icons.filter_list_off_rounded,
+                      )
+                    : RefreshIndicator(
+                        color: AppColors.primary,
+                        onRefresh: () async {
+                          context.read<MyOrdersBloc>().add(const RefreshMyOrders());
+                        },
+                        child: ListView.separated(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          itemCount: displayedOrders.length,
+                          separatorBuilder: (_, __) => const SizedBox(height: 12),
+                          itemBuilder: (context, index) {
+                            final order = displayedOrders[index];
+                            return _OrderHistoryCard(
+                              order: order,
+                              onCancel: () {
+                                showDialog<void>(
+                                  context: context,
+                                  builder: (dialogCtx) => AlertDialog(
+                                    title: const Text('Annuler la commande ?'),
+                                    content: Text('Voulez-vous vraiment annuler votre repas du ${Fmt.shortDate(order.date)} ?'),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () => Navigator.of(dialogCtx).pop(),
+                                        child: const Text('Non'),
+                                      ),
+                                      ElevatedButton(
+                                        style: ElevatedButton.styleFrom(backgroundColor: AppColors.statusCancelled),
+                                        onPressed: () {
+                                          Navigator.of(dialogCtx).pop();
+                                          context.read<MyOrdersBloc>().add(CancelOrderRequested(order.id));
+                                        },
+                                        child: const Text('Oui, annuler'),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            );
+                          },
+                        ),
                       ),
-                    );
-                  },
-                );
-              },
-            ),
+              ),
+            ],
           );
         },
       ),
@@ -142,7 +195,11 @@ class _OrderHistoryCard extends StatelessWidget {
                   Fmt.fullDate(order.date),
                   style: AppTextStyles.titleSmall.copyWith(color: AppColors.textPrimary),
                 ),
-                StatusChip(status: order.status, compact: true),
+                StatusChip(
+                  status: order.status,
+                  compact: true,
+                  isUncollected: order.isUncollected,
+                ),
               ],
             ),
             const SizedBox(height: 10),

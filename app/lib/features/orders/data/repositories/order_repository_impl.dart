@@ -2,7 +2,6 @@ import 'package:campuseats/core/domain/paged.dart';
 import 'package:campuseats/core/error/result.dart';
 import 'package:campuseats/core/network/error_mapper.dart';
 import 'package:campuseats/core/storage/cache_store.dart';
-import 'package:campuseats/core/utils/formatters.dart';
 import 'package:campuseats/features/orders/data/datasources/orders_remote_data_source.dart';
 import 'package:campuseats/features/orders/data/models/order_model.dart';
 import 'package:campuseats/features/orders/domain/entities/order.dart';

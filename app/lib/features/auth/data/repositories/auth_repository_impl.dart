@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:campuseats/core/error/failure.dart';
 import 'package:campuseats/core/error/result.dart';
 import 'package:campuseats/core/network/error_mapper.dart';
 import 'package:campuseats/core/storage/cache_store.dart';
@@ -23,7 +22,6 @@ class AuthRepositoryImpl implements AuthRepository {
   final CacheStore _cacheStore;
 
   final _userController = StreamController<AppUser?>.broadcast();
-  AppUser? _cachedUser;
 
   static const String _userCacheKey = 'cached_current_user';
 
@@ -46,7 +44,6 @@ class AuthRepositoryImpl implements AuthRepository {
           accessToken: data.accessToken,
           refreshToken: data.refreshToken,
         );
-        _cachedUser = data.user;
         await _cacheStore.putMap(_userCacheKey, UserModel.toJson(data.user));
         _userController.add(data.user);
         return Success(data.user);
@@ -92,7 +89,6 @@ class AuthRepositoryImpl implements AuthRepository {
             refreshToken: data.refreshToken!,
           );
         }
-        _cachedUser = data.user;
         await _cacheStore.putMap(_userCacheKey, UserModel.toJson(data.user));
         _userController.add(data.user);
         return Success(data.user);
@@ -105,15 +101,6 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Result<AppUser>> currentUser() async {
     final hasTokens = await _tokenStorage.hasTokens();
     if (!hasTokens) {
-      // Check cached user in case
-      final cached = await _cacheStore.getMap(_userCacheKey);
-      if (cached != null) {
-        final user = UserModel.fromJson(cached);
-        _cachedUser = user;
-        _userController.add(user);
-        return Success(user);
-      }
-      _cachedUser = null;
       _userController.add(null);
       return const Err(UnauthorizedFailure('Aucune session active'));
     }
@@ -121,19 +108,43 @@ class AuthRepositoryImpl implements AuthRepository {
     final result = await guardRequest(_remoteDataSource.currentUser);
     return result.when(
       success: (user) async {
-        _cachedUser = user;
         await _cacheStore.putMap(_userCacheKey, UserModel.toJson(user));
         _userController.add(user);
         return Success(user);
       },
       failure: (failure) async {
-        // Offline cache fallback
+        if (failure is UnauthorizedFailure) {
+          return Err(failure);
+        }
+        // Offline / network cache fallback when tokens exist
         final cached = await _cacheStore.getMap(_userCacheKey);
         if (cached != null) {
           final user = UserModel.fromJson(cached);
-          _cachedUser = user;
           _userController.add(user);
           return Success(user);
+        }
+        return Err(failure);
+      },
+    );
+  }
+
+  @override
+  Future<Result<String>> getIdentityQr() async {
+    const cacheKey = 'cached_identity_qr';
+    final result = await guardRequest(_remoteDataSource.getIdentityQr);
+    return result.when(
+      success: (qr) async {
+        await _cacheStore.putMap(cacheKey, {'identityQr': qr});
+        return Success(qr);
+      },
+      failure: (failure) async {
+        if (failure is UnauthorizedFailure) {
+          return Err(failure);
+        }
+        final cached = await _cacheStore.getMap(cacheKey);
+        final cachedQr = cached?['identityQr'] as String?;
+        if (cachedQr != null && cachedQr.isNotEmpty) {
+          return Success(cachedQr);
         }
         return Err(failure);
       },
@@ -144,8 +155,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Result<void>> logout() async {
     await guardRequest(_remoteDataSource.logout);
     await _tokenStorage.clearTokens();
-    await _cacheStore.delete(_userCacheKey);
-    _cachedUser = null;
+    await _cacheStore.clearAll();
     _userController.add(null);
     return const Success(null);
   }

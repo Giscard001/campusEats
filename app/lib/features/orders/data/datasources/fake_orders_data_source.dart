@@ -62,7 +62,10 @@ class FakeOrdersDataSource implements OrdersRemoteDataSource {
     await Future.delayed(const Duration(milliseconds: 300));
     final slot = _mockSlots.firstWhere((s) => s.id == slotId, orElse: () => _mockSlots.first);
     if (slot.isFull) {
-      throw const ConflictFailure('Ce créneau est complet. Veuillez en choisir un autre.');
+      throw const ConflictFailure(
+        'SLOT_FULL',
+        'Ce créneau est complet. Veuillez en choisir un autre.',
+      );
     }
 
     final newOrder = Order(
@@ -98,7 +101,10 @@ class FakeOrdersDataSource implements OrdersRemoteDataSource {
     if (idx != -1) {
       final existing = _myOrders[idx];
       if (existing.status != OrderStatus.pending) {
-        throw const ConflictFailure('Seules les commandes en attente peuvent être annulées.');
+        throw const ConflictFailure(
+          'CANNOT_CANCEL',
+          'Seules les commandes en attente peuvent être annulées.',
+        );
       }
       _myOrders[idx] = existing.copyWith(status: OrderStatus.cancelled);
       if (_todayOrder?.id == orderId) {
@@ -113,9 +119,8 @@ class FakeOrdersDataSource implements OrdersRemoteDataSource {
     return PagedResult(
       items: _myOrders,
       total: _myOrders.length,
-      page: 1,
+      page: page,
       limit: 20,
-      totalPages: 1,
     );
   }
 }

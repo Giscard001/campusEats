@@ -182,7 +182,7 @@ class _LoginForm extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.surfaceVariant,
                       borderRadius: BorderRadius.circular(10),
-                      border: BorderSide(color: AppColors.border),
+                      border: Border.all(color: AppColors.border),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,7 +190,7 @@ class _LoginForm extends StatelessWidget {
                         Text('Comptes de test (mot de passe: password123) :',
                             style: AppTextStyles.caption.copyWith(fontWeight: FontWeight.bold)),
                         const SizedBox(height: 4),
-                        Text('• STU001 (Étudiant boursier)\n• STU002 (Étudiant abonné)\n• STAFF01 (Personnel cantine)\n• ADMIN01 (Administrateur)',
+                        const Text('• STU001 (Étudiant boursier)\n• STU002 (Étudiant abonné)\n• STAFF01 (Personnel cantine)\n• ADMIN01 (Administrateur)',
                             style: AppTextStyles.caption),
                       ],
                     ),

@@ -42,6 +42,9 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<Result<String>> getIdentityQr() async => const Success('CAMPUS-USER-MOCK');
+
+  @override
   Future<Result<void>> logout() async {
     mockUser = null;
     return const Success(null);
@@ -70,13 +73,19 @@ class MockTokenStorage implements TokenStorage {
   Future<bool> hasTokens() async => true;
 
   @override
-  Future<void> notifySessionExpired() async => _ctrl.add(null);
+  void notifySessionExpired() => _ctrl.add(null);
 
   @override
   Future<void> saveFcmToken(String token) async {}
 
   @override
   Future<void> saveTokens({required String accessToken, required String refreshToken}) async {}
+
+  @override
+  Future<void> clear() async {}
+
+  @override
+  Future<void> clearFcmToken() async {}
 }
 
 void main() {
@@ -85,7 +94,7 @@ void main() {
     late MockTokenStorage mockStorage;
     late AuthBloc authBloc;
 
-    final testUser = const AppUser(
+    const testUser = AppUser(
       id: 'usr_test_1',
       firstName: 'Ousmane',
       lastName: 'Sawadogo',
@@ -114,7 +123,7 @@ void main() {
 
       await expectLater(
         authBloc.stream,
-        emits(Authenticated(testUser)),
+        emits(const Authenticated(testUser)),
       );
     });
 

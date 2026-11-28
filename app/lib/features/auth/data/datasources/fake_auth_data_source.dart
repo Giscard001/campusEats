@@ -14,7 +14,7 @@ class FakeAuthDataSource implements AuthRemoteDataSource {
   void _initMockUsers() {
     // 1. Student - Boursier
     _users['STU001'] = (
-      user: AppUser(
+      user: const AppUser(
         id: 'usr_stu_1',
         firstName: 'Ousmane',
         lastName: 'Sawadogo',
@@ -150,7 +150,10 @@ class FakeAuthDataSource implements AuthRemoteDataSource {
     await Future.delayed(const Duration(milliseconds: 350));
     final upperMat = matricule.toUpperCase().trim();
     if (_users.containsKey(upperMat)) {
-      throw const ConflictFailure('Ce matricule possède déjà un compte.');
+      throw const ConflictFailure(
+        'MATRICULE_EXISTS',
+        'Ce matricule possède déjà un compte.',
+      );
     }
 
     final isActuallyScholar = isScholarship && _scholarshipMatricules.contains(upperMat);
@@ -185,6 +188,15 @@ class FakeAuthDataSource implements AuthRemoteDataSource {
       throw const UnauthorizedFailure('Non authentifié');
     }
     return _currentUser!;
+  }
+
+  @override
+  Future<String> getIdentityQr() async {
+    await Future.delayed(const Duration(milliseconds: 120));
+    if (_currentUser == null) {
+      throw const UnauthorizedFailure('Non authentifié');
+    }
+    return 'CAMPUS-USER-${_currentUser!.matricule}';
   }
 
   @override

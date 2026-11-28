@@ -306,7 +306,7 @@ class _Step1Scholarship extends StatelessWidget {
                 ),
                 Switch(
                   value: state.claimsScholarship,
-                  activeColor: AppColors.primary,
+                  activeThumbColor: AppColors.primary,
                   onChanged: cubit.claimsScholarshipToggled,
                 ),
               ],
@@ -327,7 +327,7 @@ class _Step1Scholarship extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'Votre statut sera immédiatement vérifié auprès de la base du CENOU.',
+                    'Votre statut sera immédiatement vérifié dans la liste officielle des boursiers.',
                     style: AppTextStyles.bodySmall.copyWith(color: AppColors.textPrimary),
                   ),
                 ),

@@ -25,6 +25,8 @@ abstract interface class AuthRemoteDataSource {
 
   Future<AppUser> currentUser();
 
+  Future<String> getIdentityQr();
+
   Future<void> logout();
 }
 
@@ -99,6 +101,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   Future<AppUser> currentUser() async {
     final response = await _dio.requestMap('GET', '/auth/me');
     return UserModel.fromJson(response);
+  }
+
+  @override
+  Future<String> getIdentityQr() async {
+    final response = await _dio.requestMap('GET', '/auth/identity-qr');
+    return jsonString(response, 'identityQr');
   }
 
   @override

@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:campuseats/core/network/auth_interceptor.dart';
 import 'package:campuseats/core/storage/secure_token_storage.dart';
-import 'package:campuseats/core/time/server_clock.dart';
 
 class MockTokenStorage implements TokenStorage {
   int refreshCallCount = 0;
@@ -28,6 +27,12 @@ class MockTokenStorage implements TokenStorage {
   }
 
   @override
+  Future<void> clear() async {
+    accessToken = null;
+    refreshToken = null;
+  }
+
+  @override
   Future<bool> hasTokens() async => accessToken != null;
 
   @override
@@ -37,7 +42,10 @@ class MockTokenStorage implements TokenStorage {
   Future<void> saveFcmToken(String token) async {}
 
   @override
-  Future<void> notifySessionExpired() async {}
+  Future<void> clearFcmToken() async {}
+
+  @override
+  void notifySessionExpired() {}
 
   @override
   Stream<void> get sessionExpiredStream => const Stream.empty();
@@ -50,32 +58,34 @@ void main() {
       final interceptor = AuthInterceptor(
         tokenStorage: tokenStorage,
         refreshDio: Dio(),
-        serverClock: ServerClock(),
+        retryDio: Dio(),
+        onSessionExpired: () {},
       );
 
       final options = RequestOptions(path: '/orders');
       final handler = RequestInterceptorHandler();
 
-      interceptor.onRequest(options, handler);
+      await interceptor.onRequest(options, handler);
 
       // Verify token added
       expect(options.headers['Authorization'], 'Bearer initial_access_token');
     });
 
-    test('adds X-Client-Timestamp header for server clock synchronization', () async {
+    test('does not add token for public auth paths', () async {
       final tokenStorage = MockTokenStorage();
       final interceptor = AuthInterceptor(
         tokenStorage: tokenStorage,
         refreshDio: Dio(),
-        serverClock: ServerClock(),
+        retryDio: Dio(),
+        onSessionExpired: () {},
       );
 
-      final options = RequestOptions(path: '/orders');
+      final options = RequestOptions(path: '/auth/login');
       final handler = RequestInterceptorHandler();
 
-      interceptor.onRequest(options, handler);
+      await interceptor.onRequest(options, handler);
 
-      expect(options.headers.containsKey('X-Client-Timestamp'), true);
+      expect(options.headers.containsKey('Authorization'), false);
     });
   });
 }

@@ -94,9 +94,8 @@ class FakeStaffOrdersDataSource implements StaffOrdersRemoteDataSource {
     return PagedResult(
       items: filtered,
       total: filtered.length,
-      page: 1,
+      page: page,
       limit: 50,
-      totalPages: 1,
     );
   }
 

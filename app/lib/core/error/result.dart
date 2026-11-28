@@ -11,11 +11,11 @@ sealed class Result<T> {
 
   R when<R>({
     required R Function(T data) success,
-    required R Function(Failure failure) error,
+    required R Function(Failure failure) failure,
   }) {
     return switch (this) {
       Success<T>(:final data) => success(data),
-      Err<T>(:final failure) => error(failure),
+      Err<T>(failure: final err) => failure(err),
     };
   }
 }

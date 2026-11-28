@@ -36,6 +36,8 @@ Failure mapDioException(DioException e) {
     case DioExceptionType.badResponse:
     case DioExceptionType.unknown:
       break;
+    default:
+      return const NetworkFailure();
   }
 
   final response = e.response;
@@ -59,7 +61,7 @@ Failure mapDioException(DioException e) {
   }
   if (status == 403) {
     return ForbiddenFailure(
-      message.isNotEmpty ? message : "Action non autorisée pour ce compte.",
+      message.isNotEmpty ? message : 'Action non autorisée pour ce compte.',
     );
   }
   if (status == 404) {
@@ -80,6 +82,20 @@ Failure mapDioException(DioException e) {
           }
         }
       }
+    } else if (rawDetails is Map) {
+      rawDetails.forEach((k, v) {
+        if (k != null && v != null) {
+          fieldErrors[k.toString()] = v.toString();
+        }
+      });
+    }
+    final rawErrors = errorObj['errors'];
+    if (rawErrors is Map) {
+      rawErrors.forEach((k, v) {
+        if (k != null && v != null) {
+          fieldErrors[k.toString()] = v.toString();
+        }
+      });
     }
     return ValidationFailure(
       message.isNotEmpty ? message : 'Veuillez vérifier les champs saisis.',

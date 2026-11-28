@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:campuseats/core/di/injection.dart';
 import 'package:campuseats/core/theme/app_colors.dart';
-import 'package:campuseats/core/theme/app_text_styles.dart';
 import 'package:campuseats/core/widgets/app_button.dart';
 import 'package:campuseats/features/staff_scan/data/repositories/scanner_repository_impl.dart';
 import 'package:campuseats/features/staff_scan/presentation/bloc/scanner_bloc.dart';
@@ -67,6 +66,7 @@ class _StaffScannerViewState extends State<_StaffScannerView> {
         },
       ),
     ).whenComplete(() {
+      if (!context.mounted) return;
       context.read<ScannerBloc>().add(const ResetScanner());
     });
   }

@@ -58,9 +58,23 @@ class Order extends Equatable {
   final DateTime createdAt;
   final String? portionNotes;
 
-  bool get canBeCancelled => status == OrderStatus.pending;
+  bool get canBeCancelled => status == OrderStatus.pending && !isUncollected;
   bool get isReady => status == OrderStatus.ready;
-  bool get isServed => status == OrderStatus.served;
+  bool get isServed => status == OrderStatus.collected;
+
+  /// RM-17 : Après la journée du repas, une commande non collectée et non annulée
+  /// est affichée « Non récupérée » (calculé localement).
+  bool isUncollectedAt(DateTime now) {
+    if (status == OrderStatus.collected || status == OrderStatus.cancelled) {
+      return false;
+    }
+    final utcNow = now.toUtc();
+    final today = DateTime.utc(utcNow.year, utcNow.month, utcNow.day);
+    final orderDay = DateTime.utc(date.year, date.month, date.day);
+    return orderDay.isBefore(today);
+  }
+
+  bool get isUncollected => isUncollectedAt(DateTime.now().toUtc());
 
   Order copyWith({
     String? id,

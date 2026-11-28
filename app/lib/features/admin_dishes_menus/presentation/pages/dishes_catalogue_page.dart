@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:campuseats/core/config/app_config.dart';
 import 'package:campuseats/core/di/injection.dart';
 import 'package:campuseats/core/theme/app_colors.dart';
 import 'package:campuseats/core/theme/app_text_styles.dart';
@@ -91,17 +92,26 @@ class _DishesCataloguePageState extends State<DishesCataloguePage> {
                   separatorBuilder: (_, __) => const SizedBox(height: 12),
                   itemBuilder: (context, index) {
                     final dish = _dishes[index];
+                    final photoUrl = sl<AppConfig>().resolveMediaUrl(dish.photoUrl);
                     return Card(
                       child: ListTile(
                         contentPadding: const EdgeInsets.all(16),
                         leading: Container(
-                          width: 48,
-                          height: 48,
+                          width: 52,
+                          height: 52,
+                          clipBehavior: Clip.antiAlias,
                           decoration: BoxDecoration(
                             color: AppColors.primaryContainer,
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: const Icon(Icons.restaurant_rounded, color: AppColors.primary),
+                          child: photoUrl != null
+                              ? Image.network(
+                                  photoUrl,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (_, __, ___) =>
+                                      const Icon(Icons.restaurant_rounded, color: AppColors.primary),
+                                )
+                              : const Icon(Icons.restaurant_rounded, color: AppColors.primary),
                         ),
                         title: Text(dish.name, style: AppTextStyles.titleMedium),
                         subtitle: Text(dish.description, maxLines: 2, overflow: TextOverflow.ellipsis),

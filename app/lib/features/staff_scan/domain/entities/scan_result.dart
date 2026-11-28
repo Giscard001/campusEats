@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:campuseats/core/domain/order_status.dart';
 import 'package:campuseats/features/orders/domain/entities/order.dart';
 
 enum ScanStatusType {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:campuseats/core/error/failure.dart';
@@ -36,13 +38,22 @@ class TodayQrState extends Equatable {
 class TodayQrCubit extends Cubit<TodayQrState> {
   TodayQrCubit(this._orderRepository) : super(const TodayQrState()) {
     loadTodayQr();
+    // EF-26 : Actualisation automatique du statut quand l'écran est ouvert
+    _autoRefreshTimer = Timer.periodic(
+      const Duration(seconds: 15),
+      (_) => loadTodayQr(silent: true),
+    );
   }
 
   final OrderRepository _orderRepository;
+  Timer? _autoRefreshTimer;
 
-  Future<void> loadTodayQr() async {
-    emit(state.copyWith(status: TodayQrStatus.loading, failure: null));
+  Future<void> loadTodayQr({bool silent = false}) async {
+    if (!silent) {
+      emit(state.copyWith(status: TodayQrStatus.loading, failure: null));
+    }
     final result = await _orderRepository.getTodayOrder();
+    if (isClosed) return;
     result.when(
       success: (order) {
         if (order != null) {
@@ -51,7 +62,17 @@ class TodayQrCubit extends Cubit<TodayQrState> {
           emit(state.copyWith(status: TodayQrStatus.empty, order: null));
         }
       },
-      failure: (failure) => emit(state.copyWith(status: TodayQrStatus.error, failure: failure)),
+      failure: (failure) {
+        if (!silent || state.order == null) {
+          emit(state.copyWith(status: TodayQrStatus.error, failure: failure));
+        }
+      },
     );
+  }
+
+  @override
+  Future<void> close() {
+    _autoRefreshTimer?.cancel();
+    return super.close();
   }
 }

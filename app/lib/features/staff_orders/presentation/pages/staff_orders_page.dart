@@ -4,7 +4,6 @@ import 'package:campuseats/core/di/injection.dart';
 import 'package:campuseats/core/domain/order_status.dart';
 import 'package:campuseats/core/theme/app_colors.dart';
 import 'package:campuseats/core/theme/app_text_styles.dart';
-import 'package:campuseats/core/utils/formatters.dart';
 import 'package:campuseats/core/widgets/empty_view.dart';
 import 'package:campuseats/core/widgets/error_view.dart';
 import 'package:campuseats/core/widgets/skeleton_box.dart';
@@ -138,21 +137,27 @@ class _StaffOrdersView extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     _FilterChip(
-                      label: '11h30 - 12h00',
+                      label: '13h00 - 13h15',
                       isSelected: state.selectedSlotId == 'slot_1',
                       onSelected: () => context.read<StaffOrdersBloc>().add(const SlotFilterChanged('slot_1')),
                     ),
                     const SizedBox(width: 8),
                     _FilterChip(
-                      label: '12h00 - 12h30',
+                      label: '13h15 - 13h30',
                       isSelected: state.selectedSlotId == 'slot_2',
                       onSelected: () => context.read<StaffOrdersBloc>().add(const SlotFilterChanged('slot_2')),
                     ),
                     const SizedBox(width: 8),
                     _FilterChip(
-                      label: '12h30 - 13h00',
+                      label: '13h30 - 13h45',
                       isSelected: state.selectedSlotId == 'slot_3',
                       onSelected: () => context.read<StaffOrdersBloc>().add(const SlotFilterChanged('slot_3')),
+                    ),
+                    const SizedBox(width: 8),
+                    _FilterChip(
+                      label: '13h45 - 14h00',
+                      isSelected: state.selectedSlotId == 'slot_4',
+                      onSelected: () => context.read<StaffOrdersBloc>().add(const SlotFilterChanged('slot_4')),
                     ),
                   ],
                 ),

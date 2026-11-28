@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:campuseats/core/di/injection.dart';
+import 'package:campuseats/core/services/connectivity_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 
 class OfflineBanner extends StatelessWidget {
   const OfflineBanner({
     super.key,
-    this.message = 'Mode hors-ligne actif. Données en cache.',
+    this.message = 'Hors ligne — données en cache affichées.',
   });
 
   final String message;
@@ -37,6 +39,52 @@ class OfflineBanner extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Enveloppe qui écoute [ConnectivityService] et affiche [OfflineBanner] en cas de coupure réseau.
+class ConnectivityBannerWrapper extends StatefulWidget {
+  const ConnectivityBannerWrapper({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<ConnectivityBannerWrapper> createState() => _ConnectivityBannerWrapperState();
+}
+
+class _ConnectivityBannerWrapperState extends State<ConnectivityBannerWrapper> {
+  late final ConnectivityService _connectivity = sl<ConnectivityService>();
+  bool _isOnline = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _connectivity.isOnline().then((online) {
+      if (mounted && online != _isOnline) {
+        setState(() => _isOnline = online);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<bool>(
+      stream: _connectivity.onlineStream,
+      initialData: _isOnline,
+      builder: (context, snapshot) {
+        final online = snapshot.data ?? _isOnline;
+        return Column(
+          children: [
+            if (!online)
+              const SafeArea(
+                bottom: false,
+                child: OfflineBanner(),
+              ),
+            Expanded(child: widget.child),
+          ],
+        );
+      },
     );
   }
 }

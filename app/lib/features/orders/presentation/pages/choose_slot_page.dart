@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:campuseats/core/di/injection.dart';
 import 'package:campuseats/core/theme/app_colors.dart';
 import 'package:campuseats/core/theme/app_text_styles.dart';
+import 'package:campuseats/core/utils/formatters.dart';
 import 'package:campuseats/core/widgets/app_button.dart';
 import 'package:campuseats/core/widgets/error_view.dart';
 import 'package:campuseats/core/widgets/skeleton_box.dart';
@@ -12,16 +13,23 @@ import 'package:campuseats/features/orders/domain/entities/order.dart';
 import 'package:campuseats/features/orders/domain/repositories/order_repository.dart';
 import 'package:campuseats/features/orders/presentation/cubit/place_order_cubit.dart';
 
-class ChooseSlotPage extends StatelessWidget {
-  const ChooseSlotPage({super.key, required this.dish});
+class ChooseSlotArgs {
+  const ChooseSlotArgs({required this.dish, required this.date});
   final Dish dish;
+  final DateTime date;
+}
+
+class ChooseSlotPage extends StatelessWidget {
+  const ChooseSlotPage({super.key, required this.dish, this.date});
+  final Dish dish;
+  final DateTime? date;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => PlaceOrderCubit(
         dish: dish,
-        date: DateTime.now(),
+        date: date ?? DateTime.now(),
         orderRepository: sl<OrderRepository>(),
       ),
       child: const _ChooseSlotView(),
@@ -86,7 +94,7 @@ class _ChooseSlotView extends StatelessWidget {
                                     children: [
                                       Text(state.dish.name, style: AppTextStyles.titleMedium),
                                       const SizedBox(height: 4),
-                                      Text('Repas pour aujourd\'hui', style: AppTextStyles.caption),
+                                      Text('Repas du ${Fmt.fullDate(state.date)}', style: AppTextStyles.caption),
                                     ],
                                   ),
                                 ),
@@ -142,7 +150,7 @@ class _ChooseSlotView extends StatelessWidget {
                 // Bottom Confirmation Bar
                 Container(
                   padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: AppColors.surface,
                     border: Border(top: BorderSide(color: AppColors.border)),
                   ),
@@ -187,7 +195,7 @@ class _SlotSelectionCard extends StatelessWidget {
               ? AppColors.surfaceVariant.withValues(alpha: 0.6)
               : (isSelected ? AppColors.primaryContainer.withValues(alpha: 0.4) : AppColors.surface),
           borderRadius: BorderRadius.circular(14),
-          border: BorderSide(
+          border: Border.all(
             color: isSelected
                 ? AppColors.primary
                 : (isFull ? AppColors.border : AppColors.border),

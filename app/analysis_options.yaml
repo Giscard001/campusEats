@@ -1,4 +1,8 @@
-include: package:flutter_lints/flutter.yaml
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+include: package:lints/recommended.yaml
 
 linter:
   rules:

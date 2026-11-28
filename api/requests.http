@@ -1,0 +1,30 @@
+@baseUrl = http://localhost:3000
+
+### Santé
+GET {{baseUrl}}/health
+
+### Connexion Admin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "matricule": "ADM001",
+  "password": "Campus2026!"
+}
+
+### Connexion Élève boursier
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "matricule": "STU001",
+  "password": "Campus2026!"
+}
+
+### Menu du jour
+GET {{baseUrl}}/menus/2026-11-26
+Authorization: Bearer {{token}}
+
+### Créneaux du jour
+GET {{baseUrl}}/slots?date=2026-11-26
+Authorization: Bearer {{token}}

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:campuseats/core/theme/app_colors.dart';
+import 'package:campuseats/core/widgets/offline_banner.dart';
 
 class AdminShell extends StatelessWidget {
   const AdminShell({super.key, required this.navigationShell});
@@ -9,7 +10,7 @@ class AdminShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: navigationShell,
+      body: ConnectivityBannerWrapper(child: navigationShell),
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) => navigationShell.goBranch(
@@ -20,7 +21,7 @@ class AdminShell extends StatelessWidget {
           NavigationDestination(
             icon: Icon(Icons.dashboard_outlined),
             selectedIcon: Icon(Icons.dashboard_rounded, color: AppColors.primary),
-            label: 'Tableau de bord',
+            label: 'Accueil',
           ),
           NavigationDestination(
             icon: Icon(Icons.restaurant_menu_outlined),
@@ -28,19 +29,19 @@ class AdminShell extends StatelessWidget {
             label: 'Plats',
           ),
           NavigationDestination(
-            icon: Icon(Icons.school_outlined),
-            selectedIcon: Icon(Icons.school_rounded, color: AppColors.primary),
-            label: 'Boursiers',
-          ),
-          NavigationDestination(
             icon: Icon(Icons.people_outline_rounded),
             selectedIcon: Icon(Icons.people_rounded, color: AppColors.primary),
-            label: 'Utilisateurs',
+            label: 'Comptes',
           ),
           NavigationDestination(
             icon: Icon(Icons.bar_chart_outlined),
             selectedIcon: Icon(Icons.bar_chart_rounded, color: AppColors.primary),
             label: 'Stats',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline_rounded),
+            selectedIcon: Icon(Icons.person_rounded, color: AppColors.primary),
+            label: 'Profil',
           ),
         ],
       ),

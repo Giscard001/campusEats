@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:campuseats/core/theme/app_colors.dart';
+import 'package:campuseats/core/widgets/offline_banner.dart';
 
 class StudentShell extends StatelessWidget {
   const StudentShell({super.key, required this.navigationShell});
@@ -9,7 +10,7 @@ class StudentShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: navigationShell,
+      body: ConnectivityBannerWrapper(child: navigationShell),
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) => navigationShell.goBranch(

@@ -17,6 +17,20 @@ class AppConfig {
   final String apiBaseUrl;
   final bool useMocks;
 
+  /// Résout une URL média relative (ex: `/uploads/dishes/...`) avec [apiBaseUrl].
+  String? resolveMediaUrl(String? rawUrl) {
+    if (rawUrl == null) return null;
+    final trimmed = rawUrl.trim();
+    if (trimmed.isEmpty) return null;
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+      return trimmed;
+    }
+    final base = apiBaseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+    if (base.isEmpty) return null;
+    final path = trimmed.startsWith('/') ? trimmed : '/$trimmed';
+    return '$base$path';
+  }
+
   void validate() {
     if (!useMocks && apiBaseUrl.trim().isEmpty) {
       throw StateError(

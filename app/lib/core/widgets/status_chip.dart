@@ -8,14 +8,23 @@ class StatusChip extends StatelessWidget {
     super.key,
     required this.status,
     this.compact = false,
+    this.isUncollected = false,
   });
 
   final OrderStatus status;
   final bool compact;
+  final bool isUncollected;
 
   @override
   Widget build(BuildContext context) {
-    final (label, fg, bg, icon) = switch (status) {
+    final (label, fg, bg, icon) = isUncollected
+        ? (
+            'Non récupérée',
+            AppColors.statusCancelled,
+            AppColors.statusCancelledBg,
+            Icons.event_busy_rounded,
+          )
+        : switch (status) {
       OrderStatus.received => (
           'Reçue',
           AppColors.statusPending,

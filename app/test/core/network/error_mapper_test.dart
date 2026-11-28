@@ -22,7 +22,7 @@ void main() {
       expect(failure, isA<ValidationFailure>());
       final vf = failure as ValidationFailure;
       expect(vf.message, 'Données non valides');
-      expect(vf.fieldErrors?['dishId'], 'Plat introuvable');
+      expect(vf.fieldErrors['dishId'], 'Plat introuvable');
     });
 
     test('maps 409 to ConflictFailure with details', () {

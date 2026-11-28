@@ -15,7 +15,10 @@ class CacheEntry {
 abstract interface class CacheStore {
   Future<void> put(String key, Object data, {DateTime? savedAt});
   Future<CacheEntry?> get(String key);
+  Future<void> putMap(String key, Map<String, dynamic> data, {DateTime? savedAt});
+  Future<Map<String, dynamic>?> getMap(String key);
   Future<void> remove(String key);
+  Future<void> delete(String key);
   Future<void> clearAll();
 }
 
@@ -49,7 +52,25 @@ class HiveCacheStore implements CacheStore {
   }
 
   @override
+  Future<void> putMap(String key, Map<String, dynamic> data, {DateTime? savedAt}) =>
+      put(key, data, savedAt: savedAt);
+
+  @override
+  Future<Map<String, dynamic>?> getMap(String key) async {
+    final entry = await get(key);
+    final data = entry?.data;
+    if (data is Map<String, dynamic>) return data;
+    if (data is Map) {
+      return data.map((k, v) => MapEntry(k.toString(), v));
+    }
+    return null;
+  }
+
+  @override
   Future<void> remove(String key) => _box.delete(key);
+
+  @override
+  Future<void> delete(String key) => remove(key);
 
   @override
   Future<void> clearAll() => _box.clear();
@@ -71,7 +92,24 @@ class MemoryCacheStore implements CacheStore {
   Future<CacheEntry?> get(String key) async => _store[key];
 
   @override
+  Future<void> putMap(String key, Map<String, dynamic> data, {DateTime? savedAt}) =>
+      put(key, data, savedAt: savedAt);
+
+  @override
+  Future<Map<String, dynamic>?> getMap(String key) async {
+    final data = _store[key]?.data;
+    if (data is Map<String, dynamic>) return data;
+    if (data is Map) {
+      return data.map((k, v) => MapEntry(k.toString(), v));
+    }
+    return null;
+  }
+
+  @override
   Future<void> remove(String key) async => _store.remove(key);
+
+  @override
+  Future<void> delete(String key) => remove(key);
 
   @override
   Future<void> clearAll() async => _store.clear();

@@ -1,12 +1,15 @@
+import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:campuseats/core/config/app_config.dart';
-import 'package:campuseats/core/network/auth_interceptor.dart';
 import 'package:campuseats/core/network/dio_client.dart';
+import 'package:campuseats/core/network/json_helpers.dart';
 import 'package:campuseats/core/services/connectivity_service.dart';
 import 'package:campuseats/core/services/push_service.dart';
 import 'package:campuseats/core/storage/cache_store.dart';
 import 'package:campuseats/core/storage/secure_token_storage.dart';
 import 'package:campuseats/core/time/server_clock.dart';
+import 'package:campuseats/core/utils/app_logger.dart';
 import 'package:campuseats/features/admin_dishes_menus/data/datasources/dishes_remote_data_source.dart';
 import 'package:campuseats/features/admin_dishes_menus/data/repositories/dishes_repository_impl.dart';
 import 'package:campuseats/features/admin_dishes_menus/domain/repositories/dishes_repository.dart';
@@ -41,35 +44,52 @@ import 'package:campuseats/features/staff_orders/data/datasources/staff_orders_r
 import 'package:campuseats/features/staff_orders/data/repositories/staff_orders_repository_impl.dart';
 import 'package:campuseats/features/staff_orders/domain/repositories/staff_orders_repository.dart';
 import 'package:campuseats/features/staff_scan/data/repositories/scanner_repository_impl.dart';
+import 'package:campuseats/features/subscriptions/data/datasources/subscriptions_remote_data_source.dart';
+import 'package:campuseats/features/subscriptions/data/repositories/subscription_repository_impl.dart';
+import 'package:campuseats/features/subscriptions/domain/repositories/subscription_repository.dart';
 
 final sl = GetIt.instance;
 
 Future<void> initDependencies({required AppConfig config}) async {
+  config.validate();
   sl.registerSingleton<AppConfig>(config);
 
   // 1. Core Services & Storage
   final tokenStorage = SecureTokenStorage();
   sl.registerSingleton<TokenStorage>(tokenStorage);
 
-  final cacheStore = MemoryCacheStore();
+  CacheStore cacheStore;
+  try {
+    await Hive.initFlutter();
+    final box = await Hive.openBox<String>('campuseats_cache');
+    cacheStore = HiveCacheStore(box);
+  } catch (e) {
+    appLogger.w('Hive non disponible, fallback MemoryCacheStore: $e');
+    cacheStore = MemoryCacheStore();
+  }
   sl.registerSingleton<CacheStore>(cacheStore);
 
   final serverClock = ServerClock();
+  attachServerClock(serverClock);
   sl.registerSingleton<ServerClock>(serverClock);
 
   final connectivityService = ConnectivityService();
   sl.registerSingleton<ConnectivityService>(connectivityService);
 
-  final pushService = PushService();
-  sl.registerSingleton<PushService>(pushService);
-
   // 2. Network Client
   final dioClient = DioClient(
     config: config,
     tokenStorage: tokenStorage,
-    serverClock: serverClock,
+    onSessionExpired: tokenStorage.notifySessionExpired,
   );
   sl.registerSingleton<DioClient>(dioClient);
+
+  final pushService = PushService(
+    config: config,
+    tokenStorage: tokenStorage,
+    dio: dioClient.dio,
+  );
+  sl.registerSingleton<PushService>(pushService);
 
   // 3. Data Sources & Repositories
   if (config.useMocks) {
@@ -104,34 +124,38 @@ Future<void> initDependencies({required AppConfig config}) async {
     // Staff Orders
     final fakeStaffOrders = FakeStaffOrdersDataSource();
     sl.registerSingleton<StaffOrdersRemoteDataSource>(fakeStaffOrders);
-    sl.registerSingleton<StaffOrdersRepository>(StaffOrdersRepositoryImpl(fakeStaffOrders));
+    sl.registerSingleton<StaffOrdersRepository>(
+      StaffOrdersRepositoryImpl(fakeStaffOrders),
+    );
 
-    // Admin Dishes
-    final dishesDs = DishesRemoteDataSourceImpl(dioClient.base);
+    // Admin (fallback remote en attendant les FakeDataSources en étape 2)
+    final dishesDs = DishesRemoteDataSourceImpl(dioClient.dio);
     final dishesRepo = DishesRepositoryImpl(dishesDs);
     sl.registerSingleton<DishesRepository>(dishesRepo);
     sl.registerSingleton<MenuPlannerRepository>(dishesRepo);
 
-    // Admin Slots
-    final slotsDs = SlotsConfigRemoteDataSourceImpl(dioClient.base);
-    sl.registerSingleton<SlotsConfigRepository>(SlotsConfigRepositoryImpl(slotsDs));
+    final slotsDs = SlotsConfigRemoteDataSourceImpl(dioClient.dio);
+    sl.registerSingleton<SlotsConfigRepository>(
+      SlotsConfigRepositoryImpl(slotsDs),
+    );
 
-    // Admin Scholarships
-    final scholarDs = ScholarshipsRemoteDataSourceImpl(dioClient.base);
+    final scholarDs = ScholarshipsRemoteDataSourceImpl(dioClient.dio);
     final scholarRepo = ScholarshipsRepositoryImpl(scholarDs);
     sl.registerSingleton<ScholarshipsRepository>(scholarRepo);
     sl.registerSingleton<PendingAccountsRepository>(scholarRepo);
 
-    // Admin Users
-    final usersDs = UsersRemoteDataSourceImpl(dioClient.base);
+    final usersDs = UsersRemoteDataSourceImpl(dioClient.dio);
     sl.registerSingleton<UsersRepository>(UsersRepositoryImpl(usersDs));
 
-    // Admin Stats
-    final statsDs = StatsRemoteDataSourceImpl(dioClient.base);
+    final statsDs = StatsRemoteDataSourceImpl(dioClient.dio);
     sl.registerSingleton<StatsRepository>(StatsRepositoryImpl(statsDs));
+
+    sl.registerSingleton<SubscriptionRepository>(
+      SubscriptionRepositoryImpl(FakeSubscriptionsDataSource()),
+    );
   } else {
     // Real Remote Implementations
-    final authDs = AuthRemoteDataSourceImpl(dioClient.base);
+    final authDs = AuthRemoteDataSourceImpl(dioClient.dio);
     sl.registerSingleton<AuthRemoteDataSource>(authDs);
     sl.registerSingleton<AuthRepository>(AuthRepositoryImpl(
       remoteDataSource: authDs,
@@ -139,44 +163,51 @@ Future<void> initDependencies({required AppConfig config}) async {
       cacheStore: cacheStore,
     ));
 
-    final menuDs = MenuRemoteDataSourceImpl(dioClient.base);
+    final menuDs = MenuRemoteDataSourceImpl(dioClient.dio);
     sl.registerSingleton<MenuRemoteDataSource>(menuDs);
     sl.registerSingleton<MenuRepository>(MenuRepositoryImpl(
       remoteDataSource: menuDs,
       cacheStore: cacheStore,
     ));
 
-    final ordersDs = OrdersRemoteDataSourceImpl(dioClient.base);
+    final ordersDs = OrdersRemoteDataSourceImpl(dioClient.dio);
     sl.registerSingleton<OrdersRemoteDataSource>(ordersDs);
     sl.registerSingleton<OrderRepository>(OrderRepositoryImpl(
       remoteDataSource: ordersDs,
       cacheStore: cacheStore,
     ));
 
-    sl.registerSingleton<ScannerRepository>(ScannerRepositoryImpl(dioClient.base));
+    sl.registerSingleton<ScannerRepository>(ScannerRepositoryImpl(dioClient.dio));
 
-    final staffOrdersDs = StaffOrdersRemoteDataSourceImpl(dioClient.base);
+    final staffOrdersDs = StaffOrdersRemoteDataSourceImpl(dioClient.dio);
     sl.registerSingleton<StaffOrdersRemoteDataSource>(staffOrdersDs);
-    sl.registerSingleton<StaffOrdersRepository>(StaffOrdersRepositoryImpl(staffOrdersDs));
+    sl.registerSingleton<StaffOrdersRepository>(
+      StaffOrdersRepositoryImpl(staffOrdersDs),
+    );
 
-    final dishesDs = DishesRemoteDataSourceImpl(dioClient.base);
+    final dishesDs = DishesRemoteDataSourceImpl(dioClient.dio);
     final dishesRepo = DishesRepositoryImpl(dishesDs);
     sl.registerSingleton<DishesRepository>(dishesRepo);
     sl.registerSingleton<MenuPlannerRepository>(dishesRepo);
 
-    final slotsDs = SlotsConfigRemoteDataSourceImpl(dioClient.base);
-    sl.registerSingleton<SlotsConfigRepository>(SlotsConfigRepositoryImpl(slotsDs));
+    final slotsDs = SlotsConfigRemoteDataSourceImpl(dioClient.dio);
+    sl.registerSingleton<SlotsConfigRepository>(
+      SlotsConfigRepositoryImpl(slotsDs),
+    );
 
-    final scholarDs = ScholarshipsRemoteDataSourceImpl(dioClient.base);
+    final scholarDs = ScholarshipsRemoteDataSourceImpl(dioClient.dio);
     final scholarRepo = ScholarshipsRepositoryImpl(scholarDs);
     sl.registerSingleton<ScholarshipsRepository>(scholarRepo);
     sl.registerSingleton<PendingAccountsRepository>(scholarRepo);
 
-    final usersDs = UsersRemoteDataSourceImpl(dioClient.base);
+    final usersDs = UsersRemoteDataSourceImpl(dioClient.dio);
     sl.registerSingleton<UsersRepository>(UsersRepositoryImpl(usersDs));
 
-    final statsDs = StatsRemoteDataSourceImpl(dioClient.base);
+    final statsDs = StatsRemoteDataSourceImpl(dioClient.dio);
     sl.registerSingleton<StatsRepository>(StatsRepositoryImpl(statsDs));
+
+    final subDs = SubscriptionsRemoteDataSourceImpl(dioClient.dio);
+    sl.registerSingleton<SubscriptionRepository>(SubscriptionRepositoryImpl(subDs));
   }
 
   // 4. Blocs
@@ -189,4 +220,8 @@ Future<void> initDependencies({required AppConfig config}) async {
         menuRepository: sl<MenuRepository>(),
         serverClock: sl<ServerClock>(),
       ));
+
+  sl.registerSingleton<GlobalKey<ScaffoldMessengerState>>(
+    GlobalKey<ScaffoldMessengerState>(),
+  );
 }

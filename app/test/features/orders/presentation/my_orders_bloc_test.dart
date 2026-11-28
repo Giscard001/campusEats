@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:campuseats/core/domain/order_status.dart';
 import 'package:campuseats/core/domain/paged.dart';
-import 'package:campuseats/core/error/failure.dart';
 import 'package:campuseats/core/error/result.dart';
 import 'package:campuseats/features/orders/domain/entities/order.dart';
 import 'package:campuseats/features/orders/domain/repositories/order_repository.dart';
@@ -18,7 +17,6 @@ class MockOrderRepository implements OrderRepository {
       total: orders.length,
       page: 1,
       limit: 20,
-      totalPages: 1,
     ));
   }
 
